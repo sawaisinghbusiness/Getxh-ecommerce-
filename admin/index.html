@@ -5990,11 +5990,9 @@
       addBtn.textContent = 'Adding…';
 
       try {
-        try {
-          await updateDoc(doc(db, 'Users', _balPopupUid), { Balance: increment(amount) });
-        } catch (e) {
-          await setDoc(doc(db, 'Users', _balPopupUid), { Balance: amount, TotalOrders: 0, TotalSpent: 0 }, { merge: true });
-        }
+        // One atomic write: adds to the balance, or starts it at `amount` if the wallet doc is new.
+        // Never fall back to `Balance: amount` — that would overwrite the user's existing balance.
+        await setDoc(doc(db, 'Users', _balPopupUid), { Balance: increment(amount) }, { merge: true });
 
         // Keep users collection in sync
         try {

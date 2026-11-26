@@ -21,7 +21,6 @@ Disallow: /wallet/
 Disallow: /support/
 Disallow: /admin/
 Disallow: /account/
-Disallow: /payment-success/
 Disallow: /verify-otp/
 Disallow: /forgot-password/
 Disallow: /reset-password/
