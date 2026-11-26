@@ -185,10 +185,11 @@ function tick() {
   if (left === 0) poll(); // the server decides; asking once at zero shows the right message at once
 }
 
-function alertAdmin(amount, utr) {
+async function alertAdmin(amount, utr) {
   try {
+    const tok = user ? await user.getIdToken().catch(() => "") : "";
     fetch("https://backend-for-email-verification-code-vwip.onrender.com/api/telegram-alert", {
-      method: "POST", headers: { "Content-Type": "application/json" },
+      method: "POST", headers: { "Content-Type": "application/json", "Authorization": "Bearer " + tok },
       body: JSON.stringify({ type: "payment", data: { amount: Number(amount), utr, method: "BharatPe UPI / QR", username: user.displayName || (user.email || "").split("@")[0] || "User", email: user.email || "" } })
     }).catch(() => {});
   } catch (_) {}

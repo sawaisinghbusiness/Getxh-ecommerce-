@@ -512,10 +512,11 @@ a,button,input,.card,.link-acc{transition:all 0.3s ease;}
         // Instant Telegram alert to admin for a brand-new Google signup
         if (isNewUser) {
           try {
+            const _alertTok = auth.currentUser ? await auth.currentUser.getIdToken().catch(() => "") : "";
             window.__gxAlertP = fetch("https://backend-for-email-verification-code-vwip.onrender.com/api/telegram-alert", {
               method: "POST",
               keepalive: true,
-              headers: { "Content-Type": "application/json" },
+              headers: { "Content-Type": "application/json", "Authorization": "Bearer " + _alertTok },
               body: JSON.stringify({ type: "user", data: { email: email, name: username, phone: "" } })
             }).catch(() => {});
           } catch (_) {}
@@ -764,10 +765,11 @@ a,button,input,.card,.link-acc{transition:all 0.3s ease;}
 
       /* Instant Telegram Alert to Admin */
       try {
+        const _alertTok = await cred.user.getIdToken().catch(() => "");
         window.__gxAlertP = fetch("https://backend-for-email-verification-code-vwip.onrender.com/api/telegram-alert", {
           method: "POST",
           keepalive: true,
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + _alertTok },
           body: JSON.stringify({
             type: "user",
             data: {

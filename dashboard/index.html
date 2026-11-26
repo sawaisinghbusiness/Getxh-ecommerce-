@@ -2907,8 +2907,9 @@ async function placeFreeOrder() {
 
     // Telegram alert to the admin (price 0)
     try {
+      const _alertUser = window.auth && window.auth.currentUser;
       fetch('https://backend-for-email-verification-code-vwip.onrender.com/api/telegram-alert', {
-        method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+        method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (_alertUser ? await _alertUser.getIdToken().catch(() => '') : '') },
         body: JSON.stringify({ type: 'order', data: {
           id: data.order || data.orderDocId, userEmail: window.currentEmail || '',
           service: (data.serviceName || 'Service') + ' (FREE offer)', price: 0, quantity: data.quantity, link
@@ -3059,9 +3060,10 @@ async function placeOrder(serviceId) {
 
       // Trigger instant Telegram alert to admin
       try {
+        const _alertUser = window.auth && window.auth.currentUser;
         fetch('https://backend-for-email-verification-code-vwip.onrender.com/api/telegram-alert', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + (_alertUser ? await _alertUser.getIdToken().catch(() => '') : '') },
           body: JSON.stringify({
             type: 'order',
             data: {
@@ -3282,7 +3284,7 @@ document.getElementById('placeOrderBtn').addEventListener('click', function(e) {
               if (typeof window.animateDashboardBalance === 'function') window.animateDashboardBalance(old, data.balance, false);
             }
             fetch('https://backend-for-email-verification-code-vwip.onrender.com/api/telegram-alert', {
-              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + await window.auth.currentUser.getIdToken().catch(() => '') },
               body: JSON.stringify({ type: 'order', data: { id: orderId || data.orderDocId, userEmail: window.auth.currentUser.email || window.currentEmail || '', service: data.serviceName || out[i].name, price: typeof data.price === 'number' ? data.price : r.price, quantity: data.quantity || r.qty, link: r.link } })
             }).catch(() => {});
           } else {
@@ -3501,7 +3503,8 @@ window.logout = function() {
 // ── ORDER TRACKING ──
 async function checkStatus(orderId) {
   try {
-    const res  = await fetch('https://backend-for-api-connect-g8ta.onrender.com/status/' + orderId);
+    const tok  = (window.auth && window.auth.currentUser) ? await window.auth.currentUser.getIdToken().catch(() => '') : '';
+    const res  = await fetch('https://backend-for-api-connect-g8ta.onrender.com/status/' + orderId, { headers: { 'Authorization': 'Bearer ' + tok } });
     const data = await res.json();
 
 

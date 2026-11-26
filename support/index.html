@@ -1559,7 +1559,7 @@ window.createTicket = async function () {
     try {
       fetch("https://backend-for-email-verification-code-vwip.onrender.com/api/telegram-alert", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + await currentUser.getIdToken().catch(() => "") },
         body: JSON.stringify({
           type: "ticket",
           data: {

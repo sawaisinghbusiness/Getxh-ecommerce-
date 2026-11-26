@@ -804,7 +804,8 @@ async function fetchAndUpdateOrder(apiOrderId, eid, docId, provider) {
   // Skip API polling if admin has manually overridden this order's status
   if (docId && window._adminOverriddenOrders.has(docId)) return;
   try {
-    const res  = await fetch('https://backend-for-api-connect-g8ta.onrender.com/status/' + apiOrderId + (provider ? '?p=' + encodeURIComponent(provider) : ''));
+    const tok  = window._getIdToken ? await window._getIdToken().catch(() => '') : '';
+    const res  = await fetch('https://backend-for-api-connect-g8ta.onrender.com/status/' + apiOrderId + (provider ? '?p=' + encodeURIComponent(provider) : ''), { headers: { 'Authorization': 'Bearer ' + tok } });
     if (!res.ok) return;
     const data = await res.json();
 

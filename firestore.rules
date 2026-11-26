@@ -49,14 +49,12 @@ service cloud.firestore {
     }
 
     // ── 3. Orders ──
-    // SECURITY: Orders are created by the server (/order) with the server-side price.
-    //           Users can only update status-related fields on their own orders.
+    // SECURITY: Orders are created by the server (/order) with the server-side price, and their
+    //           status/remains are saved by the server from the provider (/status and the sync timer).
+    //           Customers can no longer edit them (a fake "Partial/Cancelled" could mislead refunds).
     match /orders/{orderId} {
       allow read: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
-      allow create: if isAdmin();
-      allow update: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid &&
-        onlyChanged(['status', 'apiStatus', 'updatedAt', 'remains', 'start_count', 'end_count', 'completedAt']));
-      allow delete: if isAdmin();
+      allow create, update, delete: if isAdmin();
     }
 
     // ── 4. Tickets & Support ──

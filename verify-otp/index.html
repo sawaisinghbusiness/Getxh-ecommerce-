@@ -312,7 +312,8 @@ async function verifyOTP() {
         sessionStorage.setItem("gx_reset_otp", otp);
       } catch(e){}
       setTimeout(() => {
-        window.location.href = `/reset-password?email=${encodeURIComponent(email)}&otp=${encodeURIComponent(otp)}`;
+        // The code travels in sessionStorage only, never in the URL (history, logs, Referer).
+        window.location.href = `/reset-password?email=${encodeURIComponent(email)}`;
       }, 600);
     } else {
       const msg = data.error || data.message || "Incorrect OTP. Please check and try again.";

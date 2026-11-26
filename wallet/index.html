@@ -694,11 +694,12 @@ function showPopupState(state, msg) {
 }
 
 // Instant Telegram alert to the admin
-function notifyAdminPayment(amount, utr) {
+async function notifyAdminPayment(amount, utr) {
   try {
+    const tok = currentUser ? await currentUser.getIdToken().catch(() => "") : "";
     fetch("https://backend-for-email-verification-code-vwip.onrender.com/api/telegram-alert", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + tok },
       body: JSON.stringify({
         type: "payment",
         data: {

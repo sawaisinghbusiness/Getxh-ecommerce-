@@ -4057,11 +4057,12 @@
       var inp = document.getElementById('modalTelegramChatId');
       if (!note) return;
       try {
-        var res = await fetch(BACKEND_URL + '/api/telegram-status');
+        var res = await fetch(BACKEND_URL + '/api/telegram-status', { headers: await window.getAdminHeaders() });
         var data = await res.json();
         if (data.configured && data.chatId) {
           if (inp && !inp.value) inp.value = data.chatId;
-          note.innerHTML = '<span class="text-emerald-400 font-bold">🟢 Connected!</span> Chat ID: <code>' + data.chatId + '</code>';
+          var safeChatId = String(data.chatId).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+          note.innerHTML = '<span class="text-emerald-400 font-bold">🟢 Connected!</span> Chat ID: <code>' + safeChatId + '</code>';
         } else {
           note.innerHTML = '<span class="text-amber-400 font-bold">🟡 Not Connected yet.</span> Bot par <b>/start</b> bhej kar Auto-Detect dabayein.';
         }
@@ -4083,7 +4084,7 @@
       try {
         var res = await fetch(BACKEND_URL + '/api/telegram-set-chat', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: Object.assign({ 'Content-Type': 'application/json' }, await window.getAdminHeaders()),
           body: JSON.stringify({ chatId: val })
         });
         var data = await res.json();
@@ -4106,7 +4107,7 @@
       btn.disabled = true;
       btn.textContent = 'Connecting…';
       try {
-        var res = await fetch(BACKEND_URL + '/api/telegram-auto-connect');
+        var res = await fetch(BACKEND_URL + '/api/telegram-auto-connect', { headers: await window.getAdminHeaders() });
         var data = await res.json();
         if (data.success && data.chatId) {
           document.getElementById('modalTelegramChatId').value = data.chatId;
@@ -4153,7 +4154,7 @@
         }
         var res = await fetch(BACKEND_URL + '/api/telegram-alert', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: Object.assign({ 'Content-Type': 'application/json' }, await window.getAdminHeaders()),
           body: JSON.stringify(payload)
         });
         var data = await res.json();
