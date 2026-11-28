@@ -7,14 +7,15 @@ async function main() {
   if (!response.ok) throw new Error(`Blog API returned ${response.status}`);
   const posts = await response.json();
   if (!Array.isArray(posts)) throw new Error('Invalid blog API response');
+  const { renderPosts } = require('./prerender-blogs');
+  await renderPosts(posts, root);
   const original = await fs.readFile(path.join(root, 'sitemap.xml'), 'utf8');
   const staticUrls = [...original.matchAll(/<url>[\s\S]*?<\/url>/g)].map(match => match[0]).filter(xml => !/<loc>https:\/\/getxh\.in\/blog\//.test(xml));
   const blogUrls = posts.sort((a,b) => a.slug.localeCompare(b.slug)).map(post => {
     if (!post.slug) throw new Error('Missing blog identifier');
     const modified = post.updatedAt || post.publishedAt;
     if (!modified || Number.isNaN(Date.parse(modified))) throw new Error(`Missing valid date for ${post.slug}`);
-    const url = new URL('/blog/', 'https://getxh.in');
-    url.searchParams.set('id', post.slug);
+    const url = new URL('/blog/' + encodeURIComponent(post.slug) + '/', 'https://getxh.in');
     return `<url><loc>${escapeXml(url.href)}</loc><lastmod>${new Date(modified).toISOString()}</lastmod></url>`;
   });
   const header = original.slice(0, original.indexOf('<url>'));

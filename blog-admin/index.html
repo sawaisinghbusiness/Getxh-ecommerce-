@@ -633,7 +633,7 @@ window.openEditPost = function(id) {
   document.getElementById('fCoverAlt').value = post.coverAlt || '';
   document.getElementById('fBody').value = post.body || '';
   document.getElementById('previewBar').style.display = 'block';
-  document.getElementById('previewLink').textContent = `/blog/?id=${id}`;
+  document.getElementById('previewLink').textContent = `/blog/${encodeURIComponent(id)}/`;
   setToggle(isPublished);
   document.getElementById('saveStatus').textContent = '';
   showSection('editor');
@@ -692,7 +692,7 @@ window.savePost = async function() {
       });
       editingId = ref.id;
       document.getElementById('previewBar').style.display = 'block';
-      document.getElementById('previewLink').textContent = `/blog/?id=${ref.id}`;
+      document.getElementById('previewLink').textContent = `/blog/${encodeURIComponent(ref.id)}/`;
       document.getElementById('editorTitle').textContent = 'Edit Post';
       showToast('Post saved!', 'success');
     }

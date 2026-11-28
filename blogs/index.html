@@ -524,7 +524,7 @@ function renderCards(posts, searching = false) {
     const dateStr = formatDate(post.publishedAt || post.createdAt);
 
     return `
-    <a href="/blog/?id=${escHtml(post.id)}" class="blog-card">
+    <a href="/blog/${encodeURIComponent(post.id)}/" class="blog-card">
       ${imgHtml}
       <div class="blog-card-body">
         ${post.category ? `<div class="blog-card-category">${escHtml(post.category)}</div>` : ''}

@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+(function () {
+  const id = new URLSearchParams(location.search).get('id');
+  if (id) location.replace('/blog/' + encodeURIComponent(id) + '/' + location.hash);
+})();
+</script>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Blog Post | GETXH™ – SMM Panel India</title>
@@ -637,7 +643,7 @@ function showNotFound() {
 
 async function loadPost() {
   const params = new URLSearchParams(location.search);
-  const id = params.get('id');
+  const id = params.get('id') || decodeURIComponent(location.pathname.split('/').filter(Boolean)[1] || '');
   if (!id) { window.location.replace('/blogs'); return; }
 
   try {
@@ -648,10 +654,9 @@ async function loadPost() {
 
     // Update page title and meta
     document.title = post.seoTitle || `${post.title || 'Article'} | GETXH Blog`;
-    const canonical = document.createElement('link');
+    const canonical = document.querySelector('link[rel="canonical"]') || document.createElement('link');
     canonical.rel = 'canonical';
-    const postUrl = new URL('/blog/', 'https://getxh.in');
-    postUrl.searchParams.set('id', snap.id);
+    const postUrl = new URL('/blog/' + encodeURIComponent(snap.id) + '/', 'https://getxh.in');
     canonical.href = postUrl.href;
     document.head.appendChild(canonical);
     const description = post.seoDescription || post.excerpt;
