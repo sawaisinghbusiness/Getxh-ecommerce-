@@ -365,7 +365,7 @@ html,body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);
             New Post
           </button>
         </div>
-        <div id="postsList"></div>
+        <button type="button" class="btn-new" onclick="rebuildBlogPages(this)">Rebuild blog pages</button><div id="postsList"></div>
       </div>
 
       <!-- EDITOR SECTION -->
@@ -592,6 +592,25 @@ window.toggleMobileSidebar = function(force) {
   bd.classList.toggle('open', isOpen);
 };
 
+
+window.rebuildBlogPages = async function (button) {
+  if (button) button.disabled = true;
+  try {
+    const user = auth.currentUser;
+    if (!user) throw new Error('Sign in as admin first.');
+    const response = await fetch('https://backend-for-api-connect-g8ta.onrender.com/admin/blogs/rebuild', {
+      method: 'POST', headers: { Authorization: 'Bearer ' + await user.getIdToken() }
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Rebuild failed');
+    if (button) alert('Rebuild requested. GitHub Actions will publish the pages.');
+    return true;
+  } catch (error) {
+    alert('Blog data is saved, but the page rebuild was not requested: ' + error.message + ' Use Rebuild blog pages to retry.');
+    return false;
+  } finally { if (button) button.disabled = false; }
+};
+
 // ── EDITOR ──
 window.showSection = function(section) {
   window.toggleMobileSidebar(false);
@@ -683,6 +702,7 @@ window.savePost = async function() {
         ...(isPublished && !allPosts.find(p=>p.id===editingId)?.publishedAt
           ? { publishedAt: serverTimestamp() } : {}),
       });
+      await window.rebuildBlogPages();
       showToast('Post updated!', 'success');
     } else {
       const ref = await addDoc(collection(db, 'blogs'), {
@@ -694,6 +714,7 @@ window.savePost = async function() {
       document.getElementById('previewBar').style.display = 'block';
       document.getElementById('previewLink').textContent = `/blog/${encodeURIComponent(ref.id)}/`;
       document.getElementById('editorTitle').textContent = 'Edit Post';
+      await window.rebuildBlogPages();
       showToast('Post saved!', 'success');
     }
   } catch(e) {
@@ -715,6 +736,7 @@ window.confirmDelete = async function() {
   if (!deleteTargetId) return;
   try {
     await deleteDoc(doc(db, 'blogs', deleteTargetId));
+    await window.rebuildBlogPages();
     showToast('Post deleted.', 'success');
     closeDeleteModal();
     loadPosts();

@@ -2,15 +2,22 @@ name: Update sitemap
 on:
   schedule:
     - cron: '30 3 * * *'
+  repository_dispatch:
+    types: [blog-changed]
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
+  id-token: write
 concurrency:
   group: sitemap
   cancel-in-progress: false
 jobs:
   generate:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,3 +35,10 @@ jobs:
             git commit -m 'Update published blog sitemap'
             git push origin HEAD:master
           fi
+      - name: Upload generated site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy generated site
+        id: deployment
+        uses: actions/deploy-pages@v4
