@@ -1964,7 +1964,7 @@
                 </label>
                 <span class="text-xs text-slate-500 text-center font-semibold sm:text-left">OR</span>
                 <!-- Image URL Input -->
-                <input type="text" id="adminBlogCoverImage" oninput="updateAdminBlogImagePreview(this.value)"
+                <label for="adminBlogCoverAlt">Alt text</label><input id="adminBlogCoverAlt" class="adm-field" placeholder="Describe the cover image"><input type="text" id="adminBlogCoverImage" oninput="updateAdminBlogImagePreview(this.value)"
                   placeholder="Paste Image URL (https://...)" class="adm-field flex-1 text-xs" />
               </div>
               <!-- Live Preview Frame -->
@@ -6243,7 +6243,7 @@
       document.getElementById('adminBlogFocusKeyword').value = '';
       document.getElementById('adminBlogSeoDescription').value = '';
       document.getElementById('adminBlogSeoTitle').value = '';
-      document.getElementById('adminBlogCoverImage').value = '';
+      document.getElementById('adminBlogCoverImage').value = ''; document.getElementById('adminBlogCoverAlt').value = '';
       document.getElementById('adminBlogFileInput').value = '';
       document.getElementById('adminBlogBody').value = '';
       document.getElementById('adminBlogPublishedToggle').checked = false;
@@ -6266,7 +6266,7 @@
       document.getElementById('adminBlogFocusKeyword').value = post.focusKeyword || '';
       document.getElementById('adminBlogSeoDescription').value = post.seoDescription || '';
       document.getElementById('adminBlogSeoTitle').value = post.seoTitle || '';
-      document.getElementById('adminBlogCoverImage').value = post.coverImage || '';
+      document.getElementById('adminBlogCoverImage').value = post.coverImage || ''; document.getElementById('adminBlogCoverAlt').value = post.coverAlt || '';
       document.getElementById('adminBlogFileInput').value = '';
       document.getElementById('adminBlogBody').value = post.body || '';
       const isPub = post.published === true;
@@ -6332,7 +6332,7 @@
     };
 
     window.clearAdminBlogCoverImage = function () {
-      document.getElementById('adminBlogCoverImage').value = '';
+      document.getElementById('adminBlogCoverImage').value = ''; document.getElementById('adminBlogCoverAlt').value = '';
       document.getElementById('adminBlogFileInput').value = '';
       updateAdminBlogImagePreview('');
     };
@@ -6376,7 +6376,7 @@
         excerpt,
         body,
         category: category || 'General',
-        coverImage: coverImage || '',
+        coverImage: coverImage || '', coverAlt: document.getElementById('adminBlogCoverAlt').value.trim(),
         seoTitle: document.getElementById('adminBlogSeoTitle').value.trim(),
         seoDescription: document.getElementById('adminBlogSeoDescription').value.trim(),
         focusKeyword: document.getElementById('adminBlogFocusKeyword').value.trim(),

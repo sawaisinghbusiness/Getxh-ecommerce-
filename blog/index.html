@@ -666,7 +666,7 @@ async function loadPost() {
     }
 
     const imgHtml = post.coverImage
-      ? `<div class="cover-wrap"><img class="cover-img" src="${escHtml(post.coverImage)}" alt="${escHtml(post.title)}" onerror="this.parentElement.innerHTML='<div class=cover-placeholder>📝</div>'"></div>`
+      ? `<div class="cover-wrap"><img class="cover-img" src="${escHtml(post.coverImage)}" alt="${escHtml(post.coverAlt || post.title)}" onerror="this.parentElement.innerHTML='<div class=cover-placeholder>📝</div>'"></div>`
       : '';
 
     const readTime = estimateReadTime(post.body);

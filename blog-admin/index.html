@@ -396,6 +396,7 @@ html,body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);
 
           <div class="form-group">
             <label class="form-label">Cover Image URL</label>
+            <label class="form-label" for="fCoverAlt">Alt text</label><input class="form-input" id="fCoverAlt" placeholder="Describe the cover image"/>
             <input class="form-input" id="fCoverImage" placeholder="https://images.unsplash.com/..."/>
             <div class="form-hint">Paste any image URL. Unsplash works great: unsplash.com → copy image address.</div>
           </div>
@@ -610,6 +611,7 @@ window.openNewPost = function() {
   document.getElementById('fCategory').value = '';
   document.getElementById('fExcerpt').value = '';
   document.getElementById('fCoverImage').value = '';
+  document.getElementById('fCoverAlt').value = '';
   document.getElementById('fBody').value = '';
   document.getElementById('previewBar').style.display = 'none';
   setToggle(false);
@@ -628,6 +630,7 @@ window.openEditPost = function(id) {
   document.getElementById('fCategory').value = post.category || '';
   document.getElementById('fExcerpt').value = post.excerpt || '';
   document.getElementById('fCoverImage').value = post.coverImage || '';
+  document.getElementById('fCoverAlt').value = post.coverAlt || '';
   document.getElementById('fBody').value = post.body || '';
   document.getElementById('previewBar').style.display = 'block';
   document.getElementById('previewLink').textContent = `/blog/?id=${id}`;
@@ -668,6 +671,7 @@ window.savePost = async function() {
     body,
     category: document.getElementById('fCategory').value.trim(),
     coverImage: document.getElementById('fCoverImage').value.trim(),
+    coverAlt: document.getElementById('fCoverAlt').value.trim(),
     published: isPublished,
   };
 
