@@ -794,9 +794,14 @@ async function loadPost() {
   const id = params.get('id') || decodeURIComponent(location.pathname.split('/').filter(Boolean)[1] || '');
   if (!id) { window.location.replace('/blogs'); return; }
 
+  const hasPrerenderedArticle = Boolean(document.querySelector('#articleContent .post-title'));
+
   try {
     const snap = await getDoc(doc(db, 'blogs', id));
-    if (!snap.exists() || snap.data().published !== true) { showNotFound(); return; }
+    if (!snap.exists() || snap.data().published !== true) {
+      if (!hasPrerenderedArticle || !snap.metadata.fromCache) showNotFound();
+      return;
+    }
 
     const post = { id: snap.id, ...snap.data() };
 
@@ -843,7 +848,7 @@ async function loadPost() {
     `;
   } catch (err) {
     console.error('[blog]', err);
-    showNotFound();
+    if (!hasPrerenderedArticle) showNotFound();
   }
 }
 
