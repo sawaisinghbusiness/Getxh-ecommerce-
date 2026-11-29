@@ -37,6 +37,19 @@ async function renderPosts(posts, root) {
     html = html.replace(/(<article[^>]*id="articleContent"[^>]*>)[\s\S]*?<\/article>/, '$1\n' + content.replace(/\$/g,'$$$$') + '\n</article>');
     pages.push({id:post.slug,html});
   }
+  const listingPath = path.join(root, 'blogs/index.html');
+  const listing = await fs.readFile(listingPath, 'utf8');
+  const start = '<!-- Published articles -->';
+  const end = '<!-- End published articles -->';
+  const from = listing.indexOf(start);
+  const to = listing.indexOf(end, from);
+  if (from < 0 || to < 0) throw new Error('Missing blog listing markers');
+
+  const links = [...posts]
+    .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
+    .map(post => `<a class="blog-card" href="/blog/${post.slug}/"><div class="blog-card-body"><h2 class="blog-card-title">${escapeHtml(post.title)}</h2><p class="blog-card-excerpt">${escapeHtml(post.excerpt)}</p></div></a>`);
+  const cards = links.join('\n') || '<p>No articles published yet.</p>';
+  await fs.writeFile(listingPath, listing.slice(0, from + start.length) + '\n' + cards + '\n' + listing.slice(to));
   for (const page of pages) {
     const directory = path.join(root,'blog',page.id);
     await fs.mkdir(directory,{recursive:true});

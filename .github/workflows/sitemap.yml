@@ -28,10 +28,10 @@ jobs:
       - run: node scripts/generate-sitemap.js
       - name: Commit sitemap changes
         run: |
-          if [ -n "$(git status --porcelain -- sitemap.xml blog)" ]; then
+          if [ -n "$(git status --porcelain -- sitemap.xml blog blogs/index.html)" ]; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add sitemap.xml blog
+            git add sitemap.xml blog blogs/index.html
             git commit -m 'Update published blog sitemap'
             git push origin HEAD:master
           fi

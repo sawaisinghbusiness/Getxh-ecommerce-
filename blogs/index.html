@@ -410,40 +410,14 @@ body::before { content:none; }
   <div class="container">
     <label id="blogSearchLabel" hidden style="margin-bottom:16px">Search articles <input id="blogSearch" type="search" style="border:1px solid #cbd5e1;border-radius:8px;padding:10px" placeholder="Title or topic"></label>
     <div class="blog-grid" id="blogGrid">
-      <!-- Skeleton cards -->
-      <div class="sk-card">
-        <div class="sk-img skeleton"></div>
-        <div class="sk-body">
-          <div class="sk-tag skeleton"></div>
-          <div class="sk-title skeleton"></div>
-          <div class="sk-title2 skeleton"></div>
-          <div class="sk-line skeleton"></div>
-          <div class="sk-line2 skeleton"></div>
-          <div class="sk-meta"><div class="sk-date skeleton"></div><div class="sk-read skeleton"></div></div>
-        </div>
-      </div>
-      <div class="sk-card">
-        <div class="sk-img skeleton"></div>
-        <div class="sk-body">
-          <div class="sk-tag skeleton"></div>
-          <div class="sk-title skeleton"></div>
-          <div class="sk-title2 skeleton"></div>
-          <div class="sk-line skeleton"></div>
-          <div class="sk-line2 skeleton"></div>
-          <div class="sk-meta"><div class="sk-date skeleton"></div><div class="sk-read skeleton"></div></div>
-        </div>
-      </div>
-      <div class="sk-card">
-        <div class="sk-img skeleton"></div>
-        <div class="sk-body">
-          <div class="sk-tag skeleton"></div>
-          <div class="sk-title skeleton"></div>
-          <div class="sk-title2 skeleton"></div>
-          <div class="sk-line skeleton"></div>
-          <div class="sk-line2 skeleton"></div>
-          <div class="sk-meta"><div class="sk-date skeleton"></div><div class="sk-read skeleton"></div></div>
-        </div>
-      </div>
+      <!-- Published articles -->
+<a class="blog-card" href="/blog/54xLCLin3A73T90gEArI/"><div class="blog-card-body"><h2 class="blog-card-title">Instagram Direct App Kya Hai? Features aur India Launch Update</h2><p class="blog-card-excerpt">Instagram ne Direct naam ka alag messaging app announce kiya hai. Jaaniye iske features, Instagram account se connection aur India launch par abhi kya confirmed hai.</p></div></a>
+<a class="blog-card" href="/blog/beoCtlGCvJT7bGiUMieS/"><div class="blog-card-body"><h2 class="blog-card-title">Instagram Features: 90-Minute Videos Explained</h2><p class="blog-card-excerpt">Instagram is testing Features, horizontal videos up to 90 minutes long. Here&#39;s what it is, who can use it, whether creators get paid, and what Indian creators should do now.</p></div></a>
+<a class="blog-card" href="/blog/TYdisqOzZjQGEud1eIxU/"><div class="blog-card-body"><h2 class="blog-card-title">Instagram Finally Lets You Edit Stories: A Creator’s Guide to the New 15-Minute Window</h2><p class="blog-card-excerpt">Instagram now lets you edit Stories for 15 minutes after posting, without losing views or replies. Here’s what you can change, how to do it, and how creators can use it.</p></div></a>
+<a class="blog-card" href="/blog/62yjBbVgMMj5oJcdI4Rd/"><div class="blog-card-body"><h2 class="blog-card-title">YouTube watch time kaise badhaye</h2><p class="blog-card-excerpt">Views aa rahe hain par watch time nahi badh raha? Ye 8 tarike aapki videos pe logon ko zyada der tak rokenge. Saath mein 2027 ka naya monetization rule bhi samjho.</p></div></a>
+<a class="blog-card" href="/blog/2yi1TfvhNcYp6bvOFfJu/"><div class="blog-card-body"><h2 class="blog-card-title">SMM Panel Kya Hai? India Me Best Cheapest SMM Panel Guide (2025)</h2><p class="blog-card-excerpt">SMM Panel kya hota hai, kaise kaam karta hai, legal hai ya nahi, aur India me sabse sasta social media marketing panel kaunsa hai — complete Hindi guide with stats, comparison table aur 12 FAQs.</p></div></a>
+<a class="blog-card" href="/blog/VFtQGISTQuvSIArrh98f/"><div class="blog-card-body"><h2 class="blog-card-title">Instagram Par Followers Kaise Badhaye — 5 Proven Tricks (2025)</h2><p class="blog-card-excerpt">Instagram par followers badhana mushkil lagta hai — lekin in 5 proven tricks se aap 2025 mein real growth dekh sakte ho. Organic se lekar instant methods tak, sab kuch yahan hai.</p></div></a>
+<!-- End published articles -->
     </div>
   </div>
 </div>
@@ -567,6 +541,7 @@ async function loadBlogs() {
   } catch (err) {
     console.error('[blogs]', err.code, err.message);
     const grid = document.getElementById('blogGrid');
+    if (grid.querySelector('a.blog-card')) return;
     grid.innerHTML = '<div class="empty-state"><p>Couldn’t load articles.</p><button type="button">Try again</button></div>';
     grid.querySelector('button').addEventListener('click', loadBlogs, { once: true });
   }
