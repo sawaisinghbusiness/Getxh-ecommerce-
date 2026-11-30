@@ -252,13 +252,6 @@ body::before{
   flex-shrink:0;
 }
 .blog-card-body{padding:22px;display:flex;flex-direction:column;flex:1;}
-.blog-card-category{
-  font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
-  color:var(--purple);background:rgba(124,58,237,0.08);
-  border:1px solid rgba(124,58,237,0.2);
-  padding:3px 10px;border-radius:99px;width:fit-content;
-  margin-bottom:12px;
-}
 .blog-card-title{
   font-size:17px;font-weight:700;line-height:1.4;
   color:var(--heading);margin-bottom:10px;
@@ -366,7 +359,6 @@ body::before { content:none; }
 .blog-card-img { background:#e9eef5; border-radius:8px; }
 .blog-card-img-placeholder { display:none; }
 .blog-card-body { padding:12px 0 16px; }
-.blog-card-category { background:none; padding:0; color:#2455a4; font-size:12px; letter-spacing:normal; text-transform:none; }
 .blog-card:hover .blog-card-title { text-decoration:underline; text-underline-offset:3px; }
 .blog-card:hover .blog-card-read svg { transform:none; }
 .empty-state { box-shadow:none; }
@@ -509,7 +501,6 @@ function renderCards(posts, searching = false) {
     <a href="/blog/${encodeURIComponent(post.id)}/" class="blog-card">
       ${imgHtml}
       <div class="blog-card-body">
-        ${post.category ? `<div class="blog-card-category">${escHtml(post.category)}</div>` : ''}
         <div class="blog-card-title">${escHtml(post.title || 'Untitled')}</div>
         ${post.excerpt ? `<div class="blog-card-excerpt">${escHtml(post.excerpt)}</div>` : ''}
         <div class="blog-card-meta">
