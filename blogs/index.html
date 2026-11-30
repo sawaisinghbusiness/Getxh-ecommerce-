@@ -203,9 +203,9 @@ body::before{
 .all-posts-pill{
   display:inline-flex;align-items:center;gap:6px;
   padding:7px 20px;border-radius:99px;
-  background:var(--grad);color:#ffffff;
+  background:#000;color:#fff;white-space:nowrap;
   font-size:13px;font-weight:700;
-  box-shadow:0 4px 16px rgba(124,58,237,0.3);
+  box-shadow:none;
 }
 
 /* ── CONTAINER ── */
@@ -356,7 +356,11 @@ body::before { content:none; }
 .nav-btn, .nav-btn:hover { box-shadow:none; transform:none; }
 :where(a, button, input, summary):focus-visible { outline:2px solid #2455a4; outline-offset:3px; }
 .blog-hero { max-width: 1160px; margin:auto; text-align:left; padding:36px 32px 12px; }
-.blog-hero p { margin:0; max-width:60ch; }
+#blogSearch { width:100%; padding:11px 14px; border:1px solid #cbd5e1; border-radius:8px; font:inherit; }
+#blogSearchLabel:not([hidden]) { display:block; margin-bottom:18px; }
+.blog-heading-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.blog-heading-row h1 { margin:0; }
+.blog-hero p { margin:6px 0 0; font-size:14px; line-height:1.5; }
 .blog-card, .blog-card:hover { border:0; border-radius:0; background:transparent; box-shadow:none; transform:none; }
 .blog-card { border-bottom:1px solid #dbe0e8; }
 .blog-card-img { background:#e9eef5; border-radius:8px; }
@@ -400,15 +404,18 @@ body::before { content:none; }
 <div class="page">
   <!-- HERO -->
   <div class="blog-hero">
-    
-    <h1>GETXH Blog</h1>
-    <p>Learn how to grow your social media presence. Guides, tips and latest news from GETXH.</p>
-    <div class="all-posts-pill">All Posts</div>
+    <label id="blogSearchLabel" hidden>
+      <input id="blogSearch" type="search" aria-label="Search articles" placeholder="Search articles by title or topic">
+    </label>
+    <div class="blog-heading-row">
+      <h1>GETXH Blog</h1>
+      <span class="all-posts-pill">All Posts</span>
+    </div>
+    <p>Social media guides and creator news.</p>
   </div>
 
   <!-- MAIN CONTENT -->
   <div class="container">
-    <label id="blogSearchLabel" hidden style="margin-bottom:16px">Search articles <input id="blogSearch" type="search" style="border:1px solid #cbd5e1;border-radius:8px;padding:10px" placeholder="Title or topic"></label>
     <div class="blog-grid" id="blogGrid">
       <!-- Published articles -->
 <a class="blog-card" href="/blog/UBg53W9GSNA7zkdnnt8c/"><div class="blog-card-body"><h2 class="blog-card-title">YouTube Shorts par phone se custom thumbnail kaise lagayein?</h2><p class="blog-card-excerpt">YouTube Studio mobile app se ab published Short ka cover bhi badal sakte ho. Jaaniye gallery se image kaise lagayein aur thumbnail design karte waqt text kahan rakhein taaki grid mein crop na ho.</p></div></a>
