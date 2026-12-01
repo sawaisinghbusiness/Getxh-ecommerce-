@@ -187,11 +187,6 @@ body::before{
 
 /* ── META ROW ── */
 .post-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;}
-.post-category{
-  font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
-  color:var(--purple);background:rgba(124,58,237,0.08);
-  padding:4px 12px;border-radius:99px;border:1px solid rgba(124,58,237,0.2);
-}
 .post-date,.post-reading-time{font-size:13.5px;color:var(--muted);font-weight:500;}
 .meta-dot{width:4px;height:4px;border-radius:50%;background:var(--border);}
 
@@ -420,7 +415,6 @@ body::before { content:none; }
 :where(a, button, input, summary):focus-visible { outline:2px solid #2455a4; outline-offset:3px; }
 .back-link:hover { transform:none; }
 .cover-wrap { border:0; box-shadow:none; }
-.post-category { background:none; color:#2455a4; padding:0; text-transform:none; letter-spacing:normal; }
 .post-meta { flex-wrap:wrap; row-gap:4px; }
 .post-body h2::after { content:none; }
 .post-body :is(table, details, pre, img), .post-body details:hover { box-shadow:none; }
@@ -683,7 +677,7 @@ body::before { content:none; }
 
 <!-- FOOTER -->
 <footer class="footer">
-  <p>© 2026 GETXH™. All rights reserved. Learn how to grow your social media presence with India's #1 SMM panel.</p>
+  <p>© 2026 GETXH™</p>
 </footer>
 
 <script type="module">
@@ -832,7 +826,6 @@ async function loadPost() {
     document.getElementById('articleContent').innerHTML = `
       ${imgHtml}
       <div class="post-meta">
-        ${post.category ? `<span class="post-category">${escHtml(post.category)}</span><span class="meta-dot"></span>` : ''}
         <span class="post-date">${formatDate(post.publishedAt || post.createdAt)}</span>
         <span class="meta-dot"></span>
         <span class="post-reading-time">${readTime}</span>

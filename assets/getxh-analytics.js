@@ -38,6 +38,10 @@
     clarityScript.src = 'https://www.clarity.ms/tag/zew78wjn1u';
     document.head.append(clarityScript);
   }
+  if (/^\/blogs?(?:\/|$)/.test(location.pathname)) {
+    if (localStorage.getItem(key) === 'yes') start();
+    return;
+  }
   for (const [title, choice] of [['Allow analytics', 'yes'], ['Decline analytics', 'no']]) {
     const action = document.createElement('button');
     action.type = 'button';
