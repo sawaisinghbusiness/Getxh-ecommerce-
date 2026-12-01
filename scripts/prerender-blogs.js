@@ -45,9 +45,11 @@ async function renderPosts(posts, root) {
   const to = listing.indexOf(end, from);
   if (from < 0 || to < 0) throw new Error('Missing blog listing markers');
 
+  const cardHelpers = listing.slice(listing.indexOf('function formatDate('), listing.indexOf('function renderCards('));
+  const renderCard = new Function(cardHelpers + '; return renderCard;')();
   const links = [...posts]
     .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
-    .map(post => `<a class="blog-card" href="/blog/${post.slug}/"><div class="blog-card-body"><h2 class="blog-card-title">${escapeHtml(post.title)}</h2><p class="blog-card-excerpt">${escapeHtml(post.excerpt)}</p></div></a>`);
+    .map(post => renderCard({ ...post, id: post.slug }));
   const cards = links.join('\n') || '<p>No articles published yet.</p>';
   await fs.writeFile(listingPath, listing.slice(0, from + start.length) + '\n' + cards + '\n' + listing.slice(to));
   for (const page of pages) {
