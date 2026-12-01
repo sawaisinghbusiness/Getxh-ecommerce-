@@ -15,9 +15,8 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      artifact_name: ${{ steps.pages_name.outputs.name }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,10 +34,23 @@ jobs:
             git commit -m 'Update published blog sitemap'
             git push origin HEAD:master
           fi
+      - name: Name this upload
+        id: pages_name
+        run: echo "name=github-pages-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
       - name: Upload generated site
         uses: actions/upload-pages-artifact@v3
         with:
+          name: ${{ steps.pages_name.outputs.name }}
           path: .
+  deploy:
+    needs: generate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy generated site
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.generate.outputs.artifact_name }}
