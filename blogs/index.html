@@ -665,6 +665,17 @@ function renderCards(posts, searching = false) {
   grid.innerHTML = posts.map(renderCard).join('');
 }
 
+const publishedCards = Array.from(document.querySelectorAll('#blogGrid a.blog-card'));
+const searchInput = document.getElementById('blogSearch');
+if (publishedCards.length) {
+  searchInput.oninput = () => {
+    const term = searchInput.value.trim().toLowerCase();
+    const matches = publishedCards.filter(card => card.textContent.toLowerCase().includes(term));
+    if (matches.length) document.getElementById('blogGrid').replaceChildren(...matches);
+    else renderCards([], true);
+  };
+}
+
 async function loadBlogs() {
   try {
     const snap = await getDocs(query(collection(db, 'blogs'), where('published', '==', true)));
@@ -676,7 +687,8 @@ async function loadBlogs() {
         const tb = b.publishedAt?.toMillis?.() || b.createdAt?.toMillis?.() || (b.createdAt ? new Date(b.createdAt).getTime() : 0);
         return tb - ta;
       });
-    const search = document.getElementById('blogSearch');
+    if (!posts.length && publishedCards.length) return;
+    const search = searchInput;
     document.getElementById('blogSearchLabel').hidden = posts.length === 0;
     search.oninput = () => {
       const term = search.value.trim().toLowerCase();
@@ -688,7 +700,7 @@ async function loadBlogs() {
   } catch (err) {
     console.error('[blogs]', err.code, err.message);
     const grid = document.getElementById('blogGrid');
-    if (grid.querySelector('a.blog-card')) return;
+    if (publishedCards.length || grid.querySelector('a.blog-card')) return;
     grid.innerHTML = '<div class="empty-state"><p>Couldn’t load articles.</p><button type="button">Try again</button></div>';
     grid.querySelector('button').addEventListener('click', loadBlogs, { once: true });
   }
