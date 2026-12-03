@@ -74,16 +74,24 @@
     ]
   }
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta name="theme-color" content="#090a0f">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background: #090a0f !important;
-      color: #fff;
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{
+      background-color:#090a0f !important;
+      overscroll-behavior:none !important;
+      overscroll-behavior-y:none !important;
+      -webkit-overscroll-behavior:none !important;
     }
+    html,body{
+      overscroll-behavior:none !important;
+      overscroll-behavior-y:none !important;
+      -webkit-overscroll-behavior:none !important;
+    }
+    body{font-family:'Inter',sans-serif;background:#090a0f;color:#cbd5e1;min-height:100vh;min-height:100dvh;line-height:1.7;}
     body::before{
       content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
       background:
@@ -97,46 +105,41 @@
       background-repeat:repeat;
       background-size:160px 160px;
     }
-    main {
-      position: relative;
-      z-index: 2;
-    }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 24px 60px rgba(2, 8, 23, 0.42);
-      backdrop-filter: blur(14px);
-    }
-    .section-card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .highlight-card {
-      background: rgba(99, 102, 241, 0.06);
-      border: 1px solid rgba(99, 102, 241, 0.15);
-    }
-    .service-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      color: #94a3b8;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-    .check-list li {
-      position: relative;
-      padding-left: 24px;
-    }
-    .check-list li::before {
-      content: '✓';
-      position: absolute;
-      left: 0;
-      color: #22d3ee;
-      font-weight: 700;
-    }
+    .wrap{position:relative;z-index:2;max-width:680px;margin:0 auto;padding:48px 24px 80px;}
+    .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:52px;}
+    .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:#64748b;text-decoration:none;cursor:pointer;background:none;border:none;padding:0;}
+    .back:hover{color:#94a3b8;}
+    .updated{font-size:12px;color:#334155;font-weight:500;}
+    .tag{font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#6366f1;margin-bottom:10px;}
+    h1{font-size:30px;font-weight:800;color:#f1f5f9;letter-spacing:-0.02em;margin-bottom:12px;}
+    .intro{font-size:15px;color:#64748b;line-height:1.75;margin-bottom:40px;}
+    .divider{height:1px;background:rgba(255,255,255,0.06);margin:28px 0;}
+    .section{margin-bottom:28px;}
+    .sec-num{font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#475569;margin-bottom:6px;}
+    h2{font-size:16px;font-weight:700;color:#e2e8f0;margin-bottom:8px;}
+    p{font-size:14px;color:#64748b;line-height:1.8;margin-bottom:8px;}
+    p strong{color:#94a3b8;}
+    a{color:#818cf8;text-decoration:none;}
+    a:hover{text-decoration:underline;}
+    ul{padding-left:0;list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:6px;}
+    ul li{font-size:14px;color:#64748b;padding-left:16px;position:relative;line-height:1.7;}
+    ul li::before{content:'–';position:absolute;left:0;color:#334155;}
+    .highlight{background:rgba(99,102,241,0.06);border-left:2px solid #6366f1;padding:12px 16px;border-radius:0 8px 8px 0;margin-bottom:28px;}
+    .highlight p{color:#8b9cf4;margin:0;}
+    .highlight strong{color:#a5b4fc;}
+    .alert{background:rgba(239,68,68,0.06);border-left:2px solid rgba(239,68,68,0.4);padding:12px 16px;border-radius:0 8px 8px 0;margin-bottom:16px;}
+    .alert p{color:#fca5a5;margin:0;}
+    .alert strong{color:#f87171;}
+    .note{background:rgba(99,102,241,0.04);border:1px solid rgba(99,102,241,0.1);border-radius:8px;padding:16px;margin-top:12px;margin-bottom:8px;}
+    .note p{color:#8b9cf4;margin:0;font-size:13px;}
+    .contact-box{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:24px;margin-top:12px;}
+    .contact-box p{margin-bottom:6px;}
+    .contact-box .label{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#475569;margin-bottom:4px;}
+    .contact-box .val{font-size:15px;font-weight:600;color:#f1f5f9;margin-bottom:12px;}
+    .contact-box .val a{color:#818cf8;font-weight:600;}
+    .thanks{margin-top:40px;padding:20px;background:rgba(99,102,241,0.04);border:1px solid rgba(99,102,241,0.1);border-radius:12px;text-align:center;}
+    .thanks p{color:#8b9cf4;margin:0;font-size:14px;}
+    .thanks strong{color:#a5b4fc;}
   </style>
   <script>if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
   <style>body{opacity:0;transition:opacity .18s ease}</style>
@@ -149,126 +152,136 @@
 <script src="/assets/getxh-analytics.js" defer></script>
 </head>
 <body>
-  <main class="min-h-screen px-4 py-8 sm:px-6">
-    <div class="mx-auto max-w-[800px]">
-      <div class="glass-card rounded-[28px] p-6 sm:p-8">
-        <button onclick="history.back()" class="inline-flex items-center rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-200 transition hover:border-cyan-400/40 hover:text-cyan-300">
-          &larr; Back
-        </button>
+<div class="wrap">
 
-        <header class="mt-6">
-          <p class="text-xs font-semibold uppercase tracking-[0.28em] text-cyan-300/80">About GETXH</p>
-          <h1 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">About Us</h1>
-          <p class="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
-            GETXH is a digital Social Media Marketing (SMM) platform designed to provide fast, reliable, and easy-to-use social media promotion services through a secure online dashboard.
-          </p>
-          <p class="mt-2 text-sm leading-7 text-slate-400 sm:text-base">
-            Our platform allows users to purchase a wide range of social media services, manage orders, track progress, and add funds through a simple wallet-based system.
-          </p>
-        </header>
+  <div class="top">
+    <button onclick="history.back()" class="back">← Back</button>
+    <span class="updated">Last updated: December 2026</span>
+  </div>
 
-        <section class="mt-8 space-y-4">
+  <div class="tag">About GETXH</div>
+  <h1>About Us</h1>
+  <p class="intro">GETXH is a digital Social Media Marketing (SMM) platform designed to provide fast, reliable, and easy-to-use social media promotion services through a secure online dashboard. Our platform allows users to purchase a wide range of social media services, manage orders, track progress, and add funds through a simple wallet-based system.</p>
 
-          <!-- Who We Are -->
-          <div class="section-card rounded-2xl p-5">
-            <h2 class="text-xl font-semibold">Who We Are</h2>
-            <p class="mt-3 text-sm leading-7 text-slate-300">
-              GETXH is committed to making social media service management simple, transparent, and accessible.
-            </p>
-            <p class="mt-2 text-sm leading-7 text-slate-400">
-              We continuously work to improve our platform by enhancing service quality, user experience, dashboard functionality, security, and overall reliability.
-            </p>
-          </div>
+  <!-- Who We Are -->
+  <div class="section">
+    <div class="sec-num">01</div>
+    <h2>Who We Are</h2>
+    <p>GETXH is committed to making social media service management simple, transparent, and accessible.</p>
+    <p>We continuously work to improve our platform by enhancing service quality, user experience, dashboard functionality, security, and overall reliability.</p>
+  </div>
 
-          <div class="section-card rounded-2xl p-5">
-            <h2 class="text-xl font-semibold">Our Founder</h2>
-            <p class="mt-3 text-sm leading-7 text-slate-300"><a class="text-blue-300 underline" href="/founder/">Sawai Singh Dohat</a> founded GETXH and is based in Barmer, Rajasthan, India.</p>
-            <h2 class="mt-5 text-xl font-semibold">Our Vision</h2>
-            <p class="mt-3 text-sm leading-7 text-slate-300">We want a creator in Barmer or a shop owner in any Indian town to feel confident making their first online promotion decision. That starts with knowing what a service offers, what it costs, and how to follow an order from start to finish.</p>
-          </div>
+  <div class="divider"></div>
 
-          <!-- Our Services -->
-          <div class="section-card rounded-2xl p-5">
-            <h2 class="text-xl font-semibold">Our Services</h2>
-            <p class="mt-3 text-sm leading-7 text-slate-300">
-              GETXH may provide services including, but not limited to:
-            </p>
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span class="service-tag">Followers</span>
-              <span class="service-tag">Likes</span>
-              <span class="service-tag">Views</span>
-              <span class="service-tag">Comments</span>
-              <span class="service-tag">Shares</span>
-              <span class="service-tag">Saves</span>
-              <span class="service-tag">Live Stream Services</span>
-              <span class="service-tag">Story Services</span>
-              <span class="service-tag">Social Media Engagement</span>
-              <span class="service-tag">Other Digital Marketing</span>
-            </div>
-            <p class="mt-4 text-xs leading-6 text-slate-500">
-              Service availability may change over time depending on platform policies and provider availability.
-            </p>
-          </div>
+  <!-- Our Founder -->
+  <div class="section">
+    <div class="sec-num">02</div>
+    <h2>Our Founder</h2>
+    <p><a href="/founder/">Sawai Singh Dohat</a> founded GETXH and is based in Barmer, Rajasthan, India.</p>
+  </div>
 
-          <!-- Our Mission -->
-          <div class="highlight-card rounded-2xl p-5">
-            <h2 class="text-xl font-semibold">Our Mission</h2>
-            <p class="mt-3 text-sm leading-7 text-slate-300">
-              Our mission is to provide a user-friendly platform where customers can easily manage social media promotion services through a fast, secure, and efficient ordering system.
-            </p>
-            <p class="mt-3 text-sm leading-7 text-slate-300">We focus on:</p>
-            <ul class="check-list mt-3 space-y-2 text-sm leading-7 text-slate-300">
-              <li>Reliable service delivery</li>
-              <li>Easy order management</li>
-              <li>Secure wallet payments</li>
-              <li>Responsive customer support</li>
-              <li>Continuous platform improvements</li>
-            </ul>
-          </div>
+  <div class="divider"></div>
 
-          <!-- Why Choose GETXH -->
-          <div class="section-card rounded-2xl p-5">
-            <h2 class="text-xl font-semibold">Why Choose GETXH</h2>
-            <p class="mt-3 text-sm leading-7 text-slate-300">We strive to offer:</p>
-            <ul class="check-list mt-3 space-y-2 text-sm leading-7 text-slate-300">
-              <li>Simple and modern dashboard</li>
-              <li>Secure wallet system</li>
-              <li>Fast order processing</li>
-              <li>Transparent order tracking</li>
-              <li>Multiple social media services</li>
-              <li>Regular platform updates</li>
-              <li>Dedicated customer support</li>
-            </ul>
-          </div>
+  <!-- Our Vision -->
+  <div class="section">
+    <div class="sec-num">03</div>
+    <h2>Our Vision</h2>
+    <p>We want a creator in Barmer or a shop owner in any Indian town to feel confident making their first online promotion decision. That starts with knowing what a service offers, what it costs, and how to follow an order from start to finish.</p>
+  </div>
 
-          <!-- Our Commitment -->
-          <div class="section-card rounded-2xl p-5">
-            <h2 class="text-xl font-semibold">Our Commitment</h2>
-            <p class="mt-3 text-sm leading-7 text-slate-300">
-              We are committed to operating our platform responsibly and continuously improving our services.
-            </p>
-            <p class="mt-2 text-sm leading-7 text-slate-400">
-              While we aim to provide reliable services, actual delivery speed, availability, and results may vary depending on third-party providers, platform policies, and technical factors beyond our control.
-            </p>
-          </div>
+  <div class="divider"></div>
 
-          <!-- Contact Us -->
-          <div class="section-card rounded-2xl p-5">
-            <h2 class="text-xl font-semibold">Contact Us</h2>
-            <p class="mt-3 text-sm leading-7 text-slate-300">
-              If you have any questions about GETXH or our services, you can contact us:
-            </p>
-            <div class="mt-4 space-y-2">
-              <p class="text-sm font-semibold text-white">GETXH</p>
-              <p class="text-sm text-slate-300">Email: <a href="mailto:agency@getxh.in" class="font-medium text-cyan-300 hover:underline">agency@getxh.in</a></p>
-              <p class="text-sm text-slate-300">Website: <a href="https://getxh.in" class="font-medium text-cyan-300 hover:underline">https://getxh.in</a></p>
-            </div>
-          </div>
-
-        </section>
-      </div>
+  <!-- Our Services -->
+  <div class="section">
+    <div class="sec-num">04</div>
+    <h2>Our Services</h2>
+    <p>GETXH may provide services including, but not limited to:</p>
+    <ul>
+      <li>Followers</li>
+      <li>Likes</li>
+      <li>Views</li>
+      <li>Comments</li>
+      <li>Shares</li>
+      <li>Saves</li>
+      <li>Live Stream Services</li>
+      <li>Story Services</li>
+      <li>Social Media Engagement</li>
+      <li>Other Digital Marketing</li>
+    </ul>
+    <div class="note">
+      <p>Service availability may change over time depending on platform policies and provider availability. See current prices on the <a href="/services/">services list</a>.</p>
     </div>
-  </main>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Our Mission -->
+  <div class="section">
+    <div class="sec-num">05</div>
+    <h2>Our Mission</h2>
+    <p>Our mission is to provide a user-friendly platform where customers can easily manage social media promotion services through a fast, secure, and efficient ordering system.</p>
+    <p>We focus on:</p>
+    <ul>
+      <li>Reliable service delivery</li>
+      <li>Easy order management</li>
+      <li>Secure wallet payments</li>
+      <li>Responsive customer support</li>
+      <li>Continuous platform improvements</li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Why Choose GETXH -->
+  <div class="section">
+    <div class="sec-num">06</div>
+    <h2>Why Choose GETXH</h2>
+    <p>We strive to offer:</p>
+    <ul>
+      <li>Simple and modern dashboard</li>
+      <li>Secure wallet system</li>
+      <li>Fast order processing</li>
+      <li>Transparent order tracking</li>
+      <li>Multiple social media services</li>
+      <li>Regular platform updates</li>
+      <li>Dedicated customer support</li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Our Commitment -->
+  <div class="section">
+    <div class="sec-num">07</div>
+    <h2>Our Commitment</h2>
+    <p>We are committed to operating our platform responsibly and continuously improving our services.</p>
+    <p>While we aim to provide reliable services, actual delivery speed, availability, and results may vary depending on third-party providers, platform policies, and technical factors beyond our control.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Contact Us -->
+  <div class="section">
+    <div class="sec-num">08</div>
+    <h2>Contact Us</h2>
+    <p>If you have any questions about GETXH or our services, you can contact us:</p>
+    <div class="contact-box">
+      <div class="label">Company</div>
+      <div class="val">GETXH</div>
+      <div class="label">Website</div>
+      <div class="val"><a href="https://getxh.in">https://getxh.in</a></div>
+      <div class="label">Email</div>
+      <div class="val"><a href="mailto:agency@getxh.in">agency@getxh.in</a></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="thanks">
+    <p>Thank you for choosing <strong>GETXH</strong>. We appreciate your trust and look forward to helping you grow.</p>
+  </div>
+
+</div>
 <script>requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.style.opacity=1))</script>
 </body>
 </html>
