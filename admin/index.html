@@ -5749,7 +5749,7 @@
             categories: window.DEFAULT_CATEGORIES || [],
             services: window.DEFAULT_SERVICES || {},
             updatedAt: Date.now(),
-            updatedBy: user.email || 'admin'
+            updatedBy: user.uid || 'admin'
           };
           await setDoc(doc(db, 'app_config', 'services_catalog'), catalogData);
           showAdminToast('✓ Services catalog seeded successfully!', false);
@@ -5804,7 +5804,7 @@
             categories: categories,
             services: services,
             updatedAt: Date.now(),
-            updatedBy: user.email || 'admin'
+            updatedBy: user.uid || 'admin'
           }, { merge: true });
 
           showAdminToast('✓ Service saved successfully!', false);
@@ -5831,7 +5831,7 @@
           await setDoc(doc(db, 'app_config', 'services_catalog'), {
             services: services,
             updatedAt: Date.now(),
-            updatedBy: user.email || 'admin'
+            updatedBy: user.uid || 'admin'
           }, { merge: true });
 
           showAdminToast((newStatus === 'active' ? '✓ Service enabled' : 'Service disabled'), false);
@@ -5856,7 +5856,7 @@
           await setDoc(doc(db, 'app_config', 'services_catalog'), {
             services: services,
             updatedAt: Date.now(),
-            updatedBy: user.email || 'admin'
+            updatedBy: user.uid || 'admin'
           }, { merge: true });
 
           showAdminToast('✓ Service deleted successfully', false);
@@ -5889,7 +5889,7 @@
             categories: categories,
             services: services,
             updatedAt: Date.now(),
-            updatedBy: user.email || 'admin'
+            updatedBy: user.uid || 'admin'
           }, { merge: true });
 
           showAdminToast('✓ Category added successfully!', false);
@@ -5917,7 +5917,7 @@
             'categories', remaining,
             new FieldPath('services', catId), deleteField(),
             'updatedAt', Date.now(),
-            'updatedBy', user.email || 'admin');
+            'updatedBy', user.uid || 'admin');
           showAdminToast('✓ Category deleted', false);
         } catch (err) {
           console.error('Error deleting category:', err);
