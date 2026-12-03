@@ -933,7 +933,7 @@ var SVCS={
    "id": 5853,
    "name": "YouTube Adwords Views - Indian [Min 50K]",
    "price": 165.748,
-   "min": 1,
+   "min": 50000,
    "max": 500000,
    "d": [
     "⏱ Start time: Instant",
