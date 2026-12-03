@@ -1,5 +1,11 @@
 name: Update sitemap
 on:
+  push:
+    branches: [master]
+    paths:
+      - scripts/prerender-blogs.js
+      - scripts/generate-sitemap.js
+      - blog/index.html
   schedule:
     - cron: '30 3 * * *'
   repository_dispatch:
