@@ -332,6 +332,7 @@ body::after{
 </style>
 <script src="/assets/getxh-analytics.js" defer></script>
 <script src="/assets/services-catalog.js"></script>
+<script src="/assets/services-live.js"></script>
 </head>
 <body>
 
@@ -443,24 +444,12 @@ function rebuildSvcKeyMap() {
   });
 }
 
-// Instant sync with cached catalog from Admin / Dashboard if available
+// Use the dashboard's cached catalogue if this browser has one, then the live one.
 try {
-  const _savedCat = localStorage.getItem('getxh_services_catalog');
-  if (_savedCat) {
-    const _parsed = JSON.parse(_savedCat);
-    if (Array.isArray(_parsed.categories) && _parsed.categories.length) {
-      CATS = _parsed.categories.map(c => {
-        let p = c.p;
-        if (!p) {
-          const cid = (c.id || '').toLowerCase();
-          p = cid.startsWith('yt-') ? 'youtube' : cid.startsWith('fb-') ? 'facebook' : cid.startsWith('tg-') ? 'telegram' : cid.startsWith('wa-') ? 'whatsapp' : 'instagram';
-        }
-        return { ...c, p };
-      });
-    }
-    if (_parsed.services && typeof _parsed.services === 'object' && Object.keys(_parsed.services).length) {
-      SVCS = _parsed.services;
-    }
+  const _savedCat = JSON.parse(localStorage.getItem('getxh_services_catalog') || 'null');
+  if (_savedCat && window.GETXH_CATALOG) {
+    const _pub = GETXH_CATALOG.publicCatalog(_savedCat.categories, _savedCat.services);
+    if (_pub.cats.length) { CATS = _pub.cats; SVCS = _pub.svcs; }
   }
 } catch(e) {}
 rebuildSvcKeyMap();
@@ -606,6 +595,13 @@ window.addEventListener('resize',()=>{
 });
 
 render();
+if (window.GETXH_CATALOG) {
+  GETXH_CATALOG.loadLiveCatalog().then(c => {
+    if (!c) return;
+    CATS = c.cats; SVCS = c.svcs;
+    rebuildSvcKeyMap(); render();
+  }).catch(() => {});
+}
 </script>
 </body>
 </html>

@@ -5,6 +5,8 @@ on:
     paths:
       - scripts/prerender-blogs.js
       - scripts/generate-sitemap.js
+      - scripts/sync-services-catalog.js
+      - assets/services-live.js
       - blog/index.html
   schedule:
     - cron: '30 3 * * *'
@@ -31,14 +33,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node scripts/sync-services-catalog.js
       - run: node scripts/generate-sitemap.js
       - name: Commit sitemap changes
         run: |
-          if [ -n "$(git status --porcelain -- sitemap.xml blog blogs/index.html)" ]; then
+          if [ -n "$(git status --porcelain -- sitemap.xml blog blogs/index.html assets/services-catalog.js)" ]; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add sitemap.xml blog blogs/index.html
-            git commit -m 'Update published blog sitemap'
+            git add sitemap.xml blog blogs/index.html assets/services-catalog.js
+            git commit -m 'Update published blog sitemap and services catalogue'
             git push origin HEAD:master
           fi
       - name: Name this upload
