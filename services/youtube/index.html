@@ -14,14 +14,16 @@
 <meta property="og:description" content="Compare GETXH YouTube services: views, likes, subscribers, native ad views, AdWords views and live stream views. See the price per 1,000 and order limits in rupees."/>
 <meta property="og:url" content="https://getxh.in/services/youtube/"/>
 <meta property="og:type" content="website"/>
-<meta property="og:image" content="https://getxh.in/GETXH%20WEB%20NEW%20LOGO.png"/>
+<meta property="og:image" content="https://getxh.in/assets/og-getxh.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
 <meta property="og:site_name" content="GETXH"/>
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="YouTube Services and Prices in India | GETXH"/>
 <meta name="twitter:description" content="Compare GETXH YouTube services: views, likes, subscribers, native ad views, AdWords views and live stream views. See the price per 1,000 and order limits in rupees."/>
-<meta name="twitter:image" content="https://getxh.in/GETXH%20WEB%20NEW%20LOGO.png"/>
+<meta name="twitter:image" content="https://getxh.in/assets/og-getxh.jpg"/>
 
 <!-- Favicon & PWA (Google Search Favicon Standards) -->
 <link rel="icon" href="/favicon.ico" sizes="any"/>
@@ -558,6 +560,7 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 
 // ── STATE ──
 let activePlatform='youtube';
+let activeFilter=null; // optional per-page service filter
 let searchQ='';
 const isMobile=()=>window.innerWidth<=700;
 
@@ -571,6 +574,7 @@ function render(){
     if(activePlatform!=='all'&&cat.p!==activePlatform) return;
     const svcs=(SVCS[cat.id]||[]).filter(s=>{
       if (s.status === 'inactive') return false;
+      if (activeFilter && !activeFilter(s)) return false;
       if(!searchQ) return true;
       const q=searchQ.trim().toLowerCase();
       const idQ = q.replace(/^[#\s]*(id\s*[:\-\s]*)?/i, '').trim();
