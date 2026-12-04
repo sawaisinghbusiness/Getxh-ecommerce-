@@ -117,7 +117,7 @@
   ]
 }
 </script>
-<meta name="theme-color" content="#090a0f">
+<meta name="theme-color" content="#ffffff">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 html{
@@ -377,18 +377,79 @@ body::after{
 .footer-links a:hover{color:#64748b;}
 .footer-copy{font-size:11px;color:#1e293b;}
 
+/* ── LIGHT THEME ── */
+html{background-color:#f8fafc !important;}
+html,body{background:#f8fafc;color:#0f172a;}
+body::before,body::after{display:none;}
+.navbar{background:rgba(255,255,255,0.92);border-bottom:1px solid #e2e8f0;}
+.nav-link{color:#475569;}
+.nav-link:hover,.nav-link.active{color:#0f172a;background:#f1f5f9;}
+.nav-ham span{background:#334155;}
+.nav-drawer{background:rgba(255,255,255,0.98);border-bottom:1px solid #e2e8f0;}
+.pg-title{color:#0f172a;}
+.pg-head p{color:#334155;}
+.pg-head a{color:#4f46e5;}
+.pg-sub{color:#475569;font-size:14px;}
+.pg-links{color:#475569;font-size:14px;}
+.pg-links a{color:#4f46e5;font-weight:600;}
+.search-box svg{opacity:0.6;color:#475569;}
+.search-box input{background:#fff;border:1px solid #cbd5e1;color:#0f172a;}
+.search-box input::placeholder{color:#94a3b8;}
+.search-box input:focus{border-color:#6366f1;}
+.cat-head{background:#fff;border:1px solid #e2e8f0;}
+.cat-head-label{color:#0f172a;}
+.cat-count{color:#475569;background:#f1f5f9;}
+.cat-chevron{color:#64748b;}
+.cat-body{border:1px solid #e2e8f0;border-top:none;background:#fff;}
+.svc-row{border-bottom:1px solid #f1f5f9;}
+.svc-row:hover{background:#f5f7ff;}
+.tbl-head{background:#f8fafc;border-bottom:1px solid #e2e8f0;}
+.th{color:#64748b;}
+.svc-id{color:#4f46e5;}
+.svc-name{color:#1e293b;}
+.svc-price{color:#0f172a;}
+.svc-min{color:#15803d;}
+.svc-max{color:#dc2626;}
+@media(max-width:700px){
+  .svc-row{background:#fff;}
+  .svc-row:hover{background:#f5f7ff;}
+  .meta-tag{background:#f8fafc;border:1px solid #e2e8f0;color:#475569;}
+  .meta-tag.price{color:#0f172a;border-color:#cbd5e1;}
+  .meta-tag.min{color:#15803d;border-color:#bbf7d0;background:#f0fdf4;}
+  .meta-tag.max{color:#dc2626;border-color:#fecaca;background:#fef2f2;}
+}
+.no-res{color:#64748b;}
+.modal-bg{background:rgba(15,23,42,0.45);}
+.modal{background:#fff;border:1px solid #e2e8f0;box-shadow:0 30px 60px rgba(15,23,42,0.25);}
+.m-row{background:#f8fafc;border:1px solid #e2e8f0;}
+.m-row span:first-child{color:#475569;}
+.m-row span:last-child{color:#0f172a;}
+.m-desc{background:#f8fafc;border:1px solid #e2e8f0;}
+.m-desc-title{color:#475569;}
+.m-desc li{color:#334155;}
+#mMin{color:#15803d !important;}
+#mMax{color:#dc2626 !important;}
+section[aria-labelledby="catalogue-pricing"]{margin-top:32px;color:#334155;font-size:14px;line-height:1.75;}
+section[aria-labelledby="catalogue-pricing"] h2{font-size:18px;color:#0f172a;margin-bottom:8px;}
+section[aria-labelledby="catalogue-pricing"] p{margin-bottom:8px;}
+section[aria-labelledby="catalogue-pricing"] a{color:#4f46e5;}
+.site-footer{border-top:1px solid #e2e8f0;background:#fff;}
+.footer-links a{color:#475569;}
+.footer-links a:hover{color:#0f172a;}
+.footer-copy{color:#64748b;}
+
 /* ── PLATFORM GUIDE ── */
 .svc-guide{margin-top:40px;max-width:760px;}
-.svc-guide h2{font-size:18px;font-weight:700;color:#f1f5f9;margin:28px 0 8px;}
-.svc-guide p,.svc-guide li{font-size:14px;color:#94a3b8;line-height:1.75;}
+.svc-guide h2{font-size:18px;font-weight:700;color:#0f172a;margin:28px 0 8px;}
+.svc-guide p,.svc-guide li{font-size:14px;color:#334155;line-height:1.75;}
 .svc-guide p{margin-bottom:8px;}
 .svc-guide ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin:8px 0 10px;}
 .svc-guide li{padding-left:16px;position:relative;}
-.svc-guide li::before{content:'–';position:absolute;left:0;color:#475569;}
-.svc-guide strong{color:#cbd5e1;}
-.svc-guide a{color:#818cf8;text-decoration:none;}
+.svc-guide li::before{content:'–';position:absolute;left:0;color:#94a3b8;}
+.svc-guide strong{color:#0f172a;}
+.svc-guide a{color:#4f46e5;text-decoration:none;}
 .svc-guide a:hover{text-decoration:underline;}
-.svc-guide .faq-q{font-size:15px;font-weight:600;color:#e2e8f0;margin:16px 0 4px;}
+.svc-guide .faq-q{font-size:15px;font-weight:600;color:#0f172a;margin:16px 0 4px;}
 </style>
 <script src="/assets/getxh-analytics.js" defer></script>
 <script src="/assets/services-catalog.js"></script>
@@ -398,7 +459,7 @@ body::after{
 
 <!-- NAV -->
 <nav class="navbar">
-  <a href="/" class="nav-logo"><img src="/assets/getxh-logo-light.webp" alt="GETXH" width="48" height="32"></a>
+  <a href="/" class="nav-logo"><img src="/assets/getxh-logo-nav.webp" alt="GETXH" width="48" height="32"></a>
   <div class="nav-links">
     <a href="/" class="nav-link">Home</a>
     <a href="/services/" class="nav-link active">Services</a>
