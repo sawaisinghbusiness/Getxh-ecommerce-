@@ -4,7 +4,7 @@ const escapeHtml = value => String(value || '').replace(/[&<>"']/g, c => ({'&':'
 const updateLinks = html => html.replace(/\/blog\/\?id=([A-Za-z0-9_-]+)/g, '/blog/$1/');
 const { createHash } = require('node:crypto');
 const site = 'https://getxh.in';
-const defaultPreview = new URL('/GETXH%20WEB%20NEW%20LOGO.png', site).href;
+const defaultPreview = new URL('/assets/og-getxh.jpg', site).href;
 async function publishCover(post, directory) {
   if (!post.coverImage) return '';
   if (!post.coverImage.startsWith('data:')) {
