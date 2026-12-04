@@ -2042,6 +2042,16 @@
               </label>
             </div>
 
+            <!-- Schedule -->
+            <div class="rounded-xl border border-white/8 bg-white/3 p-3">
+              <label for="adminBlogScheduleAt" class="text-xs font-bold text-white">Schedule publish (optional)</label>
+              <p class="text-[11px] text-slate-400 mb-2">Keep Publishing Status off, pick a date and time (India time). The post goes live automatically within about 10 minutes of that time.</p>
+              <div class="flex gap-2">
+                <input type="datetime-local" id="adminBlogScheduleAt" class="adm-field w-full text-xs">
+                <button type="button" onclick="document.getElementById('adminBlogScheduleAt').value=''" class="rounded-lg border border-white/10 px-3 text-[11px] font-bold text-slate-300">Clear</button>
+              </div>
+            </div>
+
             <div class="flex items-center justify-between pt-2">
               <button type="button" onclick="previewAdminBlogForm()"
                 class="flex items-center gap-1.5 rounded-xl border border-sky-500/30 bg-sky-500/10 px-4 py-2 text-xs font-bold text-sky-400 hover:bg-sky-500/20 transition">
@@ -6120,6 +6130,16 @@ window.rebuildBlogPages = async function (button) {
   } finally { if (button) button.disabled = false; }
 };
 
+    function blogScheduleDate(post) {
+      const v = post && post.scheduledAt;
+      if (!v) return null;
+      const d = v.toDate ? v.toDate() : new Date(v);
+      return isNaN(d) ? null : d;
+    }
+    function toLocalInputValue(d) {
+      const z = n => String(n).padStart(2, '0');
+      return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + 'T' + z(d.getHours()) + ':' + z(d.getMinutes());
+    }
     window._adminBlogs = [];
     window._editingBlogId = null;
     window._deletingBlogId = null;
@@ -6230,6 +6250,7 @@ window.rebuildBlogPages = async function (button) {
               <span class="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${isPub ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-400 border border-amber-500/30'}">
                 ${isPub ? '● Published' : '○ Draft'}
               </span>
+              ${!isPub && blogScheduleDate(post) ? `<span class="rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[10px] font-bold text-sky-300 border border-sky-500/30">⏰ Scheduled: ${escHtml(blogScheduleDate(post).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }))}</span>` : ''}
               ${post.category ? `<span class="rounded-full bg-purple-500/15 px-2.5 py-0.5 text-[10px] font-bold text-purple-300 border border-purple-500/20">${escHtml(post.category)}</span>` : ''}
               <span class="text-[11px] font-semibold text-slate-500">${formattedDate}</span>
             </div>
@@ -6267,6 +6288,7 @@ window.rebuildBlogPages = async function (button) {
       document.getElementById('adminBlogFileInput').value = '';
       document.getElementById('adminBlogBody').value = '';
       document.getElementById('adminBlogPublishedToggle').checked = false;
+      document.getElementById('adminBlogScheduleAt').value = '';
       document.getElementById('adminBlogStatusText').textContent = 'Draft (hidden from main blog section)';
       updateAdminBlogImagePreview('');
 
@@ -6291,6 +6313,8 @@ window.rebuildBlogPages = async function (button) {
       document.getElementById('adminBlogBody').value = post.body || '';
       const isPub = post.published === true;
       document.getElementById('adminBlogPublishedToggle').checked = isPub;
+      const sched = isPub ? null : blogScheduleDate(post);
+      document.getElementById('adminBlogScheduleAt').value = sched ? toLocalInputValue(sched) : '';
       document.getElementById('adminBlogStatusText').textContent = isPub ? 'Published (visible on /blogs and /blog)' : 'Draft (hidden from main blog section)';
       updateAdminBlogImagePreview(post.coverImage || '');
 
@@ -6377,6 +6401,12 @@ window.rebuildBlogPages = async function (button) {
       const category = document.getElementById('adminBlogCategory').value.trim();
       const coverImage = document.getElementById('adminBlogCoverImage').value.trim();
       const isPublished = document.getElementById('adminBlogPublishedToggle').checked;
+      const scheduleRaw = document.getElementById('adminBlogScheduleAt').value;
+      const scheduleAt = (!isPublished && scheduleRaw) ? new Date(scheduleRaw) : null;
+      if (scheduleAt && (isNaN(scheduleAt) || scheduleAt.getTime() < Date.now() + 60000)) {
+        alert('Pick a schedule time in the future, or turn on Publishing Status to publish now.');
+        return;
+      }
 
       if (new Blob([JSON.stringify({ title, excerpt, body, category, coverImage })]).size > 900000) {
         alert('This post is too large to save. Remove an image or use a smaller one.');
@@ -6409,12 +6439,14 @@ window.rebuildBlogPages = async function (button) {
           await updateDoc(doc(db, 'blogs', window._editingBlogId), {
             ...blogData,
             updatedAt: serverTimestamp(),
+            scheduledAt: scheduleAt || deleteField(),
             ...(isPublished && !existing?.publishedAt ? { publishedAt: serverTimestamp() } : {})
           });
         } else {
           await addDoc(collection(db, 'blogs'), {
             ...blogData,
             createdAt: serverTimestamp(),
+            ...(scheduleAt ? { scheduledAt: scheduleAt } : {}),
             ...(isPublished ? { publishedAt: serverTimestamp() } : {})
           });
         }
