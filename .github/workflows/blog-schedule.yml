@@ -1,0 +1,19 @@
+name: Publish scheduled blog posts
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  publish-due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask the backend to publish posts whose scheduled time has passed
+        run: |
+          # The first call can be slow while the backend wakes up, so retry once.
+          for i in 1 2; do
+            if curl -fsS -X POST --max-time 120 https://backend-for-api-connect-g8ta.onrender.com/public/blogs/publish-due; then exit 0; fi
+            sleep 20
+          done
+          echo "::warning::Backend did not answer; the next run will try again."
