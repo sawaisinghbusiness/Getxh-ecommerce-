@@ -146,7 +146,7 @@ var SVCS={
   {
    "id": 6194,
    "name": "Cheapest instagram followers",
-   "price": 93.56,
+   "price": 275.64,
    "min": 100,
    "max": 100000,
    "d": [
@@ -258,7 +258,7 @@ var SVCS={
   {
    "id": 6130,
    "name": "Instagram high quality real likes 🇮🇳",
-   "price": 20,
+   "price": 58,
    "min": 100,
    "max": 100000,
    "d": [
@@ -272,9 +272,9 @@ var SVCS={
    ]
   },
   {
-   "id": 6044,
-   "name": "Instagram likes ( fastest 🤩)",
-   "price": 12,
+   "id": 6128,
+   "name": "Instagram likes ( fastest 🤩) and indian 🇮🇳",
+   "price": 51,
    "min": 100,
    "max": 100000,
    "d": [
@@ -290,7 +290,7 @@ var SVCS={
   {
    "id": 6512,
    "name": "Instagram likes indian 🇮🇳",
-   "price": 6.2,
+   "price": 25,
    "min": 100,
    "max": 100000,
    "d": [
@@ -306,9 +306,9 @@ var SVCS={
  ],
  "cheap_followers": [
   {
-   "id": 5861,
+   "id": 6194,
    "name": "Cheapest instagram followers 🤯",
-   "price": 47,
+   "price": 250,
    "min": 100,
    "max": 100000,
    "d": [
@@ -427,9 +427,9 @@ var SVCS={
  ],
  "followers": [
   {
-   "id": 6244,
+   "id": 6106,
    "name": "High quality instagram followers",
-   "price": 120,
+   "price": 320,
    "min": 100,
    "max": 100000,
    "d": [
@@ -443,9 +443,9 @@ var SVCS={
    ]
   },
   {
-   "id": 5860,
+   "id": 6283,
    "name": "High quality instagram followers 💥",
-   "price": 144,
+   "price": 240,
    "min": 100,
    "max": 100000,
    "d": [
@@ -459,9 +459,9 @@ var SVCS={
    ]
   },
   {
-   "id": 6056,
-   "name": "Instagram followers ✨ (20% extra delivery)",
-   "price": 102,
+   "id": 6286,
+   "name": "Instagram followers ✨ ultrafast",
+   "price": 350,
    "min": 100,
    "max": 100000,
    "d": [
@@ -713,7 +713,7 @@ var SVCS={
   {
    "id": 6315,
    "name": "Cheapest youtube likes 🎉",
-   "price": 57.45,
+   "price": 97.45,
    "min": 100,
    "max": 100000,
    "d": [
