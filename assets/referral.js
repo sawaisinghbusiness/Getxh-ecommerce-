@@ -14,11 +14,17 @@ const el = id => document.getElementById(id);
 const money = value => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(value / 100);
 let user, next = null, view = 'invites', people = [], generation = 0;
 function pagination() { el('load-more').hidden = !next || !['rewards', 'referral'].includes(view); }
-root.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
-  view = button.dataset.view;
-  root.querySelectorAll('[data-view]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+function setView(next) {
+  view = next;
+  root.querySelectorAll('[data-view]').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.view === view)));
   root.querySelectorAll('[data-panel]').forEach(panel => { panel.hidden = panel.dataset.panel !== view; });
   pagination();
+  window.scrollTo(0, 0);
+}
+root.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
+  // The top Rewards button toggles: a second tap goes back to the invite page.
+  const target = button.dataset.view;
+  setView(target === 'rewards' && view === 'rewards' ? 'invites' : target);
 }));
 async function api(path, body) {
   if (!user) throw new Error('Please sign in again.');
