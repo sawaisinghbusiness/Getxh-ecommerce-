@@ -385,6 +385,34 @@
     #manualVerify .pay-btn { box-shadow: none !important; }
 
     .verify-popup-box .popup-close-btn.success { background: #ffffff !important; color: #0a0a0a !important; border-radius: 10px !important; }
+
+    /* payment method picker */
+    .pm-label { font-size: 13px; font-weight: 500; color: var(--z-muted); margin: 0 0 10px; }
+    .pm-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 22px; }
+    .pm-opt { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 14px 16px; border-radius: 12px;
+      background: var(--z-inner); border: 1px solid var(--z-border); color: var(--z-text); cursor: pointer;
+      transition: border-color .15s ease, background-color .15s ease; font-family: inherit; }
+    .pm-opt:hover { border-color: var(--z-border-hi); }
+    .pm-opt[aria-checked="true"] { border-color: #2563eb; background: rgba(37,99,235,0.08); }
+    .pm-opt:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+    .pm-radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #52525b; flex-shrink: 0; position: relative; }
+    .pm-opt[aria-checked="true"] .pm-radio { border-color: #2563eb; }
+    .pm-opt[aria-checked="true"] .pm-radio::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: #2563eb; }
+    .pm-text { flex: 1; min-width: 0; }
+    .pm-text b { display: block; font-size: 15px; font-weight: 600; line-height: 1.3; }
+    .pm-text small { display: block; font-size: 12.5px; color: var(--z-muted); margin-top: 2px; line-height: 1.4; }
+    .pm-tag { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: rgba(34,197,94,0.12); color: #4ade80; white-space: nowrap; }
+
+    /* manual payment panel */
+    .mp-card { text-align: center; padding: 22px 18px; border-radius: 12px; background: var(--z-inner); border: 1px solid var(--z-border); }
+    .mp-card h4 { font-size: 18px; font-weight: 600; margin: 0 0 6px; color: var(--z-text); }
+    .mp-card p { font-size: 14px; color: var(--z-muted); line-height: 1.55; margin: 0 auto; max-width: 320px; }
+    .mp-num { display: block; font-size: 22px; font-weight: 600; letter-spacing: .01em; color: var(--z-text); margin: 16px 0 4px; font-variant-numeric: tabular-nums; }
+    .mp-wa { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 54px; margin-top: 18px; border-radius: 10px;
+      background: #25D366; color: #052e16; font-size: 16px; font-weight: 600; text-decoration: none; transition: background-color .15s ease, transform .1s ease; }
+    .mp-wa:hover { background: #20bd5a; }
+    .mp-wa:active { transform: scale(.98); }
+    .mp-note { font-size: 12.5px; color: var(--z-muted); margin-top: 12px; }
   </style>
 </head>
 
@@ -439,7 +467,36 @@
 
   <!-- Add Funds via UPI -->
   <section id="addFundsSection" class="section-card rounded-3xl mb-4">
-    <h3 class="text-xl font-black mb-1.5">Add Funds via UPI</h3>
+    <h3 class="text-xl font-black mb-1.5">Add funds</h3>
+
+    <!-- Payment method -->
+    <p class="pm-label" id="pmLabel">Select payment method</p>
+    <div class="pm-list" role="radiogroup" aria-labelledby="pmLabel">
+      <button type="button" class="pm-opt" role="radio" aria-checked="true" data-pm="upi" onclick="selectPayMethod('upi')">
+        <span class="pm-radio" aria-hidden="true"></span>
+        <span class="pm-text"><b>UPI</b><small>Google Pay, PhonePe, Paytm and any UPI app</small></span>
+        <span class="pm-tag">Instant</span>
+      </button>
+      <button type="button" class="pm-opt" role="radio" aria-checked="false" data-pm="payoneer" onclick="selectPayMethod('payoneer')">
+        <span class="pm-radio" aria-hidden="true"></span>
+        <span class="pm-text"><b>Payoneer</b><small>Mastercard, Visa, American Express · via WhatsApp support</small></span>
+      </button>
+    </div>
+
+    <!-- Manual payment (WhatsApp) -->
+    <div id="manualPayPanel" class="hidden">
+      <div class="mp-card">
+        <h4>Payoneer payment</h4>
+        <p>Message our WhatsApp support for Payoneer payment details and step-by-step help.</p>
+        <span class="mp-num">+91 82394 74289</span>
+        <a id="waPayLink" class="mp-wa" href="https://wa.me/918239474289?text=Hi%2C%20I%20want%20to%20add%20funds%20to%20my%20GETXH%20wallet%20with%20Payoneer." target="_blank" rel="noopener" onclick="updateWaPayLink()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.44 9.44 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47a9.4 9.4 0 0 1 6.7 2.78 9.4 9.4 0 0 1 2.77 6.7c0 5.22-4.25 9.46-9.47 9.46zm8.06-17.52A11.3 11.3 0 0 0 12.04.65C5.76.65.65 5.75.65 12.03c0 2 .52 3.96 1.52 5.69L.55 23.6l6.02-1.58a11.36 11.36 0 0 0 5.46 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.05z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <p class="mp-note">Your balance is added after support confirms the payment.</p>
+      </div>
+    </div>
+
     <ol class="steps" aria-label="How it works: 1. Choose an amount. 2. Press Pay. 3. Pay the QR with any UPI app. Your balance is added automatically.">
       <li><i class="dot"></i><small>STEP 1</small><b>Choose amount</b></li>
       <li><i class="dot"></i><small>STEP 2</small><b>Press Pay</b></li>
@@ -502,6 +559,24 @@
       </div>
     </details>
   </section>
+  <script>
+  function selectPayMethod(m) {
+    var manual = m !== 'upi';
+    document.querySelectorAll('.pm-opt').forEach(function (b) { b.setAttribute('aria-checked', b.dataset.pm === m ? 'true' : 'false'); });
+    var sec = document.getElementById('addFundsSection');
+    ['payForm', 'manualVerify'].forEach(function (id) { var e = document.getElementById(id); if (e) e.classList.toggle('hidden', manual); });
+    var steps = sec && sec.querySelector('.steps'); if (steps) steps.classList.toggle('hidden', manual);
+    var n = document.getElementById('walletNotice'); if (n && manual) n.classList.add('hidden');
+    document.getElementById('manualPayPanel').classList.toggle('hidden', !manual);
+  }
+  function updateWaPayLink() {
+    var msg = 'Hi, I want to add funds to my GETXH wallet with Payoneer.';
+    var amt = (document.getElementById('payAmount') || {}).value;
+    if (amt) msg += ' Amount: \u20b9' + amt + '.';
+    if (window.gxWalletEmail) msg += ' Account: ' + window.gxWalletEmail;
+    document.getElementById('waPayLink').href = 'https://wa.me/918239474289?text=' + encodeURIComponent(msg);
+  }
+  </script>
 
 </main>
 
@@ -613,6 +688,7 @@ window.handleVerifyPopupBackdrop = function(e) {
 };
 
 onAuthStateChanged(auth, user => {
+  window.gxWalletEmail = (user && user.email) || "";
   if (!user) { window.location.replace("/"); return; }
   currentUser = user;
 
