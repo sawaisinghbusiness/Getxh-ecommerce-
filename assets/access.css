@@ -1,0 +1,35 @@
+/* Shared login-panel markup from Home. Existing form IDs and state classes remain intact. */
+.login-fields .gx-btn { width: 100%; margin-top: 22px; }
+.login-fields .gx-btn:disabled { cursor: wait; }
+.login-fields .iwrap input.has-toggle, .login-fields #confirmPassword { padding-right: 48px; }
+.login-fields .toggle-pwd svg { width: 20px; height: 20px; }
+.login-fields input[type=checkbox] { min-height: 18px; width: 18px; accent-color: var(--gx-action); }
+.switch-row { display: inline-flex; gap: 9px; align-items: center; cursor: pointer; margin-top: 14px; }
+.switch { display: flex; }
+.switch-row + .gx-btn { margin-top: 14px; }
+.form-note:not(:empty) { color: var(--gx-danger) !important; margin-top: 12px; }
+.is-loading + .form-note:not(:empty) { color: var(--gx-success) !important; }
+#infoBox, .pwd-rules, .confirm-hint, #otpBox, #successPopup, .field-err { display: none; }
+#infoBox, .pwd-rules, .confirm-hint, .field-err, .terms-text { margin-top: 10px; font-size: .875rem; }
+.pwd-rules.visible, .confirm-hint.show, #otpBox.otp-visible, .field-err.show { display: block; }
+.rule.valid, .confirm-hint.match, #infoBox { color: var(--gx-success); }
+.confirm-hint.no-match, .field-err { color: var(--gx-danger); }
+#successPopup.popup-visible { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: rgb(30 41 59 / 65%); }
+.popup-card { padding: 32px; text-align: center; background: var(--gx-paper); border-radius: 16px; }
+.popup-title { font-size: 1.25rem; font-weight: 700; }
+.popup-icon-ring { margin: 0 auto 12px; width: 56px; }
+.check-arc, .check-mark { stroke: var(--gx-success); stroke-width: 2; fill: none; stroke-dashoffset: 0; }
+.ref-bonus-banner { padding: 12px; background: var(--gx-soft); gap: 8px; border-radius: 8px; }
+.ref-bonus-banner p { color: var(--gx-ink) !important; }
+.card-sub + .btn-google, .login-fields .card-head + .btn-google, .cfoot, .resend-wrap { margin-top: 18px; }
+.cfoot, .resend-wrap { text-align: center; }
+.btn-resend { color: var(--gx-link); min-height: 44px; }
+.btn-resend:disabled { color: var(--gx-body); }
+.login-fields #otp { letter-spacing: .15em; }
+.login-fields #errorBox, .login-fields #infoBox { gap: 8px; }
+.login-fields #infoBox svg { flex: none; }
+@media (min-width: 720px) {
+  .home-login:has(#username) { padding-top: 32px; }
+  .login-fields:has(#username) { padding-block: 30px; }
+  .login-fields:has(#username) .login-label { margin-top: 12px; }
+}
