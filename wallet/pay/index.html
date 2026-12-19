@@ -2,119 +2,102 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
 <meta name="referrer" content="no-referrer">
-<title>Pay | GETXH</title>
+<title>Wallet top-up | GETXH</title>
 <link rel="icon" href="/GETXH WEB NEW LOGO.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap"/>
-<style>
-  /* Light theme: same palette as the wallet page */
-  :root {
-    --bg: #f4f6fa; --card: #ffffff; --inner: #f6f7f9; --border: #e3e6eb; --border-hi: #c9ced6;
-    --text: #0f172a; --muted: #5b6474; --accent: #2563eb; --ok: #16a34a; --bad: #dc2626;
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: var(--bg); color: var(--text); min-height: 100vh; min-height: 100dvh; }
-  body { font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; opacity: 0; transition: opacity .18s ease; }
-  body.ready { opacity: 1; }
-  .hidden { display: none !important; }
-
-  header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #ffffff; border-bottom: 1px solid var(--border); }
-  header a.back { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: var(--card); border: 1px solid var(--border); color: var(--text); text-decoration: none; }
-  header h1 { font-size: 17px; font-weight: 700; }
-  header .sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
-
-  main { max-width: 520px; margin: 0 auto; padding: 16px 12px 40px; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 26px 16px 24px; box-shadow: 0 1px 2px rgba(15,23,42,0.05), 0 8px 24px rgba(15,23,42,0.06); display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-  .amount { font-size: 52px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 22px; }
-  .qr { background: #fff; border-radius: 18px; padding: 18px; line-height: 0; box-shadow: 0 0 0 1px var(--border), 0 8px 24px rgba(15,23,42,0.08); margin-bottom: 20px; }
-  .qr svg { display: block; width: 240px; height: 240px; max-width: 100%; }
-  .pill { background: var(--inner); border: 1px solid var(--border); color: var(--muted); border-radius: 999px; padding: 8px 18px; font-size: 14px; font-weight: 500; margin-bottom: 12px; }
-  .pill b { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
-  .waiting { display: flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; color: var(--muted); margin-bottom: 24px; }
-  .spin { width: 14px; height: 14px; border: 2px solid var(--border-hi); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 58px; border-radius: 10px; font: 700 17px 'Geist', sans-serif; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
-  .btn.white { background: var(--accent); color: #fff; margin-bottom: 12px; }
-  .btn.white:hover { background: #1d4ed8; }
-  .btn.ghost { background: transparent; border-color: var(--border); color: var(--muted); height: 54px; font-size: 15px; font-weight: 600; }
-  .btn.ghost:hover { border-color: var(--border-hi); color: var(--text); }
-  .hint { font-size: 13px; line-height: 1.6; color: var(--muted); margin-top: 20px; }
-  .icon { width: 64px; height: 64px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
-  .icon.ok { background: #dcfce7; color: var(--ok); }
-  .icon.bad { background: #fee2e2; color: var(--bad); }
-  .icon svg { width: 32px; height: 32px; }
-  h2 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
-  .row { display: flex; justify-content: space-between; width: 100%; padding: 12px 0; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); }
-  .row b { color: var(--text); font-weight: 600; word-break: break-all; text-align: right; }
-  .msg { font-size: 14px; line-height: 1.6; color: var(--muted); margin-bottom: 24px; }
-  .sheet-back { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; background: rgba(15,23,42,.45); padding: 12px; opacity: 0; pointer-events: none; transition: opacity .18s ease; }
-  .sheet-back.open { opacity: 1; pointer-events: auto; }
-  .sheet { width: 100%; max-width: 480px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px 18px 18px; transform: translateY(16px); transition: transform .22s cubic-bezier(.2,.8,.2,1); }
-  .sheet-back.open .sheet { transform: none; }
-  .sheet h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
-  .sheet p { font-size: 14px; line-height: 1.6; color: var(--muted); margin-bottom: 20px; }
-  .sheet .btn { margin-bottom: 10px; }
-  .sheet .btn.danger { background: transparent; border-color: #fca5a5; color: var(--bad); height: 54px; font-size: 15px; font-weight: 600; margin-bottom: 0; }
-  .big-spin { width: 34px; height: 34px; border: 3px solid var(--border-hi); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; margin: 24px 0; }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/wallet/pay/pay.css">
 </head>
 <body>
-
 <header>
-  <div><h1>Pay with UPI</h1><div class="sub">Add funds to your wallet</div></div>
+  <div class="bar">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>GETXH</div>
+    <a href="/support/"><svg class="icon" aria-hidden="true"><use href="/wallet/pay/icons.svg#circle-help"/></svg>Get help</a>
+  </div>
 </header>
-
 <main>
-  <!-- loading -->
-  <section id="vLoading" class="card"><div class="big-spin"></div><p class="msg" style="margin:0">Loading your payment…</p></section>
+  <div class="panel">
+    <section class="summary" aria-label="Payment summary">
+      <h1 class="wallet"><svg class="icon" aria-hidden="true"><use href="/wallet/pay/icons.svg#wallet-minimal"/></svg>Wallet top-up</h1>
+      <p id="amount" class="amount" hidden></p>
+      <p class="method"><span>Payment method</span> UPI</p>
+      <svg class="wave" aria-hidden="true" viewBox="0 0 400 172">
+        <defs>
+          <path id="curve" d="M-4 108 C130 52 168 225 410 8"/>
+          <g id="band">
+            <use href="#curve"/><use href="#curve" y="5"/><use href="#curve" y="10"/><use href="#curve" y="15"/>
+          </g>
+        </defs>
+        <use href="#band"/><use href="#band" y="20"/><use href="#band" y="40"/><use href="#band" y="60"/>
+      </svg>
+    </section>
+    <div class="content">
+      <section id="vLoading" role="status">
+        <div class="spinner" aria-hidden="true"></div>
+        <h2>Checking payment status…</h2>
+        <noscript>Enable JavaScript to check your payment.</noscript>
+      </section>
 
-  <!-- the QR -->
-  <section id="vQr" class="card hidden" aria-live="polite">
-    <p class="eyebrow">Scan to pay</p>
-    <p id="amount" class="amount">₹0</p>
-    <div class="qr"><div id="qrBox" role="img" aria-label="UPI QR code"></div></div>
-    <div class="pill">Valid for <b id="timer">3:00</b></div>
-    <p class="waiting"><span class="spin"></span> Waiting for your payment…</p>
-    <button type="button" id="cancelBtn" class="btn ghost">Cancel payment</button>
-    <p class="hint">PhonePe · GPay · Paytm · Any UPI app.<br>Pay exactly the amount shown, then wait here. This page updates by itself.</p>
-  </section>
+      <section id="vQr" hidden>
+        <div class="intro">
+          <h2 tabindex="-1">Scan to pay</h2>
+          <span class="time" role="timer" aria-label="Time left to pay">
+            <svg class="icon" aria-hidden="true"><use href="/wallet/pay/icons.svg#clock-3"/></svg>
+            <b id="timer"></b>
+          </span>
+        </div>
+        <p class="msg">Use any UPI app to pay the exact amount shown. Return here after paying.</p>
+        <div id="qrBox" class="qr" role="img" aria-label="UPI payment QR code"></div>
+        <p id="progress" class="feedback" role="status">Waiting for payment. We’ll update this page.</p>
+        <div class="actions">
+          <button id="checkBtn" class="primary" type="button">Check payment status</button>
+          <button id="cancelBtn" type="button">Cancel payment</button>
+        </div>
+      </section>
 
-  <!-- paid -->
-  <section id="vPaid" class="card hidden">
-    <div class="icon ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <p class="eyebrow" style="color:var(--ok)">Payment successful</p>
-    <p id="paidAmount" class="amount" style="margin-bottom:18px">₹0.00</p>
-    <div class="row"><span>Status</span><b style="color:var(--ok)">Credited to wallet</b></div>
-    <div class="row"><span>New balance</span><b id="paidBalance">—</b></div>
-    <div class="row" style="margin-bottom:22px"><span>UTR</span><b id="paidUtr">—</b></div>
-    <a class="btn white" href="/wallet/" style="margin-bottom:0">Continue</a>
-  </section>
-
-  <!-- expired / not found / failed -->
-  <section id="vEnd" class="card hidden">
-    <div class="icon bad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
-    <h2 id="endTitle">This QR has expired</h2>
-    <p id="endMsg" class="msg"></p>
-    <a id="endPrimary" class="btn white" href="/wallet/">Start a new payment</a>
-    <a id="endSecondary" class="btn ghost" href="/wallet/?utr=1">I already paid: verify with UTR</a>
-  </section>
+      <section id="result" hidden>
+        <div id="stateIcon" class="state" aria-hidden="true"><svg class="icon"><use id="resultIcon"/></svg></div>
+        <h2 id="resultTitle" tabindex="-1"></h2>
+        <p id="resultMsg" class="msg"></p>
+        <dl class="details" id="details">
+          <div id="balanceRow" class="detail">
+            <dt>Wallet balance</dt><dd id="balance"></dd>
+          </div>
+          <div id="utrRow" class="detail">
+            <dt>UTR</dt>
+            <dd class="reference">
+              <span class="utr" id="utr"></span>
+              <button type="button" class="copy" id="copyBtn" aria-label="Copy UTR" title="Copy UTR">
+                <svg class="icon" aria-hidden="true"><use href="/wallet/pay/icons.svg#copy"/></svg>
+              </button>
+            </dd>
+          </div>
+        </dl>
+        <p class="copy-note" id="copyNote" role="status"></p>
+        <div class="actions">
+          <a class="primary" id="next"><span id="nextText"></span>
+            <svg class="icon" aria-hidden="true"><use href="/wallet/pay/icons.svg#arrow-right"/></svg>
+          </a>
+          <a id="secondary" href="/wallet/" hidden></a>
+        </div>
+      </section>
+    </div>
+  </div>
 </main>
 
-<!-- "Cancel payment?" confirmation -->
-<div id="confirmBack" class="sheet-back" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
-  <div class="sheet">
-    <h3 id="confirmTitle">Cancel this payment?</h3>
-    <p>If you have already paid, <b style="color:var(--text)">do not cancel</b>: wait on this page and the amount will be added by itself.</p>
-    <button type="button" id="keepBtn" class="btn white">Keep waiting</button>
-    <button type="button" id="confirmCancelBtn" class="btn danger">Yes, cancel payment</button>
+<dialog id="confirmBack" aria-labelledby="confirmTitle" aria-describedby="confirmHint">
+  <h2 id="confirmTitle">Cancel this payment?</h2>
+  <p id="confirmHint" class="msg">If you already paid, keep waiting while we check the payment. Only cancel if you haven’t paid.</p>
+  <div class="actions">
+    <button type="button" id="keepBtn" class="primary" autofocus>Keep waiting</button>
+    <button type="button" id="confirmCancelBtn" class="danger">Yes, cancel payment</button>
   </div>
-</div>
+</dialog>
 
 <script src="/assets/qrcode-generator.js"></script>
 <script type="module">
@@ -137,22 +120,93 @@ const id = (new URLSearchParams(location.search).get("id") || "").trim();
 let user = null, checkout = null, pollTimer = null, tickTimer = null, polling = false, done = false;
 
 function show(view) {
-  for (const v of ["vLoading", "vQr", "vPaid", "vEnd"]) $(v).classList.toggle("hidden", v !== view);
+  const moveFocus = !$("vQr").hidden;
+  if (confirmBack.open) confirmBack.close();
+  for (const name of ["vLoading", "vQr", "result"]) $(name).hidden = name !== view;
+  if (moveFocus) $(view).querySelector("h2").focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
+
+const rupees = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" });
+function showAmount(value) {
+  const known = value != null && Number(value) > 0 && Number.isFinite(Number(value));
+  $("amount").hidden = !known;
+  $("amount").textContent = known ? rupees.format(value) : "";
+}
+
+const outcomes = {
+  paid: {
+    icon: "circle-check", title: "Payment successful",
+    message: "Your top-up has been added to your GETXH wallet.",
+    action: "View wallet", href: "/wallet/"
+  },
+  failed: {
+    icon: "circle-alert", title: "Payment received, wallet not credited",
+    message: "Please don’t pay again. Share your UTR with support so we can trace your payment.",
+    action: "Contact support", href: "/support/"
+  },
+  expired: {
+    icon: "timer-off", title: "QR code expired",
+    message: "If you already paid, verify the transaction using the UTR from your UPI app. Don’t pay again.",
+    action: "Verify with UTR", href: "/wallet/?utr=1", secondary: "I haven’t paid · Back to wallet"
+  },
+  cancelled: {
+    icon: "timer-off", title: "Payment cancelled",
+    message: "If your bank account was debited, check the UTR in your UPI app and verify the payment.",
+    action: "Verify with UTR", href: "/wallet/?utr=1", secondary: "Back to wallet"
+  },
+  missing: {
+    icon: "circle-alert", title: "Payment link unavailable",
+    message: "Check that you opened the full link. If money left your account, contact support before paying again.",
+    action: "Contact support", href: "/support/", secondary: "Back to wallet"
+  },
+  unknown: {
+    icon: "circle-alert", title: "Couldn’t check your payment",
+    message: "Check your connection and try again. If you’ve paid, don’t send another payment.",
+    action: "Check status again", href: location.href
+  }
+};
+
+function showResult(status, data = {}) {
+  done = true;
+  stopTimers();
+  const outcome = outcomes[status];
+  showAmount(data.amount ?? checkout?.amount);
+  $("resultIcon").setAttribute("href", "/wallet/pay/icons.svg#" + outcome.icon);
+  $("stateIcon").classList.toggle("warning", outcome.icon === "circle-alert");
+  $("resultTitle").textContent = outcome.title;
+  const utr = String(data.utr ?? "").trim();
+  $("resultMsg").textContent = status === "failed" && !utr
+    ? "Please don’t pay again. Find the transaction reference (UTR) in your UPI app and share it with support."
+    : outcome.message;
+
+  const hasBalance = status === "paid" && typeof data.balance === "number";
+  $("details").hidden = !hasBalance && !utr;
+  $("balanceRow").hidden = !hasBalance;
+  $("balance").textContent = hasBalance ? rupees.format(data.balance) : "";
+  $("utrRow").hidden = !utr;
+  $("utr").textContent = utr;
+  $("next").href = outcome.href;
+  $("nextText").textContent = outcome.action;
+  $("secondary").hidden = !outcome.secondary;
+  $("secondary").textContent = outcome.secondary || "";
+  show("result");
+}
+
+$("copyBtn").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($("utr").textContent);
+    $("copyNote").textContent = "UTR copied";
+  } catch {
+    $("copyNote").textContent = "Select the UTR above to copy it manually.";
+  }
+};
+
 function stopTimers() {
   if (pollTimer) clearInterval(pollTimer);
   if (tickTimer) clearInterval(tickTimer);
   pollTimer = tickTimer = null;
 }
-function ending(title, msg, { retry = true, utr = true } = {}) {
-  done = true; stopTimers();
-  $("endTitle").textContent = title;
-  $("endMsg").textContent = msg;
-  $("endSecondary").classList.toggle("hidden", !utr);
-  show("vEnd");
-}
-
 async function api(path, options = {}) {
   const token = await user.getIdToken();
   const res = await fetch(API + path, { ...options, cache: "no-store", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token } });
@@ -168,11 +222,12 @@ function drawQr(text) {
   if (svg) { svg.setAttribute("width", "240"); svg.setAttribute("height", "240"); }
 }
 
-function showCheckout(c) {
+function showCheckout(c, cached = false) {
   checkout = c;
-  $("amount").textContent = "₹" + Number(c.amount).toLocaleString("en-IN");
+  showAmount(c.amount);
   drawQr(c.upi);
-  show("vQr");
+  // A retained QR may already be paid. Keep it covered on reload until the next status response.
+  if (!cached || performance.getEntriesByType("navigation")[0]?.type !== "reload") show("vQr");
   tick();
   tickTimer = setInterval(tick, 1000);
   pollTimer = setInterval(poll, 3000);
@@ -183,6 +238,11 @@ function tick() {
   if (!checkout || done) return;
   const left = Math.max(0, Math.round((checkout.expiresAt - Date.now()) / 1000));
   $("timer").textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0");
+  $("qrBox").hidden = left === 0;
+  if (left === 0) {
+    $("progress").textContent = "Time is up. Checking the final payment status…";
+    $("cancelBtn").hidden = true;
+  }
   if (left === 0) poll(); // the server decides; asking once at zero shows the right message at once
 }
 
@@ -195,46 +255,60 @@ function alertAdmin(amount, utr) {
   } catch (_) {}
 }
 
-async function poll() {
+async function poll(manual = false) {
   if (done || polling || !user) return;
   polling = true;
+  $("confirmCancelBtn").setAttribute("aria-disabled", "true");
   try {
     const { res, data } = await api("/wallet/qr/" + encodeURIComponent(id));
     if (done) return;
-    if (res.status === 404) return ending("Payment not found", "This payment link is not valid. Please start a new payment.", { utr: false });
+    if (res.status === 404) return showResult("missing");
     if (data.status === "paid") {
-      done = true; stopTimers();
       alertAdmin(data.amount || checkout.amount, data.utr || "");
-      $("paidAmount").textContent = "₹" + Number(data.amount || checkout.amount).toFixed(2);
-      $("paidBalance").textContent = typeof data.balance === "number" ? "₹" + data.balance.toFixed(2) : "Updated";
-      $("paidUtr").textContent = data.utr || "—";
-      show("vPaid");
-    } else if (data.status === "expired" || data.status === "cancelled") {
-      ending("This QR has expired", "If you already paid, verify with your UTR and the amount will be added. Otherwise start a new payment.");
-    } else if (data.status === "failed") {
-      ending("Payment received, not credited", (data.message || "The payment could not be credited.") + (data.utr ? " UTR: " + data.utr + "." : "") + " Please contact support with this UTR.", { utr: false });
+      return showResult("paid", data);
+    }
+    if (["expired", "cancelled", "failed"].includes(data.status)) return showResult(data.status, data);
+    if (data.status !== "pending") throw new Error("Status unavailable");
+    if (!$("vLoading").hidden) show("vQr");
+    if (!$("qrBox").hidden) {
+      $("progress").textContent = manual
+        ? "Still waiting for payment. If you’ve paid, don’t pay again."
+        : "Waiting for payment. We’ll update this page.";
     }
   } catch (_) {
-    /* offline for a moment: the next poll tries again */
+    if (!$("vLoading").hidden) return showResult("unknown");
+    $("progress").textContent = "Can’t check the status right now. We’ll retry automatically. Don’t pay again.";
   } finally {
     polling = false;
+    $("confirmCancelBtn").removeAttribute("aria-disabled");
   }
 }
 
+$("checkBtn").onclick = async () => {
+  if (polling || done || $("checkBtn").disabled) return;
+  $("checkBtn").disabled = true;
+  $("checkBtn").textContent = "Checking…";
+  await poll(true);
+  setTimeout(() => {
+    $("checkBtn").disabled = false;
+    $("checkBtn").textContent = "Check payment status";
+  }, 1000);
+};
+
 // Cancel asks first: someone who has just paid must not cancel by accident.
 const confirmBack = $("confirmBack");
-const openConfirm = () => { confirmBack.classList.add("open"); $("keepBtn").focus(); };
-const closeConfirm = () => confirmBack.classList.remove("open");
-$("cancelBtn").onclick = () => { if (user && !done) openConfirm(); };
-$("keepBtn").onclick = closeConfirm;
-confirmBack.addEventListener("click", (e) => { if (e.target === confirmBack) closeConfirm(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeConfirm(); });
+$("cancelBtn").onclick = () => { if (user && !done) confirmBack.showModal(); };
+$("keepBtn").onclick = () => confirmBack.close();
+confirmBack.addEventListener("cancel", (event) => {
+  if ($("keepBtn").disabled) event.preventDefault();
+});
 $("confirmCancelBtn").onclick = async () => {
-  if (!user || done) return;
+  if (!user || done || polling || $("confirmCancelBtn").disabled) return;
+  $("keepBtn").disabled = true;
   $("confirmCancelBtn").disabled = true; $("confirmCancelBtn").textContent = "Cancelling…";
   // it may have been paid while the question was open: look once more before cancelling
   await poll();
-  if (done) { closeConfirm(); return; }
+  if (done) return;
   done = true; stopTimers();
   try { await api("/wallet/qr/" + encodeURIComponent(id) + "/cancel", { method: "POST" }); } catch (_) {}
   location.href = "/wallet/";
@@ -244,19 +318,19 @@ $("confirmCancelBtn").onclick = async () => {
 document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
 
 async function start() {
-  if (!/^[a-f0-9]{32}$/.test(id)) return ending("Payment not found", "This payment link is not valid. Please start a new payment.", { utr: false });
+  if (!/^[a-f0-9]{32}$/.test(id)) return showResult("missing");
   // The wallet page leaves the link in this tab so the QR shows at once; otherwise the server tells us.
   let c = null;
   try { c = JSON.parse(sessionStorage.getItem("gx_qr_" + id) || "null"); } catch (_) {}
-  if (c && c.upi && c.expiresAt > Date.now()) return showCheckout(c);
+  if (c && c.upi && c.expiresAt > Date.now()) return showCheckout(c, true);
   try {
     const { res, data } = await api("/wallet/qr/" + encodeURIComponent(id));
-    if (res.status === 404) return ending("Payment not found", "This payment link is not valid. Please start a new payment.", { utr: false });
+    if (res.status === 404) return showResult("missing");
     if (data.status === "pending" && data.upi) return showCheckout({ amount: data.amount, upi: data.upi, expiresAt: data.expiresAt });
-    if (data.status === "paid") { done = true; $("paidAmount").textContent = "₹" + Number(data.amount).toFixed(2); $("paidBalance").textContent = typeof data.balance === "number" ? "₹" + data.balance.toFixed(2) : "Updated"; $("paidUtr").textContent = data.utr || "—"; return show("vPaid"); }
-    return ending("This QR has expired", "If you already paid, verify with your UTR and the amount will be added. Otherwise start a new payment.");
+    if (["paid", "expired", "cancelled", "failed"].includes(data.status)) return showResult(data.status, data);
+    return showResult("unknown");
   } catch (_) {
-    return ending("Could not load the payment", "Please check your internet and try again.", { utr: false });
+    return showResult("unknown");
   }
 }
 
@@ -266,7 +340,6 @@ onAuthStateChanged(auth, (u) => {
   user = u;
   start();
 });
-requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("ready")));
 </script>
 </body>
 </html>
