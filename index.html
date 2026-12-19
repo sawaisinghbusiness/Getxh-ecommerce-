@@ -164,313 +164,9 @@
 
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
 <link rel="stylesheet" href="/assets/home-login.css">
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
-:root{
-  --bg:#020617;
-  --bg2:#0f172a;
-  --purple:#8b5cf6;
-  --blue:#3b82f6;
-  --cyan:#06b6d4;
-  --grad:linear-gradient(135deg,#8b5cf6 0%,#3b82f6 100%);
-  --glass:rgba(255,255,255,0.07);
-  --border:rgba(255,255,255,0.12);
-  --text:#f1f5f9;
-  --muted:#94a3b8;
-  --sub:#94a3b8;
-}
-
-html,body{
-  min-height:100%;
-  font-family:'Geist',sans-serif;
-  background:#04070D;
-  color:var(--text);
-  overflow-x:hidden;
-  scroll-behavior:smooth;
-}
-
-body::before{
-  content:'';
-  position:fixed;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  background: url('/new%20background%20image.png') center center / cover no-repeat;
-}
-
-body::after{
-  display:none;
-}
-
-/* ══════════════════════════════════════════
-   3. LANDING SECTIONS GENERAL
-══════════════════════════════════════════ */
-.lp-section{
-  position:relative;z-index:2;
-  width:100%;padding:70px 40px;
-}
-.lp-inner{max-width:1140px;margin:0 auto;}
-.section-label{
-  font-size:14px;font-weight:500;
-  color:#60a5fa;margin-bottom:8px;display:block;
-}
-.section-title{
-  font-size:clamp(26px,3vw,38px);font-weight:600;
-  color:#f1f5f9;letter-spacing:-0.02em;line-height:1.2;margin-bottom:12px;
-}
-.section-sub{
-  font-size:15px;color:#94a3b8;line-height:1.7;max-width:620px;
-}
-
-/* ══════════════════════════════════════════
-   5. HOW IT WORKS (VERTICAL TIMELINE)
-══════════════════════════════════════════ */
-.how-it-works-section{
-  position:relative;
-  overflow:hidden;
-}
-.timeline-flow{
-  position:relative;margin-top:36px;
-  max-width:680px;padding-left:0;z-index:2;
-}
-.timeline-item{
-  display:flex;gap:20px;position:relative;
-  padding:14px 18px;border-radius:14px;
-  border:1px solid transparent;
-  transition:background-color .15s ease,border-color .15s ease;
-  margin-bottom:16px;
-}
-.timeline-item:last-child{margin-bottom:0;}
-.timeline-item:hover,
-.timeline-item.active{
-  background:rgba(255,255,255,0.04);
-  border-color:rgba(255,255,255,0.08);
-}
-.timeline-left{
-  display:flex;flex-direction:column;
-  align-items:center;position:relative;
-  flex-shrink:0;
-}
-.timeline-icon{
-  width:44px;height:44px;border-radius:50%;
-  background:rgba(255,255,255,0.02);
-  border:1px solid rgba(255,255,255,0.16);
-  display:flex;align-items:center;justify-content:center;
-  color:#CBD5E1;flex-shrink:0;z-index:2;
-  transition:border-color .15s ease;
-}
-.timeline-item.active .timeline-icon,
-.timeline-item:hover .timeline-icon{
-  border-color:rgba(96,165,250,0.6);
-}
-.timeline-icon svg{width:18px;height:18px;stroke:#CBD5E1;}
-.timeline-line{
-  position:absolute;top:48px;width:1px;height:24px;
-  background:rgba(255,255,255,0.10);
-  left:50%;transform:translateX(-50%);
-  z-index:1;
-}
-.timeline-item:last-child .timeline-line{display:none;}
-.timeline-content{padding-top:2px;}
-.timeline-step{
-  font-size:13px;font-weight:500;
-  color:#64748b;margin-bottom:4px;
-}
-.timeline-title{
-  font-size:18px;font-weight:600;color:#f1f5f9;
-  margin-bottom:4px;
-}
-.timeline-desc{
-  font-size:14px;color:#94a3b8;line-height:1.6;
-}
-h3.timeline-title{margin-top:0;}
-.timeline-desc a{color:#60a5fa;text-decoration:underline;text-underline-offset:2px;}
-
-/* ══════════════════════════════════════════
-   7. REVIEWS SLIDER / TESTIMONIALS
-══════════════════════════════════════════ */
-.testimonials-section{position:relative;overflow:hidden;}
-.reviews-outer{margin-top:36px;overflow:hidden;position:relative;z-index:2;}
-.reviews-track{display:flex;gap:16px;transition:transform 0.5s cubic-bezier(0.22,1,0.36,1);}
-.review-card{
-  flex:0 0 calc(33.333% - 12px);
-  background:#0c1322;
-  border:1px solid rgba(255,255,255,0.08);
-  border-radius:16px;
-  padding:24px;
-}
-.review-top{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
-.review-avatar{
-  width:46px;height:46px;border-radius:50%;
-  object-fit:cover;
-  border:1px solid rgba(255,255,255,0.12);
-  display:block;
-  flex-shrink:0;
-}
-.review-name{font-size:15px;font-weight:600;color:#f1f5f9;}
-.review-role{font-size:12px;color:#94a3b8;margin-top:2px;}
-.verif-badge{
-  margin-left:auto;
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  flex-shrink:0;
-  text-align:left;
-}
-.verif-icon{
-  width:15px;
-  height:15px;
-  color:#94a3b8;
-  flex-shrink:0;
-}
-.verif-text{
-  font-size:12px;
-  font-weight:400;
-  color:#94a3b8;
-  line-height:1.25;
-  white-space:normal;
-}
-.review-stars{display:flex;gap:4px;margin-bottom:12px;}
-.review-stars svg{width:14px;height:14px;fill:#fbbf24;}
-.review-text{
-  font-size:14px;
-  color:#cbd5e1;
-  line-height:1.65;
-}
-.reviews-nav{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:24px;position:relative;z-index:2;}
-.rev-dot{
-  width:8px;height:8px;border-radius:50%;
-  background:rgba(255,255,255,0.2);cursor:pointer;border:none;
-}
-.rev-dot.active{background:#2563eb;}
-
-@media(max-width:480px){
-  .review-top{flex-wrap:wrap;row-gap:8px;}
-  .verif-badge{margin-left:58px;width:calc(100% - 58px);}
-}
-
-/* ══════════════════════════════════════════
-   8. FAQ ACCORDION SECTION
-══════════════════════════════════════════ */
-.faq-list{display:flex;flex-direction:column;gap:12px;margin-top:32px;}
-.faq-item{
-  background:#0c1322;
-  border:1px solid rgba(255,255,255,0.08);
-  border-radius:16px;overflow:hidden;
-  transition:border-color .15s ease;
-}
-.faq-item:hover{border-color:rgba(255,255,255,0.16);}
-.faq-q{
-  width:100%;background:none;border:none;text-align:left;font-family:inherit;
-  padding:20px 24px;cursor:pointer;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  font-size:16px;font-weight:500;color:#f1f5f9;user-select:none;
-}
-.faq-icon{
-  width:26px;height:26px;border-radius:50%;
-  background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;
-  font-size:16px;color:#94a3b8;transition:transform .2s ease;flex-shrink:0;
-}
-.faq-item.open .faq-icon{transform:rotate(180deg);color:#f1f5f9;}
-.faq-q:focus-visible{outline:2px solid #60a5fa;outline-offset:-2px;border-radius:16px;}
-.faq-a{
-  max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.35s ease;
-  padding:0 24px;font-size:14px;color:#94a3b8;line-height:1.8;
-}
-.faq-item.open .faq-a{max-height:400px;padding:0 24px 22px;}
-
-/* ══════════════════════════════════════════
-   10. CTA SECTION (Compact Landscape)
-══════════════════════════════════════════ */
-.cta-section{padding:30px 24px 60px;position:relative;z-index:2;}
-.cta-inner{
-  max-width:940px;margin:0 auto;
-  background:#0f1d3a;
-  border:1px solid rgba(96,165,250,0.25);
-  border-radius:20px;padding:28px 36px;
-  display:flex;align-items:center;justify-content:space-between;gap:24px;
-}
-.cta-text-wrap{flex:1;text-align:left;}
-.cta-title{font-size:clamp(20px,2.2vw,28px);font-weight:600;color:#fff;margin-bottom:4px;line-height:1.2;}
-.cta-sub{font-size:14px;color:#94a3b8;font-weight:400;margin:0;}
-.cta-btns{display:flex;gap:12px;align-items:center;flex-shrink:0;}
-.cta-btn-primary{
-  display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;
-  background:#2563eb;color:#fff;font-size:14px;font-weight:600;text-decoration:none;
-  transition:background-color .15s ease,transform .1s ease;
-}
-.cta-btn-primary:hover{background:#1d4ed8;}
-.cta-btn-primary:active,.cta-btn-secondary:active{transform:scale(.98);}
-.cta-btn-secondary{
-  display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;
-  background:transparent;border:1px solid rgba(255,255,255,0.2);
-  color:#f1f5f9;font-size:14px;font-weight:500;text-decoration:none;
-  transition:background-color .15s ease,border-color .15s ease,transform .1s ease;
-}
-.cta-btn-secondary:hover{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.32);}
-
-@media(max-width:768px){
-  .cta-inner{flex-direction:column;text-align:center;padding:24px 20px;gap:18px;}
-  .cta-text-wrap{text-align:center;}
-  .cta-btns{flex-direction:column;width:100%;}
-  .cta-btn-primary,.cta-btn-secondary{width:100%;justify-content:center;}
-}
-
-/* ══════════════════════════════════════════
-   10. SITE FOOTER
-══════════════════════════════════════════ */
-.site-footer{
-  position:relative;z-index:2;
-  background:rgba(3,7,18,0.95);
-  border-top:1px solid rgba(255,255,255,0.08);
-  padding:28px 40px;
-}
-.footer-bottom{
-  max-width:1140px;margin:0 auto;
-  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
-  font-size:12.5px;color:#94a3b8;
-}
-
-/* ══════════════════════════════════════════
-   RESPONSIVE
-══════════════════════════════════════════ */
-@media(max-width:1024px){
-  .timeline-flow{max-width:100%;padding-left:0;}
-  .timeline-item{gap:16px;padding:12px 14px;margin-bottom:14px;}
-  .timeline-icon{width:40px;height:40px;}
-  .timeline-icon svg{width:16px;height:16px;}
-  .timeline-line{top:44px;height:20px;}
-  .review-card{flex:0 0 auto;}
-  /* small screens: all reviews stacked, no slider (nothing hidden off-screen) */
-  .reviews-track{flex-direction:column;gap:14px;transform:none !important;}
-  .reviews-nav{display:none;}
-  .footer-grid{grid-template-columns:1fr 1fr;gap:30px;}
-  .lp-section{padding:45px 20px;}
-}
-@media(max-width:640px){
-  .lp-section{padding:35px 16px;}
-  .timeline-title{font-size:16px;}
-  .timeline-desc{font-size:13px;}
-  .footer-grid{grid-template-columns:1fr;}
-  .cta-inner{padding:36px 20px;}
-}
-
-@keyframes spin{to{transform:rotate(360deg);}}
-
-@keyframes shake{
-  0%,100%{transform:translateX(0);}
-  20%,60%{transform:translateX(-6px);}
-  40%,80%{transform:translateX(6px);}
-}
-
-</style>
-
 <!-- Firebase SDK -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
@@ -980,7 +676,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 <!-- ════ HOW IT WORKS (TIMELINE) ════ -->
 <section class="lp-section how-it-works-section">
-  <div class="lp-inner" style="position:relative;z-index:2;">
+  <div class="lp-inner">
     <span class="section-label">Simple process</span>
     <h2 class="section-title">How it works</h2>
     <p class="section-sub">Choose a service and track your order from your dashboard.</p>
@@ -998,12 +694,12 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         </div>
         <div class="timeline-content">
           <div class="timeline-step">Step 1</div>
-          <div class="timeline-title">Create a free account</div>
-          <div class="timeline-desc">Sign up with your email or Google. It takes under a minute.</div>
+          <h3 class="timeline-title">Create a free account</h3>
+          <div class="timeline-desc">Sign up with your email or Google.</div>
         </div>
       </div>
 
-      <div class="timeline-item active">
+      <div class="timeline-item">
         <div class="timeline-left">
           <div class="timeline-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1015,7 +711,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         </div>
         <div class="timeline-content">
           <div class="timeline-step">Step 2</div>
-          <div class="timeline-title">Choose a service</div>
+          <h3 class="timeline-title">Choose a service</h3>
           <div class="timeline-desc">Compare prices, quantity limits and estimated start times.</div>
         </div>
       </div>
@@ -1032,7 +728,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         </div>
         <div class="timeline-content">
           <div class="timeline-step">Step 3</div>
-          <div class="timeline-title">Paste your link</div>
+          <h3 class="timeline-title">Paste your link</h3>
           <div class="timeline-desc">Paste your link and place your order.</div>
         </div>
       </div>
@@ -1047,8 +743,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         </div>
         <div class="timeline-content">
           <div class="timeline-step">Step 4</div>
-          <div class="timeline-title">Watch the views come in</div>
-          <div class="timeline-desc">Delivery starts right away. Track it live on your Orders page.</div>
+          <h3 class="timeline-title">Track your order</h3>
+          <div class="timeline-desc">Open Orders to follow delivery and check the latest status.</div>
         </div>
       </div>
     </div>
@@ -1057,7 +753,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 <!-- ════ ABOUT GETXH (GUIDE) ════ -->
 <section class="lp-section how-it-works-section" id="guide">
-  <div class="lp-inner" style="position:relative;z-index:2;">
+  <div class="lp-inner">
     <span class="section-label">Know before you order</span>
     <h2 class="section-title">A quick guide to GETXH</h2>
     <p class="section-sub">What an SMM panel is, what GETXH offers, and what to check before you place your first order.</p>
@@ -1158,9 +854,9 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 <!-- ════ REVIEWS / TESTIMONIALS ════ -->
 <section class="lp-section testimonials-section">
-  <div class="lp-inner" style="position:relative;z-index:2;">
+  <div class="lp-inner">
     <span class="section-label">Testimonials</span>
-    <h2 class="section-title">Loved by creators across India</h2>
+    <h2 class="section-title">Creator reviews</h2>
     <p class="section-sub">Here is what creators and digital agencies say about GETXH (getxh.in).</p>
 
     <div class="reviews-outer">
@@ -1174,7 +870,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             </div>
             <div class="verif-badge">
               <svg class="verif-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-              <span class="verif-text">Verified YouTube<br/>Partner</span>
+              <span class="verif-text">Verified YouTube Partner</span>
             </div>
           </div>
           <div class="review-stars">
@@ -1196,7 +892,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             </div>
             <div class="verif-badge">
               <svg class="verif-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-              <span class="verif-text">Verified Instagram<br/>Creator</span>
+              <span class="verif-text">Verified Instagram Creator</span>
             </div>
           </div>
           <div class="review-stars">
@@ -1218,7 +914,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
             </div>
             <div class="verif-badge">
               <svg class="verif-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-              <span class="verif-text">Verified YouTube<br/>Creator</span>
+              <span class="verif-text">Verified YouTube Creator</span>
             </div>
           </div>
           <div class="review-stars">
@@ -1248,7 +944,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       <div class="faq-item">
         <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
           <span>What is GETXH?</span>
-          <span class="faq-icon" aria-hidden="true">▾</span>
+          <span class="faq-icon" aria-hidden="true"><svg class="home-icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
         </button>
         <div class="faq-a">
           GETXH is a social media marketing panel at getxh.in. Creators and businesses can compare services for Instagram, YouTube and other platforms, place orders and track delivery.
@@ -1258,7 +954,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       <div class="faq-item">
         <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
           <span>Where can I check GETXH service prices?</span>
-          <span class="faq-icon" aria-hidden="true">▾</span>
+          <span class="faq-icon" aria-hidden="true"><svg class="home-icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
         </button>
         <div class="faq-a">
           Open the services list and select a platform. Check the rate, quantity limits and delivery details for the service you want before placing an order.
@@ -1268,7 +964,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       <div class="faq-item">
         <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
           <span>What link do I need to place an order?</span>
-          <span class="faq-icon" aria-hidden="true">▾</span>
+          <span class="faq-icon" aria-hidden="true"><svg class="home-icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
         </button>
         <div class="faq-a">
           Check the link type listed for your chosen service. A profile link and a Reel link point to different things, so confirm the destination before submitting your order.
@@ -1278,7 +974,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       <div class="faq-item">
         <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
           <span>Where can I track my order?</span>
-          <span class="faq-icon" aria-hidden="true">▾</span>
+          <span class="faq-icon" aria-hidden="true"><svg class="home-icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
         </button>
         <div class="faq-a">
           Sign in to GETXH and open Orders in your dashboard. Select the order to see its current status.
@@ -1288,7 +984,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       <div class="faq-item">
         <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
           <span>How do I add funds to my GETXH account?</span>
-          <span class="faq-icon" aria-hidden="true">▾</span>
+          <span class="faq-icon" aria-hidden="true"><svg class="home-icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
         </button>
         <div class="faq-a">
           Open Add Funds in your dashboard to see the payment options available for your account.
@@ -1298,7 +994,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       <div class="faq-item">
         <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
           <span>Can I place multiple orders?</span>
-          <span class="faq-icon" aria-hidden="true">▾</span>
+          <span class="faq-icon" aria-hidden="true"><svg class="home-icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span>
         </button>
         <div class="faq-a">
           The GETXH dashboard has New Order and Mass Order tabs. Choose Mass Order to enter multiple orders.
@@ -1339,12 +1035,6 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
     <div>&copy; 2026 GETXH. <a href="/about/">About GETXH</a> · Founded by <a href="/founder/">Sawai Singh Dohat</a>.</div>
   </div>
 </footer>
-
-<nav class="home-shortcuts" aria-label="Quick actions">
-  <a href="/orders"><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /> <path d="M14 8H8" /> <path d="M16 12H8" /> <path d="M13 16H8" /></svg> Orders</a>
-  <a href="/dashboard"><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg> New order</a>
-  <a href="/support"><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></svg> Support</a>
-</nav>
 
 <script>
 function togglePassword(){
