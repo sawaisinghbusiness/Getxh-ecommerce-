@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="google-site-verification" content="MpFkaxhiQNTQvz9tK9IU7cbPDziwvJ9ndPJ-Y4jLgBg"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GETXH | Social Media Marketing Panel for Indian Creators</title>
 <meta name="description" content="GETXH is a social media marketing panel for Indian creators and businesses. Browse Instagram and YouTube services, compare prices and track orders at getxh.in."/>
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"/>
@@ -18,7 +18,7 @@
 <meta name="target" content="all"/>
 <meta name="rating" content="general"/>
 <meta name="distribution" content="global"/>
-<meta name="theme-color" content="#8b5cf6"/>
+<meta name="theme-color" content="#ffffff"/>
 
 <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
 <meta property="og:title" content="GETXH | Social Media Marketing Panel for Indian Creators"/>
@@ -167,6 +167,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/home-login.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
@@ -204,437 +206,6 @@ body::before{
 
 body::after{
   display:none;
-}
-
-a,button,input,.card,.feat-icon,.link-acc,.link-dim{
-  transition:all 0.3s ease;
-}
-
-/* ══════════════════════════════════════════
-   NAVBAR
-══════════════════════════════════════════ */
-.navbar{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 40px;
-  height:64px;
-  background:rgba(3,7,18,0.82);
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
-  border-bottom:1px solid rgba(255,255,255,0.08);
-  animation:fadeDownNav 0.6s cubic-bezier(0.22,1,0.36,1) both;
-}
-@keyframes fadeDownNav{
-  from{opacity:0;transform:translateY(-16px);}
-  to{opacity:1;transform:translateY(0);}
-}
-.nav-logo{
-  display:flex;align-items:center;
-  mix-blend-mode:screen;
-  text-decoration:none;
-}
-.nav-logo img{
-  height:52px;width:auto;
-  filter:invert(1) hue-rotate(180deg) brightness(1.1);
-}
-.nav-links{
-  display:flex;align-items:center;gap:8px;
-}
-.nav-link{
-  font-size:13.5px;font-weight:500;color:#94a3b8;
-  text-decoration:none;padding:7px 14px;border-radius:8px;
-  transition:color 0.2s,background 0.2s;
-}
-.nav-link:hover{color:#e2e8f0;background:rgba(255,255,255,0.06);}
-.nav-btn{
-  font-size:13px;font-weight:700;color:#fff;
-  text-decoration:none;padding:8px 18px;border-radius:9px;
-  background:#2563EB;
-  box-shadow:none;
-  transition:all 0.25s ease;margin-left:6px;
-}
-.nav-btn-demo{
-  background:transparent;
-  border:1px solid rgba(255,255,255,0.2);
-  color:rgba(255,255,255,0.85);
-  box-shadow:none;
-}
-.nav-btn-demo:hover{
-  background:rgba(255,255,255,0.08);
-  border-color:rgba(255,255,255,0.35);
-}
-.nav-btn:hover{
-  background:#1D4ED8;
-}
-
-/* hamburger (mobile) */
-.nav-ham{
-  display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;
-  background:none;border:none;
-}
-.nav-ham span{width:22px;height:2px;background:#94a3b8;border-radius:2px;display:block;transition:all 0.3s;}
-
-/* mobile nav drawer */
-.nav-drawer{
-  display:none;
-  position:fixed;top:64px;left:0;right:0;z-index:99;
-  background:rgba(6,9,20,0.98);
-  backdrop-filter:blur(22px);
-  border-bottom:1px solid rgba(255,255,255,0.08);
-  padding:18px 20px 24px;
-  flex-direction:column;gap:8px;
-  animation:drawerDown 0.22s ease both;
-}
-.nav-drawer.open{display:flex;}
-@keyframes drawerDown{
-  from{opacity:0;transform:translateY(-8px);}
-  to{opacity:1;transform:translateY(0);}
-}
-.nav-drawer .nav-link{padding:12px 14px;font-size:14.5px;border-radius:10px;}
-.nav-drawer .nav-btn{margin:8px 0 0;text-align:center;padding:12px;border-radius:10px;font-size:14px;}
-
-/* ─── HERO PAGE ─── */
-.page{
-  display:flex;
-  min-height:92vh;
-  padding-top:64px;
-  position:relative;
-  z-index:2;
-  align-items:center;
-}
-
-/* ─── LEFT PANEL ─── */
-.left{
-  flex:1;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  padding:40px 60px;
-  position:relative;
-  overflow:hidden;
-}
-
-/* Plexus / spiderweb backgrounds removed */
-.plexus-bg, .card-plexus, .hiw-plexus-bg, .testi-plexus{
-  display:none !important;
-}
-.card > *:not(.card-plexus){
-  position:relative;
-  z-index:2;
-}
-
-.left-content{
-  position:relative;max-width:540px;
-  animation:fadeUpSoft 0.8s cubic-bezier(0.22,1,0.36,1) 0.15s both;
-}
-
-/* badge */
-.badge-top{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:6px 14px;border-radius:100px;
-  background:rgba(139,92,246,0.12);
-  border:1px solid rgba(139,92,246,0.28);
-  font-size:12px;font-weight:700;color:#c4b5fd;
-  letter-spacing:0.04em;margin-bottom:18px;
-}
-.badge-dot{
-  width:8px;height:8px;border-radius:50%;
-  background:#34d399;box-shadow:0 0 8px #34d399;
-  animation:livePulse 1.6s ease-in-out infinite;
-}
-
-/* heading */
-.left-heading{
-  font-size:clamp(34px,4vw,50px);
-  font-weight:900;
-  line-height:1.15;
-  letter-spacing:-0.03em;
-  margin-bottom:16px;
-  color:#ffffff;
-}
-.left-heading .grad-text{
-  background:linear-gradient(135deg,#818cf8 0%,#38bdf8 50%,#c084fc 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-}
-
-.left-sub{
-  font-size:15.5px;
-  color:#94a3b8;
-  line-height:1.65;
-  max-width:480px;
-  margin-bottom:26px;
-}
-
-/* feature list (boxless) */
-.feat-cards{
-  display:flex;flex-direction:column;gap:38px;
-  max-width:520px;
-  margin-top:10px;
-}
-.feat-item{
-  display:flex;align-items:flex-start;gap:18px;
-}
-.feat-icon{
-  width:32px;height:32px;
-  display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;color:#E5E7EB;
-  margin-top:2px;
-}
-.feat-icon svg{
-  width:28px;height:28px;
-  stroke:#E5E7EB;
-  stroke-width:1.75;
-}
-.feat-text{
-  display:flex;flex-direction:column;gap:3px;
-}
-.feat-label{
-  font-size:17px;font-weight:700;color:#ffffff;
-  line-height:1.3;
-}
-.feat-desc{
-  font-size:14px;color:#94a3b8;
-  line-height:1.45;
-}
-
-/* ─── RIGHT PANEL ─── */
-.right{
-  width:500px;
-  min-width:460px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:40px 30px;
-  position:relative;
-}
-
-/* login card stack */
-.card-stack{
-  display:flex;flex-direction:column;gap:0;
-  width:100%;max-width:440px;
-  animation:fadeUpSoft 0.6s 0.1s cubic-bezier(0.22,1,0.36,1) both;
-}
-.login-banner{
-  width:100%;
-  border-radius:18px 18px 0 0;
-  background:linear-gradient(135deg, #E1306C 0%, #F77737 50%, #FCAF45 100%);
-  background-size:180% 180%;
-  animation:bannerFlow 7s ease-in-out infinite alternate;
-  padding:22px;
-  display:flex;flex-direction:column;gap:16px;
-  container-type:inline-size;
-}
-.lbn-tag{
-  /* scales with the banner so the line always spans its full width */
-  font-size:clamp(15px, 6.85cqi, 34px);
-  font-weight:700;color:#fff;
-  line-height:1.15;letter-spacing:-0.025em;
-  white-space:nowrap;
-  padding-bottom:0.3em;
-}
-/* hand-drawn brush underline under the number */
-.lbn-hl{position:relative;display:inline-block;}
-.lbn-hl::after{
-  content:"";position:absolute;left:-2%;right:-4%;bottom:-0.42em;height:0.42em;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 26' preserveAspectRatio='none'%3E%3Cpath d='M4 9 C55 6 125 5 196 3 L46 17 C78 17 104 19 128 22' fill='none' stroke='black' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
-  pointer-events:none;
-}
-.lbn-tag s{text-decoration-color:rgba(255,220,230,0.6);color:rgba(255,220,230,0.6);}
-.lbn-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;}
-.lbn-social{display:flex;align-items:center;gap:8px;}
-.lbn-avatars{display:flex;}
-.lbn-av{
-  width:28px;height:28px;border-radius:50%;
-  border:2px solid rgba(255,255,255,0.4);
-  margin-left:-8px;object-fit:cover;display:block;
-}
-.lbn-av:first-child{margin-left:0;}
-.lbn-loved{display:flex;flex-direction:column;}
-.lbn-loved-l1{font-size:10px;color:rgba(255,255,255,0.75);font-weight:500;}
-.lbn-loved-l2{font-size:12px;font-weight:800;color:#fff;}
-.lbn-cta{
-  padding:8px 16px;border-radius:20px;
-  background:#fff;color:#0F111A;
-  font-size:11px;font-weight:800;letter-spacing:0.06em;
-  text-decoration:none;white-space:nowrap;text-transform:uppercase;
-  transition:transform 0.15s;
-}
-.lbn-cta:hover{transform:scale(1.04);}
-
-/* card */
-.card{
-  position:relative;z-index:2;
-  width:100%;
-  background:rgba(10, 16, 32, 0.35);
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
-  border:1px solid rgba(255,255,255,0.12);
-  border-radius:0 0 20px 20px;
-  padding:30px 28px 28px;
-  box-shadow:0 20px 50px rgba(0,0,0,0.45);
-  overflow:hidden;
-}
-.card-head{text-align:center;margin-bottom:18px;}
-.card-title{font-size:24px;font-weight:800;letter-spacing:-0.02em;color:#ffffff;}
-.card-sub{font-size:13px;color:#94a3b8;margin-top:4px;}
-
-/* error */
-#errorBox{
-  display:none;
-  align-items:center;gap:8px;
-  padding:10px 14px;border-radius:10px;
-  background:rgba(239,68,68,0.1);
-  border:1px solid rgba(239,68,68,0.25);
-  color:#fca5a5;font-size:13px;font-weight:500;
-  margin-bottom:16px;
-}
-
-/* form */
-.fgroup{margin-bottom:14px;}
-.flabel{
-  display:block;
-  font-size:11px;font-weight:700;
-  color:#94a3b8;
-  text-transform:uppercase;letter-spacing:0.07em;
-  margin-bottom:6px;
-}
-.iwrap{position:relative;}
-.iicon{
-  position:absolute;left:13px;top:50%;transform:translateY(-50%);
-  color:#64748b;pointer-events:none;
-  display:flex;transition:color 0.25s;
-}
-.iwrap:focus-within .iicon{color:#8b5cf6;}
-.finput{
-  width:100%;height:44px;
-  background:rgba(255,255,255,0.06);
-  border:1px solid rgba(255,255,255,0.12);
-  border-radius:12px;
-  padding:0 14px 0 40px;
-  color:#f1f5f9;
-  font-size:14px;font-family:'Geist',sans-serif;
-  outline:none;
-  transition:all 0.25s ease;
-}
-.finput::placeholder{color:#64748b;}
-.finput:hover{
-  border-color:rgba(255,255,255,0.2);
-  background:rgba(255,255,255,0.08);
-}
-.finput:focus{
-  border-color:#8b5cf6;
-  box-shadow:0 0 0 3px rgba(139,92,246,0.2);
-  background:rgba(139,92,246,0.05);
-}
-.finput.has-toggle{padding-right:44px;}
-.toggle-pwd{
-  position:absolute;right:11px;top:50%;transform:translateY(-50%);
-  width:28px;height:28px;border-radius:7px;
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;color:#64748b;
-}
-.toggle-pwd:hover{color:#e2e8f0;}
-
-/* button */
-.btn{
-  width:100%;height:46px;
-  border:none;border-radius:12px;
-  background:linear-gradient(90deg, #EF4444 0%, #F43F5E 45%, #EC4899 100%);
-  background-size:220% auto;
-  animation:btnShimmer 5s linear infinite;
-  color:#FFFFFF;
-  font-size:14.5px;font-weight:700;
-  font-family:'Geist',sans-serif;
-  cursor:pointer;
-  transition:all 0.3s ease;
-  box-shadow:0 0 30px rgba(236,72,153,0.45);
-  margin-top:6px;
-}
-.btn:hover{
-  transform:translateY(-2px);
-  box-shadow:0 0 35px rgba(236,72,153,0.65);
-}
-.btn:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
-
-.btn-google{
-  width:100%;height:44px;
-  border:1px solid rgba(255,255,255,0.12);
-  border-radius:12px;
-  background:rgba(255,255,255,0.05);
-  color:#f1f5f9;
-  font-size:13.5px;font-weight:600;
-  font-family:'Geist',sans-serif;
-  cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  transition:all 0.25s ease;
-  margin-top:10px;
-}
-.btn-google:hover{
-  background:rgba(255,255,255,0.1);
-  border-color:rgba(255,255,255,0.22);
-}
-
-.divider-or{
-  display:flex;align-items:center;text-align:center;
-  margin:14px 0 10px 0;color:#64748b;
-  font-size:11px;font-weight:700;letter-spacing:0.08em;
-}
-.divider-or::before,.divider-or::after{
-  content:'';flex:1;border-bottom:1px solid rgba(255,255,255,0.08);
-}
-.divider-or span{padding:0 10px;}
-
-.cfoot{
-  display:flex;align-items:center;justify-content:space-between;
-  margin-top:18px;
-}
-.link-dim{font-size:13px;color:#94a3b8;text-decoration:none;}
-.link-dim:hover{color:#e2e8f0;}
-.link-acc{
-  font-size:13px;font-weight:600;color:#a78bfa;
-  text-decoration:none;display:flex;align-items:center;gap:4px;
-}
-.link-acc:hover{color:#c4b5fd;}
-
-/* ══════════════════════════════════════════
-   2. COMPACT & UNIQUE STATS METRICS SECTION
-══════════════════════════════════════════ */
-.stats-bar{
-  position:relative;z-index:2;
-  padding:15px 30px 45px;
-}
-.stats-bar-inner{
-  max-width:1080px;margin:0 auto;
-  border:1px solid rgba(255,255,255,0.08);
-  border-radius:16px;
-  background:#0c1322;
-  display:grid;grid-template-columns:repeat(4,1fr);
-  padding:24px 0;
-}
-.sbar-card{
-  background:transparent;
-  border:none;
-  border-radius:0;
-  padding:4px 16px;
-  text-align:center;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-}
-.sbar-card:not(:last-child){
-  border-right:1px solid rgba(255,255,255,0.08);
-}
-.sbar-val{
-  font-size:26px;font-weight:600;letter-spacing:-0.02em;
-  color:#ffffff;display:flex;align-items:center;justify-content:center;
-  margin-bottom:6px;line-height:1.2;
-}
-.sbar-lbl{
-  font-size:13px;color:#94a3b8;
-  font-weight:400;line-height:1.3;
 }
 
 /* ══════════════════════════════════════════
@@ -870,17 +441,6 @@ h3.timeline-title{margin-top:0;}
    RESPONSIVE
 ══════════════════════════════════════════ */
 @media(max-width:1024px){
-  .navbar{padding:0 20px;}
-  .nav-links{display:none;}
-  .nav-ham{display:flex;}
-  .page{flex-direction:column;padding-top:76px;min-height:unset;}
-  .left{display:none !important;}
-  .right{width:100%;min-width:unset;padding:16px 16px 40px;display:flex;align-items:center;justify-content:center;}
-  .card-stack{width:100%;max-width:440px;}
-  .stats-bar{padding:10px 20px 35px;}
-  .stats-bar-inner{padding:18px 0;}
-  .sbar-val{font-size:22px;}
-  .sbar-lbl{font-size:12px;}
   .timeline-flow{max-width:100%;padding-left:0;}
   .timeline-item{gap:16px;padding:12px 14px;margin-bottom:14px;}
   .timeline-icon{width:40px;height:40px;}
@@ -894,84 +454,21 @@ h3.timeline-title{margin-top:0;}
   .lp-section{padding:45px 20px;}
 }
 @media(max-width:640px){
-  .right{padding:10px 14px 36px;}
-  .card-stack{max-width:100%;}
-  .card{padding:24px 18px 22px;}
   .lp-section{padding:35px 16px;}
-  .stats-bar{padding:10px 14px 28px;}
-  .stats-bar-inner{grid-template-columns:repeat(2,1fr);padding:14px 0;}
-  .sbar-card{padding:14px 8px;border-right:none;}
-  .sbar-card:nth-child(1),
-  .sbar-card:nth-child(3){border-right:1px solid rgba(255,255,255,0.08);}
-  .sbar-card:nth-child(1),
-  .sbar-card:nth-child(2){border-bottom:1px solid rgba(255,255,255,0.08);}
-  .sbar-card:nth-child(3),
-  .sbar-card:nth-child(4){border-bottom:none;}
-  .sbar-val{font-size:20px;}
-  .sbar-lbl{font-size:12px;}
   .timeline-title{font-size:16px;}
   .timeline-desc{font-size:13px;}
   .footer-grid{grid-template-columns:1fr;}
   .cta-inner{padding:36px 20px;}
 }
 
-/* Animations */
-@keyframes auroraFloat1{
-  0%{transform:translate3d(0,0,0) rotate(0deg) scale(1);}
-  33%{transform:translate3d(45px,-40px,0) rotate(20deg) scale(1.1);}
-  66%{transform:translate3d(-35px,30px,0) rotate(-15deg) scale(0.94);}
-  100%{transform:translate3d(25px,-20px,0) rotate(10deg) scale(1.05);}
-}
-@keyframes auroraFloat2{
-  0%{transform:translate3d(0,0,0) rotate(0deg) scale(1);}
-  33%{transform:translate3d(-50px,35px,0) rotate(-22deg) scale(1.12);}
-  66%{transform:translate3d(40px,-35px,0) rotate(16deg) scale(0.92);}
-  100%{transform:translate3d(-20px,25px,0) rotate(-8deg) scale(1.06);}
-}
-@keyframes auroraFloat3{
-  0%{transform:translate3d(0,0,0) scale(1);}
-  50%{transform:translate3d(55px,-45px,0) scale(1.15);}
-  100%{transform:translate3d(-40px,35px,0) scale(0.9);}
-}
-@keyframes auroraMorph{
-  0%,100%{border-radius:50% 50% 50% 50% / 50% 50% 50% 50%;}
-  25%{border-radius:58% 42% 65% 35% / 48% 55% 45% 52%;}
-  50%{border-radius:45% 55% 38% 62% / 55% 42% 58% 45%;}
-  75%{border-radius:62% 38% 52% 48% / 42% 60% 40% 58%;}
-}
-@keyframes auroraPulse{
-  0%,100%{opacity:0.5;filter:blur(95px);}
-  50%{opacity:0.82;filter:blur(75px);}
-}
-@keyframes bannerFlow{
-  0%{background-position:0% 40%;}
-  100%{background-position:100% 60%;}
-}
-@keyframes btnShimmer{
-  0%{background-position:0% center;}
-  100%{background-position:220% center;}
-}
-@keyframes floatA{from{transform:translateY(0) rotate(0deg);}to{transform:translateY(-28px) rotate(6deg);}}
-@keyframes floatB{from{transform:translateY(0) rotate(0deg);}to{transform:translateY(-20px) rotate(-5deg);}}
-@keyframes floatC{from{transform:translate3d(0,0,0) scale(1);}to{transform:translate3d(18px,-24px,0) scale(1.06);}}
-@keyframes fadeUpSoft{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
-@keyframes blobPulse{0%,100%{opacity:0.35;}50%{opacity:0.65;}}
-@keyframes livePulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.35);opacity:0.6;}}
 @keyframes spin{to{transform:rotate(360deg);}}
 
-.field-err{
-  font-size:11.5px;font-weight:500;color:#f87171;
-  margin-top:4px;min-height:14px;
-  opacity:0;transition:opacity 0.2s;
-}
-.field-err.show{opacity:1;}
-.finput.input-error{border-color:#ef4444 !important;}
 @keyframes shake{
   0%,100%{transform:translateX(0);}
   20%,60%{transform:translateX(-6px);}
   40%,80%{transform:translateX(6px);}
 }
-.shake{animation:shake 0.4s ease both;}
+
 </style>
 
 <!-- Firebase SDK -->
@@ -1365,292 +862,103 @@ h3.timeline-title{margin-top:0;}
 
 <body>
 
-<!-- ════ NAVBAR ════ -->
-<nav class="navbar">
-  <a href="/" class="nav-logo" title="GETXH home">
-    <img src="/assets/getxh-logo-nav.webp" alt="GETXH Logo - SMM Panel India" width="78" height="52"/>
-  </a>
-  <div class="nav-links">
-    <a href="/services" class="nav-link">Services</a>
-    <a href="/blogs/" class="nav-link">Blog</a>
-    <a href="https://youtube.com/shorts/5uHqBSYV_7o?si=aBXODEVfKQ7l7qWC" target="_blank" rel="noopener" class="nav-btn nav-btn-demo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:6px;margin-top:-2px;"><polygon points="5 3 19 12 5 21 5 3"/></svg>Watch Demo</a>
-    <a href="/register" class="nav-btn">Register Free</a>
-  </div>
-  <button class="nav-ham" onclick="toggleNavDrawer()" aria-label="Toggle Navigation Menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+<!-- Lucide 0.468.0 — https://lucide.dev
+ISC License
 
-<!-- Mobile nav drawer -->
-<div class="nav-drawer" id="navDrawer">
-  <a href="/services" class="nav-link">Services</a>
-  <a href="/blogs/" class="nav-link">Blog</a>
-  <a href="https://youtube.com/shorts/5uHqBSYV_7o?si=aBXODEVfKQ7l7qWC" target="_blank" rel="noopener" class="nav-btn nav-btn-demo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:6px;margin-top:-2px;"><polygon points="5 3 19 12 5 21 5 3"/></svg>Watch Demo</a>
-  <a href="/register" class="nav-btn">Register Free</a>
-</div>
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
 
-<!-- ════ HERO SECTION ════ -->
-<main>
-<div class="page">
-  <!-- Plexus / Constellation Background Overlay -->
-  <div class="plexus-bg" aria-hidden="true">
-    <svg viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-      <g stroke="#60A5FA" stroke-width="1.2" stroke-opacity="0.65">
-        <!-- Top Left Network -->
-        <line x1="40" y1="40" x2="180" y2="90" />
-        <line x1="180" y1="90" x2="340" y2="50" />
-        <line x1="340" y1="50" x2="500" y2="100" />
-        <line x1="40" y1="40" x2="100" y2="200" />
-        <line x1="180" y1="90" x2="240" y2="220" />
-        <line x1="100" y1="200" x2="240" y2="220" />
-        <line x1="240" y1="220" x2="400" y2="190" />
-        <line x1="340" y1="50" x2="400" y2="190" />
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
 
-        <!-- Left Side Network (Outer Edge) -->
-        <line x1="40" y1="40" x2="50" y2="350" />
-        <line x1="100" y1="200" x2="120" y2="380" />
-        <line x1="50" y1="350" x2="120" y2="380" />
-        <line x1="120" y1="380" x2="260" y2="360" />
-        <line x1="240" y1="220" x2="260" y2="360" />
-        <line x1="50" y1="350" x2="60" y2="580" />
-        <line x1="120" y1="380" x2="150" y2="600" />
-        <line x1="60" y1="580" x2="150" y2="600" />
-        <line x1="150" y1="600" x2="280" y2="570" />
-        <line x1="260" y1="360" x2="280" y2="570" />
-
-        <!-- Bottom Left Network -->
-        <line x1="60" y1="580" x2="40" y2="820" />
-        <line x1="150" y1="600" x2="180" y2="840" />
-        <line x1="40" y1="820" x2="180" y2="840" />
-        <line x1="180" y1="840" x2="360" y2="810" />
-        <line x1="280" y1="570" x2="360" y2="810" />
-
-        <!-- Top Header Center Network -->
-        <line x1="500" y1="100" x2="720" y2="60" />
-        <line x1="720" y1="60" x2="940" y2="100" />
-        <line x1="400" y1="190" x2="580" y2="150" />
-        <line x1="580" y1="150" x2="720" y2="60" />
-        <line x1="580" y1="150" x2="860" y2="150" />
-        <line x1="860" y1="150" x2="720" y2="60" />
-
-        <!-- Top Right Network -->
-        <line x1="940" y1="100" x2="1100" y2="50" />
-        <line x1="1100" y1="50" x2="1260" y2="90" />
-        <line x1="1260" y1="90" x2="1400" y2="40" />
-        <line x1="860" y1="150" x2="1040" y2="190" />
-        <line x1="1100" y1="50" x2="1040" y2="190" />
-        <line x1="1040" y1="190" x2="1200" y2="220" />
-        <line x1="1260" y1="90" x2="1200" y2="220" />
-        <line x1="1400" y1="40" x2="1340" y2="200" />
-        <line x1="1200" y1="220" x2="1340" y2="200" />
-
-        <!-- Right Side Network (Outer Edge) -->
-        <line x1="1400" y1="40" x2="1390" y2="350" />
-        <line x1="1340" y1="200" x2="1320" y2="380" />
-        <line x1="1390" y1="350" x2="1320" y2="380" />
-        <line x1="1320" y1="380" x2="1180" y2="360" />
-        <line x1="1200" y1="220" x2="1180" y2="360" />
-        <line x1="1390" y1="350" x2="1380" y2="580" />
-        <line x1="1320" y1="380" x2="1290" y2="600" />
-        <line x1="1380" y1="580" x2="1290" y2="600" />
-        <line x1="1290" y1="600" x2="1160" y2="570" />
-        <line x1="1180" y1="360" x2="1160" y2="570" />
-
-        <!-- Bottom Right Network -->
-        <line x1="1380" y1="580" x2="1400" y2="820" />
-        <line x1="1290" y1="600" x2="1260" y2="840" />
-        <line x1="1400" y1="820" x2="1260" y2="840" />
-        <line x1="1260" y1="840" x2="1080" y2="810" />
-        <line x1="1160" y1="570" x2="1080" y2="810" />
-
-        <!-- Bottom Footer Center Network -->
-        <line x1="360" y1="810" x2="540" y2="850" />
-        <line x1="540" y1="850" x2="720" y2="820" />
-        <line x1="720" y1="820" x2="900" y2="850" />
-        <line x1="900" y1="850" x2="1080" y2="810" />
-        <line x1="540" y1="850" x2="720" y2="760" />
-        <line x1="900" y1="850" x2="720" y2="760" />
-        <line x1="360" y1="810" x2="520" y2="730" />
-        <line x1="1080" y1="810" x2="920" y2="730" />
-
-        <!-- Connecting Diagonal Bridges framing the center -->
-        <line x1="400" y1="190" x2="260" y2="360" />
-        <line x1="1040" y1="190" x2="1180" y2="360" />
-        <line x1="280" y1="570" x2="520" y2="730" />
-        <line x1="1160" y1="570" x2="920" y2="730" />
-      </g>
-      <!-- Glowing Node Dots -->
-      <g fill="#38BDF8">
-        <circle cx="40" cy="40" r="3" />
-        <circle cx="180" cy="90" r="3.5" />
-        <circle cx="340" cy="50" r="3" />
-        <circle cx="500" cy="100" r="3.5" />
-        <circle cx="100" cy="200" r="3" />
-        <circle cx="240" cy="220" r="4" />
-        <circle cx="400" cy="190" r="3.5" />
-        <circle cx="50" cy="350" r="3" />
-        <circle cx="120" cy="380" r="3.5" />
-        <circle cx="260" cy="360" r="4" />
-        <circle cx="60" cy="580" r="3" />
-        <circle cx="150" cy="600" r="3.5" />
-        <circle cx="280" cy="570" r="4" />
-        <circle cx="40" cy="820" r="3" />
-        <circle cx="180" cy="840" r="3.5" />
-        <circle cx="360" cy="810" r="3.5" />
-        <circle cx="720" cy="60" r="4" />
-        <circle cx="580" cy="150" r="3.5" />
-        <circle cx="860" cy="150" r="3.5" />
-        <circle cx="940" cy="100" r="3.5" />
-        <circle cx="1100" cy="50" r="3" />
-        <circle cx="1260" cy="90" r="3.5" />
-        <circle cx="1400" cy="40" r="3" />
-        <circle cx="1040" cy="190" r="3.5" />
-        <circle cx="1200" cy="220" r="4" />
-        <circle cx="1340" cy="200" r="3" />
-        <circle cx="1390" cy="350" r="3" />
-        <circle cx="1320" cy="380" r="3.5" />
-        <circle cx="1180" cy="360" r="4" />
-        <circle cx="1380" cy="580" r="3" />
-        <circle cx="1290" cy="600" r="3.5" />
-        <circle cx="1160" cy="570" r="4" />
-        <circle cx="1400" cy="820" r="3" />
-        <circle cx="1260" cy="840" r="3.5" />
-        <circle cx="1080" cy="810" r="3.5" />
-        <circle cx="540" cy="850" r="3.5" />
-        <circle cx="720" cy="820" r="4" />
-        <circle cx="900" cy="850" r="3.5" />
-        <circle cx="720" cy="760" r="3.5" />
-        <circle cx="520" cy="730" r="3.5" />
-        <circle cx="920" cy="730" r="3.5" />
-      </g>
-    </svg>
-  </div>
-
-  <!-- Left Hero Panel -->
-<div class="left">
-    <div class="left-content">
-      <h1 class="left-heading">
-        <span class="grad-text">GETXH</span><br/>
-        Social Media Marketing Panel
-      </h1>
-
-      <div class="feat-cards">
-        <div class="feat-item">
-          <div class="feat-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-            </svg>
-          </div>
-          <div class="feat-text">
-            <div class="feat-label">Instant Automated Delivery</div>
-            <div class="feat-desc">Orders start within 0-60 seconds 24/7 with zero delays.</div>
-          </div>
-        </div>
-
-        <div class="feat-item">
-          <div class="feat-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              <polyline points="9 12 11 14 15 10"/>
-            </svg>
-          </div>
-          <div class="feat-text">
-            <div class="feat-label">100% Safe</div>
-            <div class="feat-desc"><a href="/terms/#safe-to-use">Terms and conditions</a></div>
-          </div>
-        </div>
-
-        <div class="feat-item">
-          <div class="feat-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/>
-              <polyline points="12 6 12 12 16 14"/>
-            </svg>
-          </div>
-          <div class="feat-text">
-            <div class="feat-label">Service pricing</div>
-            <div class="feat-desc">Compare rates and quantity limits before placing an order.</div>
-          </div>
-        </div>
-      </div>
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+-->
+<header class="home-header">
+  <nav class="home-bar" aria-label="Main">
+    <a class="home-brand" href="/" aria-label="GETXH home">
+      <span aria-hidden="true"></span>GETXH
+    </a>
+    <div class="home-links">
+      <a href="/services">Services</a>
+      <a href="/blogs/">Blog</a>
+      <a href="https://youtube.com/shorts/5uHqBSYV_7o?si=aBXODEVfKQ7l7qWC" target="_blank" rel="noopener">Watch demo</a>
     </div>
-  </div>
+    <a href="/contact/"><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <path d="M12 17h.01" /></svg> Get help</a>
+    <button type="button" class="nav-ham" aria-controls="navDrawer" aria-label="Toggle navigation" onclick="toggleNavDrawer()">
+      <svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></svg>
+    </button>
+    <div class="home-drawer" id="navDrawer">
+      <a href="/services">Services</a>
+      <a href="/blogs/">Blog</a>
+      <a href="https://youtube.com/shorts/5uHqBSYV_7o?si=aBXODEVfKQ7l7qWC" target="_blank" rel="noopener">Watch demo</a>
+      <a href="/register">Create account</a>
+    </div>
+  </nav>
+</header>
 
-  <!-- Right Sign-In Panel -->
-  <div class="right">
-    <div class="card-stack">
-      <div class="login-banner">
-        <div class="lbn-tag">Sign up &amp; get <span class="lbn-hl">10,000</span> free views</div>
-        <div class="lbn-bottom">
-          <div class="lbn-social">
-            <div class="lbn-avatars">
-              <img class="lbn-av" src="/assets/avatars/login-01.webp" alt="Creator 1" width="28" height="28"/>
-              <img class="lbn-av" src="/assets/avatars/login-02.webp" alt="Creator 2" width="28" height="28"/>
-              <img class="lbn-av" src="/assets/avatars/login-03.webp" alt="Creator 3" width="28" height="28"/>
-            </div>
-            <div class="lbn-loved">
-              <span class="lbn-loved-l1">Loved by</span>
-              <span class="lbn-loved-l2">10,000+ Creators</span>
-            </div>
-          </div>
-          <a href="/register" class="lbn-cta">Get Free Views</a>
-        </div>
+<main>
+  <section class="home-login" aria-labelledby="sign-in-title">
+    <div class="login-panel">
+      <div class="login-intro">
+        <svg class="login-wave" aria-hidden="true" viewBox="0 0 400 172">
+          <defs>
+            <path id="curve" d="M-4 108 C130 52 168 225 410 8"/>
+            <g id="band">
+              <use href="#curve"/><use href="#curve" y="5"/><use href="#curve" y="10"/><use href="#curve" y="15"/>
+            </g>
+          </defs>
+          <use href="#band"/><use href="#band" y="20"/><use href="#band" y="40"/><use href="#band" y="60"/>
+        </svg>
+        <p class="login-kicker">For creators in India</p>
+        <h1><span>One place for your orders and wallet.</span><span>Orders, services &amp; wallet</span></h1>
+        <p class="login-summary">Compare service prices, check your balance and follow each order from start to finish.</p>
+        <a href="/services">See services &amp; prices <svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a>
       </div>
 
-      <div class="card">
-        <div class="card-head">
-          <div class="card-title">Sign In to GETXH</div>
-          <div class="card-sub">Manage orders, wallet balance &amp; live growth</div>
+      <div class="login-fields" role="group" aria-labelledby="sign-in-title">
+        <h2 id="sign-in-title">Welcome back</h2>
+        <p>Sign in to your GETXH account.</p>
+        <div id="errorBox" role="alert"></div>
+
+        <div class="login-label">
+          <label for="email">Email address</label>
         </div>
-
-        <div id="errorBox"></div>
-
-        <div class="fgroup">
-          <label class="flabel" for="email">Email Address</label>
-          <div class="iwrap">
-            <span class="iicon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                <polyline points="22,6 12,13 2,6"/>
-              </svg>
-            </span>
-            <input id="email" type="email" autocomplete="email" spellcheck="false"
-              class="finput" placeholder="you@example.com"
-              oninput="siClearErr('email','si-err-email')"
-              onkeydown="if(event.key==='Enter')document.getElementById('password').focus()"/>
-          </div>
-          <div class="field-err" id="si-err-email"></div>
+        <div class="iwrap">
+          <input id="email" name="email" type="email" autocomplete="email" spellcheck="false"
+            aria-describedby="si-err-email" placeholder="Enter your email"
+            oninput="siClearErr('email','si-err-email')"
+            onkeydown="if(event.key==='Enter')document.getElementById('password').focus()"/>
         </div>
+        <div class="field-err" role="alert" id="si-err-email"></div>
 
-        <div class="fgroup">
-          <label class="flabel" for="password">Password</label>
-          <div class="iwrap">
-            <span class="iicon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-              </svg>
-            </span>
-            <input id="password" type="password" autocomplete="current-password" spellcheck="false"
-              class="finput has-toggle" placeholder="Enter your password"
-              oninput="siClearErr('password','si-err-password')"
-              onkeydown="if(event.key==='Enter')validateAndLogin()"/>
-            <div class="toggle-pwd" onclick="togglePassword()" title="Show/hide password">
-              <svg id="eyeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                <circle cx="12" cy="12" r="3"/>
-              </svg>
-            </div>
-          </div>
-          <div class="field-err" id="si-err-password"></div>
+        <div class="login-label">
+          <label for="password">Password</label>
+          <a href="/forgot-password">Forgot password?</a>
         </div>
+        <div class="iwrap">
+          <input id="password" name="password" type="password" autocomplete="current-password" spellcheck="false"
+            aria-describedby="si-err-password" placeholder="Enter your password"
+            oninput="siClearErr('password','si-err-password')"
+            onkeydown="if(event.key==='Enter')validateAndLogin()"/>
+          <button type="button" class="toggle-pwd" onclick="togglePassword()" aria-label="Show or hide password" aria-controls="password">
+            <svg id="eyeIcon" class="home-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <div class="field-err" role="alert" id="si-err-password"></div>
 
-        <button id="loginBtn" class="btn" onclick="validateAndLogin()">Sign In</button>
-
-        <div class="divider-or"><span>OR</span></div>
-
+        <button id="loginBtn" type="button" onclick="validateAndLogin()">Sign In</button>
+        <div class="divider-or">or</div>
         <button type="button" class="btn-google" onclick="signInWithGoogle()">
-          <svg width="18" height="18" viewBox="0 0 24 24">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
             <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
             <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
@@ -1659,50 +967,23 @@ h3.timeline-title{margin-top:0;}
           Continue with Google
         </button>
 
-        <div class="cfoot">
-          <a class="link-dim" href="/forgot-password">Forgot Password?</a>
-          <div style="display:inline-flex;align-items:center;gap:6px;">
-            <a class="link-acc" href="/register">
-              Create Free Account
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-              </svg>
-            </a>
-          </div>
-        </div>
+        <p class="login-create">New to GETXH? <a href="/register">Create account</a></p>
+        <p class="login-offer">Check for offers after sign-up.</p>
       </div>
     </div>
-  </div>
-</div>
-
-<!-- ════ COMPACT STATS METRICS ════ -->
-<div class="stats-bar">
-  <div class="stats-bar-inner">
-    <div class="sbar-card">
-      <span class="sbar-val">50,000+</span>
-      <span class="sbar-lbl">Orders delivered</span>
-    </div>
-    <div class="sbar-card">
-      <span class="sbar-val">10,000+</span>
-      <span class="sbar-lbl">Active creators</span>
-    </div>
-    <div class="sbar-card">
-      <span class="sbar-val">₹0.10 / 1K</span>
-      <span class="sbar-lbl">Prices from</span>
-    </div>
-    <div class="sbar-card">
-      <span class="sbar-val">99.9%</span>
-      <span class="sbar-lbl">Automated uptime</span>
-    </div>
-  </div>
-</div>
+    <nav class="login-legal" aria-label="Policies">
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/refund/">Refund policy</a>
+    </nav>
+  </section>
 
 <!-- ════ HOW IT WORKS (TIMELINE) ════ -->
 <section class="lp-section how-it-works-section">
   <div class="lp-inner" style="position:relative;z-index:2;">
     <span class="section-label">Simple process</span>
     <h2 class="section-title">How it works</h2>
-    <p class="section-sub">Get your 10,000 free views in a couple of minutes. No card, no payment.</p>
+    <p class="section-sub">Choose a service and track your order from your dashboard.</p>
 
     <div class="timeline-flow">
       <div class="timeline-item">
@@ -1734,8 +1015,8 @@ h3.timeline-title{margin-top:0;}
         </div>
         <div class="timeline-content">
           <div class="timeline-step">Step 2</div>
-          <div class="timeline-title">Get 10,000 free views</div>
-          <div class="timeline-desc">They're added to your dashboard automatically, under Welcome Offer.</div>
+          <div class="timeline-title">Choose a service</div>
+          <div class="timeline-desc">Compare prices, quantity limits and estimated start times.</div>
         </div>
       </div>
 
@@ -2031,8 +1312,8 @@ h3.timeline-title{margin-top:0;}
 <div class="cta-section">
   <div class="cta-inner">
     <div class="cta-text-wrap">
-      <div class="cta-title">Start with 10,000 free views</div>
-      <div class="cta-sub">10K+ creators already use GETXH</div>
+      <div class="cta-title">Create your GETXH account</div>
+      <div class="cta-sub">Check for offers after sign-up.</div>
     </div>
     <div class="cta-btns">
       <a href="/register" class="cta-btn-primary">
@@ -2055,10 +1336,15 @@ h3.timeline-title{margin-top:0;}
 <!-- ════ SITE FOOTER ════ -->
 <footer class="site-footer">
   <div class="footer-bottom">
-    <div>&copy; 2026 GETXH™. <a href="/about/">About GETXH</a> · Founded by <a href="/founder/">Sawai Singh Dohat</a>.</div>
-    <div>100% secure payments · instant delivery</div>
+    <div>&copy; 2026 GETXH. <a href="/about/">About GETXH</a> · Founded by <a href="/founder/">Sawai Singh Dohat</a>.</div>
   </div>
 </footer>
+
+<nav class="home-shortcuts" aria-label="Quick actions">
+  <a href="/orders"><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" /> <path d="M14 8H8" /> <path d="M16 12H8" /> <path d="M13 16H8" /></svg> Orders</a>
+  <a href="/dashboard"><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg> New order</a>
+  <a href="/support"><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></svg> Support</a>
+</nav>
 
 <script>
 function togglePassword(){
