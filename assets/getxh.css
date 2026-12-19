@@ -128,21 +128,16 @@ body[data-view] .gx-back:hover, body[data-view] #gx-rewards .gx-back:hover {
   background: var(--gx-warm) !important;
 }
 
-/* Only animate same-origin document changes. Let native clicks and redirects proceed. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-}
+/* Animate the arriving content without delaying link activation or redirects. */
 @keyframes gx-arrive {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: .45; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
 }
-@keyframes gx-leave { to { opacity: 0; } }
-::view-transition-old(root) { animation: gx-leave 125ms ease-out both; }
-::view-transition-new(root) { animation: gx-arrive 190ms cubic-bezier(.2,.75,.25,1) both; }
-@supports not (view-transition-name: none) {
-  @media (prefers-reduced-motion: no-preference) {
-    body > main { animation: gx-arrive 170ms ease-out; }
+@media (prefers-reduced-motion: no-preference) {
+  body > main, .gx-orders-page, .ma-wrap, [data-view] > .page, .gx-status {
+    animation: gx-arrive 180ms cubic-bezier(.2,.75,.25,1);
   }
+  main .gx-status { animation: none; }
 }
 .gx-back { transition: transform 150ms ease, background-color 150ms ease; }
 .gx-back:active { transform: scale(.91); }
@@ -178,7 +173,6 @@ body[data-view] .gx-back:hover, body[data-view] #gx-rewards .gx-back:hover {
 }
 .gx-back-edge.is-ready::after { border-color: var(--gx-accent); }
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .gx-back, .gx-back-edge { transition: none; }
   .gx-back:active, .gx-back:active svg { transform: none; }
   .gx-back-edge.is-dragging { transform: translate(0, -50%); }

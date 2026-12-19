@@ -435,3 +435,25 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .lp-section *, .cta-section *, .site-footer * { transition: none; }
 }
+
+/* Preserve the horizontal grid and compact just the sign-in screens. */
+.sign-in-panel .login-fields { padding-block: 16px; }
+.sign-in-panel .login-fields h2 { margin-bottom: 4px; }
+.sign-in-panel .login-label { margin-block: 12px 5px; }
+.sign-in-panel .switch-row { margin-top: 10px; }
+.sign-in-panel .login-fields :is(#loginBtn, #submitBtn) { margin-top: 14px; }
+.sign-in-panel .divider-or { margin-block: 10px; }
+.sign-in-panel .login-create { margin-top: 12px; }
+.sign-in-panel .login-offer { margin-top: 2px; }
+.login-fields .btn-google svg { position: relative; z-index: 1; flex: none; }
+.login-fields .btn-google[aria-busy] { cursor: wait; background: var(--paper); }
+.login-fields #googleNote { margin-top: 8px; color: var(--secondary); font-size: .875rem; }
+@media (max-width: 719px) {
+  .sign-in-panel .login-intro { padding-block: 16px 8px; }
+}
+@media (min-width: 720px) {
+  .sign-in-panel .login-fields { padding-block: 28px; }
+  .sign-in-panel .login-intro { padding-block: 40px 80px; }
+  .sign-in-panel .login-intro h1 { margin-block: 22px 16px; }
+  .sign-in-panel .login-label { margin-top: 14px; }
+}
