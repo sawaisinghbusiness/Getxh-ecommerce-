@@ -572,16 +572,25 @@ main section[style*="background:#152234"] p[style*="rgba(148,163,184,0.55)"] { c
   outline-offset: 2px;
 }
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="/assets/getxh.css">
-<link rel="stylesheet" href="/assets/workspace.css">
 </head>
-<body data-view="support" class="text-white pb-24 lg:pb-0">
+<body class="text-white pb-24 lg:pb-0">
 
 <aside class="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-[250px] lg:flex-col lg:overflow-hidden lg:border-r lg:border-white/10 desktop-sidebar"
   style="background:linear-gradient(180deg,#0a1628 0%,#0e1f3d 50%,#0a1628 100%);">
-  <div class="gx-side-heading"><a class="gx-logo" href="/" aria-label="GETXH home"><span aria-hidden="true"></span>GETXH</a></div>
-
+  <div class="px-5 pt-8 pb-5 border-b border-white/10" style="background:linear-gradient(135deg,#0e1f3d,#162844);">
+    <div class="flex items-center gap-3 mb-4">
+      <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,#2196f3,#00bcd4);width:40px;height:40px;min-width:40px;display:flex;align-items:center;justify-content:center;border-radius:12px;flex-shrink:0;">
+        <span class="material-symbols-outlined text-white" style="font-size:20px">verified_user</span>
+      </div>
+      <div>
+        <p class="font-black text-white text-base tracking-wide">GETXH<span style="color:#2196f3">.IN</span></p>
+        <div class="flex items-center gap-1 mt-0.5" style="display:flex;align-items:center;gap:4px;margin-top:2px;">
+          <div class="h-1.5 w-1.5 rounded-full bg-green-400" style="width:6px;height:6px;border-radius:50%;background:#4ade80;flex-shrink:0;"></div>
+          <p class="text-xs font-semibold" style="color:#2196f3">Online</p>
+        </div>
+      </div>
+    </div>
+  </div>
   <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:3px;padding:10px;">
     <a href="/dashboard" class="flex items-center gap-3 px-4 py-3.5 rounded-xl mb-2 hover:bg-white/5 transition-all border border-transparent hover:border-white/10" style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:12px;height:58px;text-decoration:none;border:1px solid transparent;color:#ffffff99;font-weight:500;font-size:16px;line-height:24px;transition:all 250ms ease-in-out;">
       <div style="width:25px;height:25px;min-width:25px;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:linear-gradient(135deg,#8b5cf6,#6d28d9);">
@@ -651,12 +660,31 @@ main section[style*="background:#152234"] p[style*="rgba(148,163,184,0.55)"] { c
   <div class="lg:mx-auto lg:max-w-6xl">
   <div id="pageNotice" role="status" class="mb-4 hidden rounded-2xl px-4 py-3 text-sm font-semibold"></div>
 
-  <section class="gx-heading">
-    <div><h1>Support</h1><p>Track your tickets and replies.</p></div>
-    <button id="newTicketBtn" onclick="openCreatePanel()"
-          class="gx-btn">
+  <section style="margin-bottom:16px;border-radius:15px;padding:15px;
+                  background:#152234;
+                  border:1px solid #2a3f5a;
+                  box-shadow:rgba(0,0,0,0.3) 0 4px 6px -1px,rgba(0,0,0,0.12) 0 2px 4px -1px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+      <!-- Left: icon + text -->
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="width:46px;height:46px;border-radius:12px;flex-shrink:0;
+                    background:linear-gradient(135deg,#22c55e,#16a34a);
+                    display:flex;align-items:center;justify-content:center;">
+          <span class="material-symbols-outlined" style="font-size:22px;color:#fff;">support_agent</span>
+        </div>
+        <div>
+          <p style="font-size:17px;font-weight:800;color:#f1f5f9;line-height:1.1;margin-bottom:3px;">Support Center</p>
+          <p style="font-size:12px;color:rgba(148,163,184,0.55);font-weight:400;">Raise a ticket, we'll get back to you shortly.</p>
+        </div>
+      </div>
+      <!-- Right: new ticket -->
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex-shrink:0;">
+        <button id="newTicketBtn" onclick="openCreatePanel()"
+          style="display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:30px;cursor:pointer;background:#38a820;border:1px solid #2588d7;color:#fff;font-size:12px;font-weight:600;transition:all 0.2s ease;">
           New Ticket
         </button>
+      </div>
+    </div>
   </section>
 
   <section id="createPanel" class="mb-4 hidden rounded-[20px] border border-white/5 bg-[#11192d] p-4 shadow-[0_20px_40px_rgba(0,0,0,0.2)]">
@@ -841,7 +869,7 @@ main section[style*="background:#152234"] p[style*="rgba(148,163,184,0.55)"] { c
 
   <!-- LOGO -->
   <div style="padding:14px 20px 14px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(255,255,255,0.05);">
-    <a class="gx-logo" href="/" aria-label="GETXH home"><span aria-hidden="true"></span>GETXH</a>
+    <img src="/GETXH WEB NEW LOGO.png" alt="GETXH" style="height:70px;width:auto;object-fit:contain;"/>
   </div>
 
   <!-- MENU ITEMS -->
