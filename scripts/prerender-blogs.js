@@ -33,7 +33,8 @@ async function renderPosts(posts, root) {
   for (const post of posts) {
     if (!/^[A-Za-z0-9_-]+$/.test(post.slug) || typeof post.body !== 'string') throw new Error('Invalid published article payload');
     const url = `https://getxh.in/blog/${post.slug}/`;
-    const title = post.seoTitle || post.title;
+    const sourceTitle = post.seoTitle || post.title || 'Article';
+    const title = /\bGETXH\b/.test(sourceTitle) ? sourceTitle : sourceTitle + ' | GETXH';
     const description = post.seoDescription || post.excerpt || '';
     const image = await publishCover(post, path.join(root, 'blog', post.slug));
     const preview = image || defaultPreview;

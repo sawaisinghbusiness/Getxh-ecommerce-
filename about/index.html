@@ -79,71 +79,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta name="theme-color" content="#090a0f">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    html{
-      background-color:#090a0f !important;
-      overscroll-behavior:none !important;
-      overscroll-behavior-y:none !important;
-      -webkit-overscroll-behavior:none !important;
-    }
-    html,body{
-      overscroll-behavior:none !important;
-      overscroll-behavior-y:none !important;
-      -webkit-overscroll-behavior:none !important;
-    }
-    body{font-family:'Inter',sans-serif;background:#090a0f;color:#cbd5e1;min-height:100vh;min-height:100dvh;line-height:1.7;}
-    body::before{
-      content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
-      background:
-        radial-gradient(ellipse 90% 40% at 50% 10%, rgba(59,130,246,0.08) 0%, transparent 60%),
-        radial-gradient(ellipse 80% 60% at 90% 90%, rgba(139,92,246,0.08) 0%, transparent 60%),
-        linear-gradient(180deg, #0d0f17 0%, #08090d 100%);
-    }
-    body::after{
-      content:'';position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.095;
-      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-repeat:repeat;
-      background-size:160px 160px;
-    }
-    .wrap{position:relative;z-index:2;max-width:680px;margin:0 auto;padding:48px 24px 80px;}
-    .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:52px;}
-    .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:#94a3b8;text-decoration:none;cursor:pointer;background:none;border:none;padding:0;}
-    .back:hover{color:#f1f5f9;}
-    .updated{font-size:12px;color:#94a3b8;font-weight:500;}
-    .tag{font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#a5b4fc;margin-bottom:10px;}
-    h1{font-size:30px;font-weight:800;color:#f1f5f9;letter-spacing:-0.02em;margin-bottom:12px;}
-    .intro{font-size:15px;color:#94a3b8;line-height:1.75;margin-bottom:40px;}
-    .divider{height:1px;background:rgba(255,255,255,0.06);margin:28px 0;}
-    .section{margin-bottom:28px;}
-    .sec-num{font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#94a3b8;margin-bottom:6px;}
-    h2{font-size:16px;font-weight:700;color:#e2e8f0;margin-bottom:8px;}
-    p{font-size:14px;color:#94a3b8;line-height:1.8;margin-bottom:8px;}
-    p strong{color:#cbd5e1;}
-    a{color:#818cf8;text-decoration:none;}
-    a:hover{text-decoration:underline;}
-    ul{padding-left:0;list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:6px;}
-    ul li{font-size:14px;color:#94a3b8;padding-left:16px;position:relative;line-height:1.7;}
-    ul li::before{content:'–';position:absolute;left:0;color:#94a3b8;}
-    .highlight{background:rgba(99,102,241,0.06);border-left:2px solid #6366f1;padding:12px 16px;border-radius:0 8px 8px 0;margin-bottom:28px;}
-    .highlight p{color:#8b9cf4;margin:0;}
-    .highlight strong{color:#a5b4fc;}
-    .alert{background:rgba(239,68,68,0.06);border-left:2px solid rgba(239,68,68,0.4);padding:12px 16px;border-radius:0 8px 8px 0;margin-bottom:16px;}
-    .alert p{color:#fca5a5;margin:0;}
-    .alert strong{color:#f87171;}
-    .note{background:rgba(99,102,241,0.04);border:1px solid rgba(99,102,241,0.1);border-radius:8px;padding:16px;margin-top:12px;margin-bottom:8px;}
-    .note p{color:#8b9cf4;margin:0;font-size:13px;}
-    .contact-box{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:24px;margin-top:12px;}
-    .contact-box p{margin-bottom:6px;}
-    .contact-box .label{font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#94a3b8;margin-bottom:4px;}
-    .contact-box .val{font-size:15px;font-weight:600;color:#f1f5f9;margin-bottom:12px;}
-    .contact-box .val a{color:#818cf8;font-weight:600;}
-    .thanks{margin-top:40px;padding:20px;background:rgba(99,102,241,0.04);border:1px solid rgba(99,102,241,0.1);border-radius:12px;text-align:center;}
-    .thanks p{color:#8b9cf4;margin:0;font-size:14px;}
-    .thanks strong{color:#a5b4fc;}
-  </style>
+
   <script>if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
-  <style>body{opacity:0;transition:opacity .18s ease}</style>
+
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"/>
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"/>
@@ -151,23 +89,46 @@
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png"/>
 <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon"/>
 <script src="/assets/getxh-analytics.js" defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/getxh.css">
+<link rel="stylesheet" href="/assets/reading.css">
+<script defer src="/assets/back-gesture.js"></script>
 </head>
-<body>
-<div class="wrap">
+<body data-view="document">
+<header class="gx-header">
+  <nav aria-label="Main">
+    <button type="button" onclick="history.back()" class="gx-back" aria-label="Go back"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <h1>About Us</h1>
+    <a class="gx-logo" href="/" aria-label="GETXH home"><span aria-hidden="true"></span>GETXH</a>
+    <a href="/services/">Services</a><a href="/blogs/">Blog</a><a href="/contact/">Get help</a>
+    <a class="gx-sign" href="/">Sign In</a>
+  </nav>
+</header>
+
+<main class="gx-doc">
+  <aside><details><summary>On this page</summary>
+    <a href="#who-we-are">Who We Are</a>
+    <a href="#our-founder">Our Founder</a>
+    <a href="#our-vision">Our Vision</a>
+    <a href="#our-services">Our Services</a>
+    <a href="#our-mission">Our Mission</a>
+    <a href="#why-choose-getxh">Why Choose GETXH</a>
+    <a href="#our-commitment">Our Commitment</a>
+    <a href="#contact-us">Contact Us</a>
+  </details></aside>
+  <article class="wrap">
 
   <div class="top">
-    <button onclick="history.back()" class="back">← Back</button>
     <span class="updated">Last updated: December 2026</span>
   </div>
 
-  <div class="tag">About GETXH</div>
-  <h1>About Us</h1>
+  <div class="gx-callout"><strong>Compare services before you order</strong><p>Check pricing, quantity limits and link requirements.</p><a class="gx-btn" href="/services/">See services &amp; prices</a></div>
   <p class="intro">GETXH is a digital Social Media Marketing (SMM) platform designed to provide fast, reliable, and easy-to-use social media promotion services through a secure online dashboard. Our platform allows users to purchase a wide range of social media services, manage orders, track progress, and add funds through a simple wallet-based system.</p>
 
   <!-- Who We Are -->
   <div class="section">
     <div class="sec-num">01</div>
-    <h2>Who We Are</h2>
+    <h2 id="who-we-are">Who We Are</h2>
     <p>GETXH is committed to making social media service management simple, transparent, and accessible.</p>
     <p>We continuously work to improve our platform by enhancing service quality, user experience, dashboard functionality, security, and overall reliability.</p>
   </div>
@@ -177,7 +138,7 @@
   <!-- Our Founder -->
   <div class="section">
     <div class="sec-num">02</div>
-    <h2>Our Founder</h2>
+    <h2 id="our-founder">Our Founder</h2>
     <p><a href="/founder/">Sawai Singh Dohat</a> founded GETXH and is based in Barmer, Rajasthan, India.</p>
   </div>
 
@@ -186,7 +147,7 @@
   <!-- Our Vision -->
   <div class="section">
     <div class="sec-num">03</div>
-    <h2>Our Vision</h2>
+    <h2 id="our-vision">Our Vision</h2>
     <p>We want a creator in Barmer or a shop owner in any Indian town to feel confident making their first online promotion decision. That starts with knowing what a service offers, what it costs, and how to follow an order from start to finish.</p>
   </div>
 
@@ -195,7 +156,7 @@
   <!-- Our Services -->
   <div class="section">
     <div class="sec-num">04</div>
-    <h2>Our Services</h2>
+    <h2 id="our-services">Our Services</h2>
     <p>GETXH may provide services including, but not limited to:</p>
     <ul>
       <li>Followers</li>
@@ -219,7 +180,7 @@
   <!-- Our Mission -->
   <div class="section">
     <div class="sec-num">05</div>
-    <h2>Our Mission</h2>
+    <h2 id="our-mission">Our Mission</h2>
     <p>Our mission is to provide a user-friendly platform where customers can easily manage social media promotion services through a fast, secure, and efficient ordering system.</p>
     <p>We focus on:</p>
     <ul>
@@ -236,7 +197,7 @@
   <!-- Why Choose GETXH -->
   <div class="section">
     <div class="sec-num">06</div>
-    <h2>Why Choose GETXH</h2>
+    <h2 id="why-choose-getxh">Why Choose GETXH</h2>
     <p>We strive to offer:</p>
     <ul>
       <li>Simple and modern dashboard</li>
@@ -254,7 +215,7 @@
   <!-- Our Commitment -->
   <div class="section">
     <div class="sec-num">07</div>
-    <h2>Our Commitment</h2>
+    <h2 id="our-commitment">Our Commitment</h2>
     <p>We are committed to operating our platform responsibly and continuously improving our services.</p>
     <p>While we aim to provide reliable services, actual delivery speed, availability, and results may vary depending on third-party providers, platform policies, and technical factors beyond our control.</p>
   </div>
@@ -264,7 +225,7 @@
   <!-- Contact Us -->
   <div class="section">
     <div class="sec-num">08</div>
-    <h2>Contact Us</h2>
+    <h2 id="contact-us">Contact Us</h2>
     <p>If you have any questions about GETXH or our services, you can contact us:</p>
     <div class="contact-box">
       <div class="label">Company</div>
@@ -282,7 +243,8 @@
     <p>Thank you for choosing <strong>GETXH</strong>. We appreciate your trust and look forward to helping you grow.</p>
   </div>
 
-</div>
+</article>
+</main>
 <script>requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.style.opacity=1))</script>
 </body>
 </html>

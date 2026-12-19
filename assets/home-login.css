@@ -3,7 +3,7 @@
 :root {
   --action-hover: #943606;
   --paper: #fff;
-  --canvas: #f8fafc;
+  --canvas: var(--gx-bg);
   --ink: #1e293b;
   --secondary: #475569;
   --line: #e2e8f0;
@@ -11,7 +11,7 @@
   --action: #b94308;
   --on-action: var(--paper);
   --link: #2563eb;
-  --wave: #3b82f6;
+  --wave: var(--gx-accent);
   --danger: #dc2626;
   --radius: 8px;
   --lift: 0 14px 45px -25px color-mix(in srgb, var(--ink) 24%, transparent);
@@ -103,7 +103,7 @@ body {
 .login-legal a:hover { color: var(--link); }
 
 .home-login {
-  background: var(--canvas);
+  background: var(--gx-backdrop);
   min-height: calc(100svh - 63px);
   padding: 20px 16px 20px;
 }
@@ -112,7 +112,7 @@ body {
   max-width: 490px;
   background: var(--paper);
   border-radius: 16px;
-  box-shadow: 0 0 0 1px var(--line), var(--lift);
+  box-shadow: 0 0 0 1px var(--gx-line), var(--gx-shadow);
   overflow: hidden;
 }
 .login-intro {

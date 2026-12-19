@@ -440,14 +440,16 @@ body::before { content:none; }
 <meta name="twitter:image" content="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=1200&amp;q=80">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Instagram Par Followers Kaise Badhaye — 5 Proven Tricks (2025)","description":"Instagram par followers kaise badhayein? Profile optimise karne, Reels ki reach badhane aur audience se judne ke 5 practical tareeke jaaniye.","image":"https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=1200&q=80","datePublished":"2026-06-09T18:30:00.000Z","dateModified":"2026-12-08T13:41:13.111Z","author":{"@type":"Organization","name":"GETXH"},"publisher":{"@type":"Organization","name":"GETXH"},"mainEntityOfPage":"https://getxh.in/blog/VFtQGISTQuvSIArrh98f/","url":"https://getxh.in/blog/VFtQGISTQuvSIArrh98f/"}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/getxh.css">
+<link rel="stylesheet" href="/assets/public.css">
+<script defer src="/assets/back-gesture.js"></script>
 </head>
-<body>
+<body data-view="article">
 
 <!-- NAVBAR -->
 <nav class="navbar">
-  <a href="/" class="nav-logo">
-    <img src="/assets/getxh-logo-nav.webp" alt="GETXH" width="66" height="44"/>
-  </a>
+  <a class="gx-logo" href="/" aria-label="GETXH home"><span aria-hidden="true"></span>GETXH</a>
   <div class="nav-links">
     <a href="/" class="nav-link">Home</a>
     <a href="/blogs" class="nav-link active">Blog</a>
@@ -551,7 +553,7 @@ body::before { content:none; }
 
 <!-- FOOTER -->
 <footer class="footer">
-  <p>© 2026 GETXH™</p>
+  <p>© 2026 GETXH</p>
 </footer>
 
 <script type="module">
@@ -674,7 +676,8 @@ async function loadPost() {
     const post = { id: snap.id, ...snap.data() };
 
     // Update page title and meta
-    document.title = post.seoTitle || `${post.title || 'Article'} | GETXH Blog`;
+    const pageTitle = post.seoTitle || post.title || 'Article';
+    document.title = /\bGETXH\b/.test(pageTitle) ? pageTitle : pageTitle + ' | GETXH';
     const canonical = document.querySelector('link[rel="canonical"]') || document.createElement('link');
     canonical.rel = 'canonical';
     const postUrl = new URL('/blog/' + encodeURIComponent(snap.id) + '/', 'https://getxh.in');
