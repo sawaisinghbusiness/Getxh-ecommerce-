@@ -6,8 +6,8 @@
   --secondary: #475569;
   --line: #e2e8f0;
   --soft: #e9eff8;
-  --action: #ea580c;
-  --on-action: #000;
+  --action: #b94308;
+  --on-action: var(--paper);
   --link: #2563eb;
   --wave: #3b82f6;
   --danger: #dc2626;
@@ -18,12 +18,6 @@
   color: var(--ink);
   font: 500 1rem/1.5 'Plus Jakarta Sans', system-ui, sans-serif;
   overflow-wrap: anywhere;
-}
-
-/* Review B uses the same structure with a different contrast pair. */
-.home-login[data-cta="dark"] {
-  --action: #b94308;
-  --on-action: var(--paper);
 }
 
 :is(.home-header, .home-login, .home-shortcuts) :is(a, button) {
