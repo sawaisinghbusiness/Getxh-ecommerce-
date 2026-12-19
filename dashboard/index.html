@@ -698,12 +698,9 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
 #serviceDetails .service-metric { min-width: 0; overflow-wrap: anywhere; }
 #serviceDetails .service-metric-label { color: #aebbd0; font-size: 11px; margin-bottom: 4px; }
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="/assets/getxh.css">
-<link rel="stylesheet" href="/assets/workspace.css">
 </head>
 
-<body data-view="dashboard" class="bg-[#0b1220] text-white">
+<body class="bg-[#0b1220] text-white">
 
 <!-- Brand Loader -->
 <div id="gx-loader" role="status" aria-label="Loading dashboard">
@@ -716,8 +713,20 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
 
 <aside class="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-[250px] lg:flex-col lg:overflow-hidden lg:border-r lg:border-white/10 desktop-sidebar"
   style="background:linear-gradient(180deg,#0a1628 0%,#0e1f3d 50%,#0a1628 100%);">
-  <div class="gx-side-heading"><a class="gx-logo" href="/" aria-label="GETXH home"><span aria-hidden="true"></span>GETXH</a></div>
-
+  <div class="px-5 pt-8 pb-5 border-b border-white/10" style="background:linear-gradient(135deg,#0e1f3d,#162844);">
+    <div class="flex items-center gap-3 mb-4">
+      <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,#2196f3,#00bcd4);width:40px;height:40px;min-width:40px;display:flex;align-items:center;justify-content:center;border-radius:12px;flex-shrink:0;">
+        <span class="material-symbols-outlined text-white" style="font-size:20px">verified_user</span>
+      </div>
+      <div>
+        <p class="font-black text-white text-base tracking-wide">GETXH<span style="color:#2196f3">.IN</span></p>
+        <div class="flex items-center gap-1 mt-0.5" style="display:flex;align-items:center;gap:4px;margin-top:2px;">
+          <div class="h-1.5 w-1.5 rounded-full bg-green-400" style="width:6px;height:6px;border-radius:50%;background:#4ade80;animation:glowPulse 2s infinite;flex-shrink:0;"></div>
+          <p class="text-xs font-semibold" style="color:#2196f3">Online</p>
+        </div>
+      </div>
+    </div>
+  </div>
   <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:3px;padding:10px;">
     <a href="/dashboard" class="flex items-center gap-3 px-4 py-3.5 rounded-xl mb-2 transition-all active:scale-[0.98]" style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:12px;height:58px;text-decoration:none;background:#1e2c43;border:1px solid rgba(255,255,255,0.06);color:#fff;font-weight:500;font-size:16px;line-height:24px;transition:all 250ms ease-in-out;">
       <div style="width:25px;height:25px;min-width:25px;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:linear-gradient(135deg,#8b5cf6,#6d28d9);">
@@ -803,14 +812,14 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
 <!-- MAIN CONTENT -->
 <div class="dashboard-scroll-area">
 <header class="dashboard-header">
-  <a class="gx-logo" href="/dashboard" aria-label="GETXH home"><span aria-hidden="true"></span>GETXH</a>
+  <a href="/dashboard" class="dashboard-logo" aria-label="GETXH dashboard"><img src="/logo.png" alt="GETXH" width="1069" height="425" style="display:block;width:96px;height:auto"></a>
   <div class="dashboard-header-actions">
     <a href="/notifications/" aria-label="Notifications"><span class="material-symbols-outlined">notifications</span></a>
     <button type="button" onclick="openAccountPopup()" aria-label="Account"><span class="material-symbols-outlined">account_circle</span></button>
   </div>
 </header>
 <main class="w-full px-4 pt-5 pb-[120px] lg:px-8 lg:py-8 lg:pb-10">
-<div class="lg:mx-auto lg:max-w-6xl gx-order-layout">
+<div class="lg:mx-auto lg:max-w-6xl">
 <!-- WELCOME CARD — Solid Slate #1A2436 -->
 <style>
 .welcome-card {
@@ -899,7 +908,7 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
 <!-- ================= NEW ORDER SECTION ================= -->
 <div style="height:14px;"></div>
 
-<div id="newOrderSection" aria-label="Order form" class="w-full"
+<div id="newOrderSection" class="w-full"
   style="background:#0b1422;border-radius:8px;padding:16px;
          border:1px solid rgba(255,255,255,0.06);
          box-shadow:0 4px 24px rgba(0,0,0,0.3);">
@@ -922,7 +931,7 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
   <!-- Search -->
   <div class="relative mb-3">
     <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2" style="z-index:1;color:#c2cadd;font-size:26px;">search</span>
-    <input type="text" id="searchService" aria-label="Search services" placeholder="Search by service name or ID"
+    <input type="text" id="searchService" placeholder="Search"
       autocomplete="new-password" readonly
       onfocus="this.removeAttribute('readonly')"
       style="width:100%;height:42px;padding:0 36px 0 40px;background:#0e1629;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#fff;font-size:13px;outline:none;transition:all 0.2s;box-sizing:border-box;"/>
@@ -1119,13 +1128,12 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
           <div class="field-err" id="err-policy"></div>
         </div>
 
-        <div class="gx-estimate">
-          <span>Order total</span><output id="totalPrice" aria-live="polite"></output>
-        </div>
         <!-- ORDER BUTTON -->
         <button id="placeOrderBtn" class="order-btn-badge">
-          <div style="display:flex;align-items:center;gap:6px;margin:auto;">
-            <span class="font-black text-sm tracking-wide order-label">Place order</span>
+          <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;opacity:0.85;flex-shrink:0;text-align:left;">TOTAL AMOUNT</span>
+          <div style="display:flex;align-items:center;gap:6px;margin-left:auto;">
+            <span id="totalPrice" style="font-size:16px;font-weight:900;"></span>
+            <span class="font-black text-sm tracking-wide order-label">ORDER</span>
             <span class="material-symbols-outlined" style="font-size:18px">chevron_right</span>
           </div>
           <div id="rippleEl"
@@ -1361,7 +1369,7 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
 
   <!-- LOGO -->
   <div style="padding:14px 20px 14px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(255,255,255,0.05);">
-    <a class="gx-logo" href="/" aria-label="GETXH home"><span aria-hidden="true"></span>GETXH</a>
+    <img src="/GETXH WEB NEW LOGO.png" alt="GETXH" style="height:70px;width:auto;object-fit:contain;"/>
   </div>
 
   <!-- MENU ITEMS -->

@@ -1,5 +1,5 @@
 /* Map existing component variables without changing service data or state handlers. */
-body[data-view], body[data-view] #newOrderSection {
+body[data-view] {
   --o-card: var(--gx-paper);
   --o-inner: var(--gx-soft);
   --o-border: var(--gx-line);
@@ -52,7 +52,7 @@ body[data-view] .bnav-fab { background: var(--gx-action); color: var(--gx-paper)
 .gx-heading p { margin: 6px 0 0; color: var(--gx-body); font-size: .9rem; }
 .gx-heading-title { font-size: 21px; }
 [data-view] :is(.text-gray-400,.text-gray-500,.text-slate-300,.text-slate-400,.text-slate-500) { color: var(--gx-body); }
-[data-view] :is(#filterDropdown,#ordersList .order-card,#createPanel,#ticketList > div,#newOrderSection) { box-shadow: var(--gx-shadow) !important; }
+[data-view] :is(#filterDropdown,#ordersList .order-card,#createPanel,#ticketList > div) { box-shadow: var(--gx-shadow) !important; }
 [data-view] :is(.order-card,#filterWrapper,#ordersList,#createPanel,#ticketList) :is(.text-white,.text-gray-100,.text-slate-100,.text-slate-200) { color: var(--gx-ink); }
 [data-view] #ordersList .order-card { background: var(--gx-paper) !important; border: 1px solid var(--gx-line) !important; }
 [data-view] #ordersList :is([id^="refillBtn-"],[id^="cancelBtn-"],[id^="statusBadge-"]) { color: var(--gx-ink) !important; }
@@ -69,46 +69,11 @@ body[data-view] .bnav-fab { background: var(--gx-action); color: var(--gx-paper)
 [data-view=support] #createPanel :is(label,.field-help,.support-field-label,.text-slate-400,p.text-sm) { color: var(--gx-body) !important; }
 [data-view=support] #createPanel .dropdown-list { color: var(--gx-ink); }
 
-/* Order entry */
-body[data-view] .dashboard-scroll-area, body[data-view] .dashboard-header { background: transparent !important; }
-body[data-view] .dashboard-header-actions :is(a,button) { color: var(--gx-ink) !important; width: 44px; height: 44px; }
-body[data-view] .welcome-card, body[data-view=wallet] main .balance-card {
+body[data-view=wallet] main .balance-card {
   background: var(--gx-ink) url('/assets/waves.svg') right bottom -44px / 62% auto no-repeat !important;
   color: var(--gx-paper); font-family: var(--gx-font);
   border-radius: 16px !important; box-shadow: none !important;
 }
-body[data-view] .welcome-card > div:first-child button { background: var(--gx-action) !important; border-radius: 8px !important; }
-body[data-view] .wc-stat { background: #ffffff0f; }
-body[data-view] .welcome-card p:not([id]) { color: var(--gx-soft) !important; }
-body[data-view] #newOrderSection { padding: clamp(16px, 2.2vw, 32px) !important; }
-body[data-view] #newOrderSection > div:first-child { background: var(--gx-soft) !important; }
-body[data-view] #newOrderSection .tab-new-order-badge { background: var(--gx-paper) !important; color: var(--gx-action) !important; }
-body[data-view] #newOrderSection :is(#tabNewOrder,#tabMassOrder):not(.tab-new-order-badge):hover { color: var(--gx-ink) !important; }
-body[data-view] #newOrderSection :is(#searchService,#catBtn,#svcBtn,#linkInput,#quantityInput,#customCommentsInput,#moText) {
-  color: var(--gx-ink) !important; background: var(--gx-paper) !important;
-  border: 1px solid var(--gx-body) !important; border-radius: 8px !important; min-height: 48px;
-}
-body[data-view] #newOrderSection :is(#svcLabel,#catLabel,#svcArrow,#catArrow,.service-details-title,.service-metric-label,.text-gray-400,.text-gray-500) { color: var(--gx-body) !important; }
-body[data-view] #newOrderSection #serviceDetails .p-3 { background: var(--gx-bg) !important; }
-body[data-view] #newOrderSection :is(#serviceDetails,#singleOrderWrap,#massOrderWrap) :is(p,label,span):not(.field-err,.order-label,#totalPrice) { color: var(--gx-ink); }
-body[data-view] #newOrderSection :is(.cat-item,.svc-item,.search-result-item) :is(span,p) { color: var(--gx-ink) !important; }
-body[data-view] #newOrderSection :is(#categoryDropdown,#serviceDropdown,#globalSearchDrop) { background: var(--gx-paper) !important; box-shadow: 0 12px 30px #1e293b26 !important; }
-body[data-view] #newOrderSection :is(#placeOrderBtn,#moPlaceBtn) {
-  background: var(--gx-action) !important; color: var(--gx-paper) !important;
-  border-radius: 8px !important; min-height: 50px; animation: none !important; box-shadow: none !important;
-}
-body[data-view] #newOrderSection #placeOrderBtn span { color: var(--gx-paper) !important; }
-body[data-view] #newOrderSection :is(#placeOrderBtn,#moPlaceBtn):hover { background: var(--gx-hover) !important; transform: none; }
-.gx-estimate { display: flex; align-items: center; justify-content: space-between; margin: 20px 0; padding-top: 18px; border-top: 1px solid var(--gx-line); font-weight: 700; }
-.gx-estimate output { font-size: 22px; }
-@media (min-width: 1160px) {
-  .gx-order-layout { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(340px,1fr); align-items: start; column-gap: 24px; }
-  .gx-order-layout #newOrderSection { grid-column: 1; grid-row: 1 / span 5; }
-  .gx-order-layout > :is(.welcome-card,.aia-card) { grid-column: 2; opacity: 1 !important; visibility: visible !important; translate: none !important; }
-  .gx-order-layout .welcome-card > div:first-child { flex-wrap: wrap; gap: 14px; }
-  .gx-order-layout .welcome-card .wc-stat { padding-inline: 10px; gap: 8px; }
-}
-
 /* Wallet, settings and activity */
 body[data-view=wallet] main .balance-card :is(p,h2) { color: var(--gx-paper) !important; }
 body[data-view=wallet] main .balance-card .skeleton { background: #ffffff30 !important; }
@@ -144,18 +109,6 @@ body[data-view] #gx-rewards :is(h1,h2) { color: var(--gx-ink); }
 body[data-view] #gx-rewards nav [aria-pressed=true] { color: var(--gx-action); border-color: var(--gx-action); }
 body[data-view] #gx-rewards .primary { background: var(--gx-action); color: var(--gx-paper); }
 
-/* Keep service IDs visible even when third-party platform artwork is unavailable. */
-body[data-view] #newOrderSection #svcNumBadge {
-  background: var(--gx-soft) !important;
-  color: var(--gx-ink) !important;
-  width: auto !important;
-  padding-inline: 6px;
-  font: 700 12px/1 var(--gx-font);
-}
-body[data-view] #newOrderSection #svcNumBadge > * { display: none !important; }
-body[data-view] #newOrderSection #svcNumBadge::before { content: attr(data-id); }
-body[data-view] #newOrderSection #dDetailsList,
-body[data-view] #newOrderSection #dDetailsList li { color: var(--gx-body) !important; }
 body[data-view] :is(aside.desktop-sidebar,#sideMenu) > div:nth-child(2) > :is(a,button) > div:first-child .material-symbols-outlined {
   color: var(--gx-paper) !important;
   font-size: 18px !important;
@@ -179,12 +132,3 @@ body[data-view=support] #ticketList .support-ticket-status { color: var(--gx-act
   [data-view=support] #createPanel { animation: none !important; }
 }
 body[data-view=support] #createPanel #submitTicketBtn { color: var(--gx-paper) !important; }
-.gx-estimate output:empty::after { content: '—'; }
-body[data-view] #newOrderSection #massOrderWrap p { color: var(--gx-ink) !important; }
-body[data-view] #newOrderSection #massOrderWrap label[for="moFile"] {
-  background: var(--gx-ink) !important;
-  min-height: 44px;
-}
-body[data-view] #newOrderSection #massOrderWrap label[for="moFile"] span { color: var(--gx-paper) !important; }
-body[data-view] #newOrderSection #massOrderWrap #moPolicyLabel a { color: var(--gx-link) !important; }
-body[data-view] #newOrderSection #massOrderWrap #moSummary { background: var(--gx-ink) !important; }
