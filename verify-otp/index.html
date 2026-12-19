@@ -13,161 +13,54 @@
 
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&display=swap"/>
 
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
-:root{
-  --bg:#020617;--bg2:#0f172a;--purple:#8b5cf6;--blue:#3b82f6;
-  --text:#f1f5f9;--muted:#94a3b8;
-}
 
-html,body{
-  min-height:100%;
-  font-family:'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background:#090a0f;color:var(--text);overflow-x:hidden;
-}
-a,button,input,.card{transition:all 0.3s ease;}
-
-/* Background */
-body::before{
-  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
-  background: url('/new%20background%20image.png') center center / cover no-repeat;
-}
-body::after{
-  display:none;
-}
-
-.page{
-  display:flex;align-items:center;justify-content:center;
-  min-height:100vh;padding:24px 20px;position:relative;z-index:2;
-}
-
-.orb{display:none;}
-
-.wrap{width:100%;max-width:440px;position:relative;z-index:2;}
-
-/* Logo */
-.brand{display:flex;justify-content:center;align-items:center;margin-bottom:24px;}
-.brand-logo-wrap{display:inline-flex;mix-blend-mode:screen;}
-.brand-logo-wrap img{height:90px;width:auto;display:block;filter:invert(1) hue-rotate(180deg) brightness(1.1);}
-
-/* Card — Natural Frosted Glass (matching Login & Register) */
-.card-shine-wrap{position:relative;width:100%;border-radius:20px;}
-.card-shine-wrap::before, .card-shine-wrap::after{display:none;}
-
-.card{
-  position:relative;z-index:2;width:100%;
-  background:linear-gradient(180deg, rgba(18,26,42,0.78) 0%, rgba(12,18,30,0.85) 100%);
-  border:1px solid rgba(255,255,255,0.1);
-  border-radius:20px;
-  padding:36px 32px;
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-  box-shadow:0 30px 60px rgba(0,0,0,0.4);
-}
-
-.card-head{text-align:center;margin-bottom:24px;}
-.card-title{font-size:22px;font-weight:800;letter-spacing:-0.02em;color:#ffffff;}
-.card-sub{font-size:13px;color:#94a3b8;margin-top:6px;line-height:1.5;}
-.email-badge{display:inline-block;color:#a78bfa;font-weight:700;word-break:break-all;}
-
-/* Boxes */
-#errorBox{display:none;align-items:center;gap:8px;padding:11px 14px;border-radius:10px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.22);color:#fca5a5;font-size:12.5px;font-weight:500;margin-bottom:16px;}
-#infoBox{display:none;align-items:center;gap:8px;padding:11px 14px;border-radius:10px;background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.22);color:#86efac;font-size:12.5px;font-weight:500;margin-bottom:16px;}
-
-/* Form */
-.fgroup{margin-bottom:16px;}
-.flabel{display:block;font-size:10.5px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px;}
-.iwrap{position:relative;}
-.iicon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#64748b;pointer-events:none;display:flex;transition:color 0.25s;}
-.iwrap:focus-within .iicon{color:#8b5cf6;}
-.finput-otp{
-  width:100%;height:46px;
-  background:rgba(255,255,255,0.04);
-  border:1px solid rgba(255,255,255,0.12);
-  border-radius:12px;
-  padding:0 14px 0 40px;
-  color:#f1f5f9;
-  font-size:16px;
-  font-family:inherit;
-  letter-spacing:0.2em;
-  font-weight:700;
-  outline:none;
-  transition:all 0.25s ease;
-}
-.finput-otp::placeholder{color:#475569;letter-spacing:0.04em;font-size:13px;font-weight:400;}
-.finput-otp:hover{border-color:rgba(255,255,255,0.2);background:rgba(255,255,255,0.06);}
-.finput-otp:focus{
-  border-color:rgba(139,92,246,0.7);
-  box-shadow:0 0 0 3px rgba(139,92,246,0.16);
-  background:rgba(139,92,246,0.03);
-}
-
-/* Validation */
-.field-err{font-size:11.5px;font-weight:500;color:#f87171;margin-top:5px;padding-left:3px;min-height:15px;display:flex;align-items:center;gap:5px;opacity:0;transform:translateY(-5px);transition:opacity 0.22s ease,transform 0.22s ease;pointer-events:none;}
-.field-err.show{opacity:1;transform:translateY(0);}
-.finput-otp.input-error{border-color:rgba(239,68,68,0.65)!important;box-shadow:0 0 0 3px rgba(239,68,68,0.13),0 0 18px rgba(239,68,68,0.09)!important;}
-
-@keyframes shake{0%,100%{transform:translateX(0);}15%{transform:translateX(-3.5px);}30%{transform:translateX(3.5px);}48%{transform:translateX(-2.5px);}64%{transform:translateX(2.5px);}80%{transform:translateX(-1px);}92%{transform:translateX(1px);}}
-.shake{animation:shake 0.36s cubic-bezier(0.36,0.07,0.19,0.97) both;}
-
-.btn{
-  width:100%;height:44px;border:none;border-radius:12px;
-  background:linear-gradient(135deg,#8b5cf6 0%,#3b82f6 100%);
-  color:#fff;font-size:14px;font-weight:700;font-family:inherit;
-  cursor:pointer;position:relative;overflow:hidden;
-  transition:all 0.25s ease;box-shadow:0 8px 24px rgba(139,92,246,0.3);margin-top:8px;
-}
-.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 12px 30px rgba(139,92,246,0.45);}
-.btn:disabled{opacity:0.6;cursor:not-allowed;}
-
-.resend-wrap{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-size:12.5px;color:#64748b;}
-.btn-resend{background:none;border:none;color:#8b5cf6;font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;padding:0;transition:color 0.2s;}
-.btn-resend:hover:not(:disabled){color:#a78bfa;}
-.btn-resend:disabled{color:#475569;cursor:not-allowed;}
-
-.cfoot{display:flex;align-items:center;justify-content:center;margin-top:20px;gap:6px;font-size:13px;color:#475569;}
-.link-back{font-size:13px;font-weight:600;color:#8b5cf6;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:color 0.2s;}
-.link-back:hover{color:#a78bfa;}
-</style>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(r=>{r.forEach(reg=>reg.unregister())})}</script>
+<link rel="stylesheet" href="/assets/home-login.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/getxh.css">
+<link rel="stylesheet" href="/assets/access.css">
 </head>
 
-<body>
-<div class="orb orb-1"></div>
-<div class="orb orb-2"></div>
-
-<div class="page">
-  <div class="wrap">
-
-    <div class="brand">
-      <div class="brand-logo-wrap">
-        <img src="/GETXH WEB NEW LOGO.png" alt="GETXH"/>
+<body data-view="access">
+<header class="gx-header">
+  <nav aria-label="Main"><a class="gx-logo" href="/" aria-label="GETXH home"><span aria-hidden="true"></span>GETXH</a>
+    <a href="/services/">Services</a><a href="/blogs/">Blog</a><a href="/contact/">Get help</a>
+    <a class="gx-sign" href="/">Sign In</a>
+  </nav>
+</header>
+<main>
+  <section class="home-login" aria-label="Account access">
+    <div class="login-panel">
+      <div class="login-intro">
+        <svg class="login-wave" aria-hidden="true" viewBox="0 0 400 172">
+          <defs>
+            <path id="curve" d="M-4 108 C130 52 168 225 410 8"/>
+            <g id="band">
+              <use href="#curve"/><use href="#curve" y="5"/><use href="#curve" y="10"/><use href="#curve" y="15"/>
+            </g>
+          </defs>
+          <use href="#band"/><use href="#band" y="20"/><use href="#band" y="40"/><use href="#band" y="60"/>
+        </svg>
+        <p class="login-kicker">GETXH</p>
+        <h1><span>Check your inbox.</span><span>Email verification</span></h1>
+        <p class="login-summary">Use the latest code sent to your email. Never share this code with anyone.</p>
+        <a href="/contact/">Get help <svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a>
       </div>
-    </div>
 
-    <div class="card-shine-wrap">
-      <div class="card">
-
-        <div class="card-head">
-          <h1 class="card-title">Verify OTP</h1>
+      <div class="login-fields"><div class="card-head">
+          <h2 class="card-title">Verify OTP</h2>
           <p class="card-sub">Enter the verification code sent to <br/><span id="emailHint" class="email-badge"></span></p>
         </div>
 
-        <div id="errorBox"></div>
-        <div id="infoBox"></div>
+        <div id="errorBox" role="alert"></div>
+        <div id="infoBox" role="status"></div>
 
         <div class="fgroup">
-          <label class="flabel" for="otp">OTP Code</label>
+          <label class="login-label" for="otp">OTP Code</label>
           <div class="iwrap">
-            <span class="iicon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-              </svg>
-            </span>
+
             <input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" spellcheck="false"
               class="finput-otp" placeholder="1 2 3 4 5 6"
               oninput="clearErr('otp','err-otp')"
@@ -176,7 +69,7 @@ body::after{
           <div class="field-err" id="err-otp"></div>
         </div>
 
-        <button id="verifyBtn" class="btn" onclick="verifyOTP()">Verify OTP</button>
+        <button id="verifyBtn" class="gx-btn" onclick="verifyOTP()">Verify OTP</button>
 
         <div class="resend-wrap">
           <span>Didn't receive the code?</span>
@@ -191,13 +84,16 @@ body::after{
             Change Email Address
           </a>
         </div>
-
-      </div>
     </div>
+    </div>
+    <nav class="login-legal" aria-label="Policies">
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/refund/">Refund policy</a>
+    </nav>
+  </section>
 
-  </div>
-</div>
-
+</main>
 <script>
 const params = new URLSearchParams(window.location.search);
 const email  = String(params.get("email") || "").trim().toLowerCase();
@@ -358,6 +254,6 @@ async function resendOTP() {
   }
 }
 </script>
-<style>@keyframes spin{to{transform:rotate(360deg);}}</style>
+
 </body>
 </html>

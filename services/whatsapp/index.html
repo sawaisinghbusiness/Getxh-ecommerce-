@@ -461,12 +461,15 @@ section[aria-labelledby="catalogue-pricing"] a{color:#0f172a;}
 <script src="/assets/getxh-analytics.js" defer></script>
 <script src="/assets/services-catalog.js"></script>
 <script src="/assets/services-live.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/getxh.css">
+<link rel="stylesheet" href="/assets/public.css">
 </head>
-<body>
+<body data-view="catalogue">
 
 <!-- NAV -->
 <nav class="navbar">
-  <a href="/" class="nav-logo"><img src="/assets/getxh-logo-nav.webp" alt="GETXH" width="48" height="32"></a>
+  <a class="gx-logo" href="/" aria-label="GETXH home"><span aria-hidden="true"></span>GETXH</a>
   <div class="nav-links">
     <a href="/" class="nav-link">Home</a>
     <a href="/services/" class="nav-link active">Services</a>
@@ -491,10 +494,11 @@ section[aria-labelledby="catalogue-pricing"] a{color:#0f172a;}
   </div>
 
   <!-- Search -->
+  <nav class="gx-platforms" aria-label="Service catalogue"><a href="/services/">All</a> <a href="/services/instagram/">Instagram</a> <a href="/services/instagram/reels-views/">Reels</a> <a href="/services/youtube/">YouTube</a> <a href="/services/facebook/">Facebook</a> <a href="/services/telegram/">Telegram</a> <a href="/services/whatsapp/" aria-current="page">WhatsApp</a></nav>
   <div class="topbar">
     <div class="search-box">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input id="searchInput" type="text" placeholder="Search services or ID...">
+      <input aria-label="Search by service name or ID" id="searchInput" type="text" placeholder="Search services or ID...">
     </div>
   </div>
 
@@ -522,10 +526,10 @@ section[aria-labelledby="catalogue-pricing"] a{color:#0f172a;}
 
 <!-- Modal -->
 <div class="modal-bg" id="modalBg">
-  <div class="modal" id="modalBox">
+  <div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="mTitle">
     <div class="modal-hd">
       <div class="modal-hd-title" id="mTitle"></div>
-      <button class="modal-x" id="modalCloseBtn">✕</button>
+      <button class="modal-x" id="modalCloseBtn" aria-label="Close details">✕</button>
     </div>
     <div class="modal-bd">
       <div class="m-row"><span>Price per 1000</span><span id="mPrice"></span></div>
@@ -535,7 +539,7 @@ section[aria-labelledby="catalogue-pricing"] a{color:#0f172a;}
         <div class="m-desc-title">Service Details</div>
         <ul id="mDesc"></ul>
       </div>
-      <a href="/" class="order-btn">Order Now</a>
+      <a href="/" class="order-btn">Sign in to order</a>
     </div>
   </div>
 </div>
@@ -632,7 +636,7 @@ function render(){
     total+=svcs.length;
 
     html+=`<div class="cat-block" id="cat_${cat.id}">
-      <div class="cat-head" onclick="toggleCat('${cat.id}')">
+      <div class="cat-head" role="button" tabindex="0" aria-expanded="true" onclick="toggleCat('${cat.id}')">
         <span class="cat-picon cat-picon-${cat.p}">${PLATFORM_ICONS[cat.p]||''}</span>
         <span class="cat-head-label">${esc(cat.label)}</span>
         <span class="cat-count">${svcs.length} service${svcs.length>1?'s':''}</span>
@@ -743,5 +747,6 @@ if (window.GETXH_CATALOG) {
   }).catch(() => {});
 }
 </script>
+<script defer src="/assets/catalogue-ui.js"></script>
 </body>
 </html>

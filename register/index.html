@@ -69,251 +69,10 @@
 
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&display=swap"/>
+
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 
-<style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 
-:root{
-  --bg:#090a0f;
-  --purple:#8b5cf6;
-  --blue:#3b82f6;
-  --text:#f1f5f9;
-  --muted:#94a3b8;
-}
-
-html,body{
-  min-height:100%;
-  font-family:'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background:#090a0f;
-  color:var(--text);
-  overflow-x:hidden;
-  scroll-behavior:smooth;
-}
-
-/* ── Full Identical Dark Studio Background ── */
-body::before{
-  content:'';
-  position:fixed;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  background: url('/new%20background%20image.png') center center / cover no-repeat;
-}
-
-/* Full High-Def Tactile Grain Noise Overlay */
-body::after{
-  display:none;
-}
-
-a,button,input,.card,.link-acc{transition:all 0.3s ease;}
-
-/* ── NAVBAR ── */
-.navbar{
-  position:fixed;top:0;left:0;right:0;z-index:100;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 40px;height:64px;
-  background:rgba(3,7,18,0.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border-bottom:1px solid rgba(255,255,255,0.08);
-}
-.nav-logo{
-  display:flex;align-items:center;
-  mix-blend-mode:screen;
-  text-decoration:none;
-}
-.nav-logo img{
-  height:52px;width:auto;
-  filter:invert(1) hue-rotate(180deg) brightness(1.1);
-}
-.nav-links{display:flex;align-items:center;gap:6px;}
-.nav-link{font-size:13.5px;font-weight:500;color:#94a3b8;text-decoration:none;padding:6px 14px;border-radius:8px;}
-.nav-link:hover{color:#e2e8f0;background:rgba(255,255,255,0.06);}
-.nav-btn{font-size:13px;font-weight:700;color:#fff;text-decoration:none;padding:8px 18px;border-radius:9px;background:#2563EB;box-shadow:none;margin-left:6px;}
-.nav-btn:hover{background:#1D4ED8;}
-.nav-btn-demo{background:transparent;border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.85);box-shadow:none;}
-.nav-btn-demo:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.35);transform:none;}
-.nav-ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;}
-.nav-ham span{width:22px;height:2px;background:#94a3b8;border-radius:2px;display:block;}
-.nav-drawer{display:none;position:fixed;top:64px;left:0;right:0;z-index:99;background:rgba(9,10,15,0.98);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.08);padding:16px 20px 20px;flex-direction:column;gap:6px;}
-.nav-drawer.open{display:flex;}
-.nav-drawer .nav-link{padding:11px 14px;font-size:14px;border-radius:10px;}
-.nav-drawer .nav-btn{margin:6px 0 0;text-align:center;padding:12px;border-radius:10px;font-size:14px;}
-
-/* ── PAGE CONTAINER ── */
-.page{
-  display:flex;align-items:center;justify-content:center;
-  min-height:100vh;
-  padding:80px 20px 40px;
-  position:relative;z-index:2;
-}
-
-/* ── CARD CONTAINER ── */
-.card-shine-wrap{
-  position:relative;width:100%;max-width:480px;
-  border-radius:20px;padding:0;
-  background:transparent;
-  box-shadow:none;
-}
-
-/* Card internal Plexus spiderweb background removed */
-.card-plexus{
-  display:none !important;
-}
-.card > *:not(.card-plexus){
-  position:relative;
-  z-index:2;
-}
-
-.card{
-  position:relative;z-index:2;width:100%;
-  background:rgba(10, 16, 32, 0.35);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border:1px solid rgba(255,255,255,0.12);
-  border-radius:20px;
-  padding:32px 28px;
-  box-shadow:0 20px 50px rgba(0,0,0,0.45);
-  overflow:hidden;
-}
-
-/* Card Header */
-.card-head{text-align:center;margin-bottom:18px;}
-.card-title{font-size:22px;font-weight:900;letter-spacing:-0.02em;color:#ffffff;}
-.card-sub{font-size:13px;color:#94a3b8;margin-top:5px;}
-
-/* Feedback boxes */
-#errorBox{display:none;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.25);color:#fca5a5;font-size:12.5px;font-weight:500;margin-bottom:14px;}
-#infoBox{display:none;align-items:center;gap:6px;padding:0;background:none;border:none;color:#94a3b8;font-size:12.5px;font-weight:400;margin-bottom:12px;}
-
-/* Referral Welcome Bonus Banner */
-.ref-bonus-banner{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(6,182,212,0.1));border:1px solid rgba(16,185,129,0.35);margin-bottom:14px;box-shadow:0 4px 16px rgba(16,185,129,0.12);}
-.ref-bonus-icon{width:32px;height:32px;border-radius:9px;background:rgba(16,185,129,0.2);border:1px solid rgba(16,185,129,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-
-/* Form inputs */
-.fgroup{margin-bottom:11px;}
-.flabel{display:block;font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:5px;}
-.iwrap{position:relative;}
-.iicon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#475569;pointer-events:none;display:flex;transition:color 0.25s;}
-.iwrap:focus-within .iicon{color:#8b5cf6;}
-.finput{
-  width:100%;height:44px;background:rgba(255,255,255,0.04);
-  border:1px solid rgba(255,255,255,0.1);border-radius:12px;
-  padding:0 14px 0 40px;color:#f1f5f9;font-size:13.5px;
-  font-family:inherit;outline:none;transition:all 0.25s ease;
-}
-.finput::placeholder{color:#475569;}
-.finput:hover{border-color:rgba(255,255,255,0.18);background:rgba(255,255,255,0.06);}
-.finput:focus{
-  border-color:rgba(139,92,246,0.7);
-  box-shadow:0 0 0 3px rgba(139,92,246,0.16);
-  background:rgba(139,92,246,0.03);
-}
-.finput.has-toggle{padding-right:44px;}
-
-/* OTP */
-#otpBox{overflow:hidden;max-height:0;opacity:0;transition:max-height 0.4s cubic-bezier(0.22,1,0.36,1),opacity 0.35s ease,margin-bottom 0.3s ease;margin-bottom:0;}
-#otpBox.otp-visible{max-height:100px;opacity:1;margin-bottom:14px;}
-.finput-otp{
-  width:100%;height:44px;
-  background:rgba(255,255,255,0.04);
-  border:1px solid rgba(255,255,255,0.12);
-  border-radius:12px;
-  padding:0 14px 0 40px;
-  color:#f1f5f9;
-  font-size:16px;
-  font-family:inherit;
-  letter-spacing:0.18em;
-  font-weight:700;
-  outline:none;
-  transition:all 0.25s ease;
-}
-.finput-otp::placeholder{color:#475569;letter-spacing:0.02em;font-size:13px;font-weight:400;}
-.finput-otp:hover{border-color:rgba(255,255,255,0.2);background:rgba(255,255,255,0.06);}
-.finput-otp:focus{
-  border-color:rgba(139,92,246,0.7);
-  box-shadow:0 0 0 3px rgba(139,92,246,0.16);
-  background:rgba(139,92,246,0.03);
-}
-
-.toggle-pwd{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#475569;transition:color 0.2s;}
-.toggle-pwd:hover{color:#94a3b8;}
-
-.btn{
-  width:100%;height:44px;border:none;border-radius:12px;
-  background:#2563eb;
-  color:#fff;font-size:14px;font-weight:700;
-  font-family:inherit;cursor:pointer;margin-top:6px;
-  box-shadow:0 4px 16px rgba(37,99,235,0.35);transition:all 0.25s ease;
-}
-.btn:hover{background:#1d4ed8;transform:translateY(-1px);box-shadow:0 6px 20px rgba(37,99,235,0.45);}
-.btn:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
-.finput-locked{opacity:0.6;cursor:not-allowed;pointer-events:none;}
-
-.divider-or{display:flex;align-items:center;text-align:center;margin:14px 0 10px;color:#475569;font-size:11px;font-weight:700;letter-spacing:0.08em;}
-.divider-or::before,.divider-or::after{content:'';flex:1;border-bottom:1px solid rgba(255,255,255,0.08);}
-.divider-or span{padding:0 10px;}
-
-.btn-google{
-  width:100%;height:44px;border:1px solid rgba(255,255,255,0.12);border-radius:12px;
-  background:rgba(255,255,255,0.05);color:#f1f5f9;font-size:13.5px;font-weight:600;
-  font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
-  transition:all 0.25s ease;
-}
-.btn-google:hover{background:rgba(255,255,255,0.09);border-color:rgba(255,255,255,0.22);transform:translateY(-1px);}
-
-.terms-text{font-size:11.5px;color:#64748b;text-align:center;margin-top:14px;line-height:1.6;}
-.terms-text a{color:#a78bfa;text-decoration:none;}
-.terms-text a:hover{text-decoration:underline;}
-
-.cdiv{height:1px;background:rgba(255,255,255,0.06);margin:16px 0 14px;}
-.cfoot{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:#64748b;}
-.link-acc{color:#a78bfa;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:4px;}
-.link-acc:hover{color:#c4b5fd;}
-
-/* ── Validation & Password Rules ── */
-.field-err{font-size:11.5px;font-weight:500;color:#f87171;margin-top:4px;padding-left:2px;min-height:14px;display:flex;align-items:center;gap:4px;opacity:0;transform:translateY(-4px);transition:all 0.2s ease;pointer-events:none;}
-.field-err.show{opacity:1;transform:translateY(0);}
-.finput.input-error{border-color:rgba(239,68,68,0.65)!important;box-shadow:0 0 0 3px rgba(239,68,68,0.13)!important;}
-@keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-4px);}40%{transform:translateX(4px);}60%{transform:translateX(-2px);}80%{transform:translateX(2px);}}
-.shake{animation:shake 0.35s ease both;}
-
-.pwd-rules{display:flex;flex-direction:column;gap:4px;padding:0 2px;background:none;border:none;overflow:hidden;max-height:0;opacity:0;transition:all 0.25s ease;margin-top:0;}
-.pwd-rules.visible{max-height:70px;opacity:1;margin-top:6px;}
-.rule{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:400;color:#64748b;transition:color .2s;}
-.rule.valid{color:#cbd5e1;}
-.rule-dot{width:4px;height:4px;border-radius:50%;background:#475569;flex-shrink:0;transition:background .2s;}
-.rule.valid .rule-dot{background:#2563EB;}
-.confirm-hint{font-size:12px;font-weight:400;display:flex;align-items:center;gap:4px;margin-top:5px;min-height:14px;opacity:0;transition:all 0.2s ease;}
-.confirm-hint.show{opacity:1;}
-.confirm-hint.match{color:#94a3b8;}
-.confirm-hint.no-match{color:#f87171;}
-
-/* ── SUCCESS POPUP ── */
-#successPopup{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:9999;opacity:0;pointer-events:none;transition:opacity 0.4s ease;background:rgba(2,6,23,0.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
-#successPopup.popup-visible{opacity:1;pointer-events:all;}
-.popup-card{background:#0f172a;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:32px 28px 28px;max-width:340px;width:90%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.5);}
-.popup-icon-ring{width:52px;height:52px;border-radius:50%;background:rgba(37,99,235,0.12);border:none;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;}
-.check-svg{width:34px;height:34px;}
-.popup-title{font-size:17px;font-weight:600;color:#ffffff;margin-bottom:6px;}
-.popup-sub{font-size:13px;color:#94a3b8;line-height:1.6;margin-bottom:22px;}
-.popup-track{height:2px;background:rgba(255,255,255,0.08);border-radius:100px;overflow:hidden;}
-.popup-bar{height:100%;width:0%;background:#2563EB;border-radius:100px;animation:barFill 1.5s cubic-bezier(0.4,0,0.2,1) forwards 0.3s;}
-@keyframes barFill{to{width:100%;}}
-@keyframes spin{to{transform:rotate(360deg);}}
-
-/* ── RESPONSIVE ── */
-@media(max-width:960px){
-  .navbar{padding:0 20px;}
-  .nav-links{display:none;}
-  .nav-ham{display:flex;}
-  .page{padding:78px 16px 36px;}
-  .card-shine-wrap{max-width:100%;}
-  .card{padding:26px 18px;}
-  .card-title{font-size:20px;}
-  .finput{height:42px;font-size:13px;}
-  .btn{height:42px;font-size:13.5px;}
-}
-</style>
 
 <!-- Firebase SDK -->
 <script type="module">
@@ -892,13 +651,14 @@ a,button,input,.card,.link-acc{transition:all 0.3s ease;}
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"/>
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512x512.png"/>
 <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon"/>
+<link rel="stylesheet" href="/assets/home-login.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/getxh.css">
+<link rel="stylesheet" href="/assets/access.css">
+<script defer src="/assets/google-motion.js"></script>
 </head>
 
-<body>
-
-<!-- ════════════════════════════════════════════
-     SUCCESS POPUP
-════════════════════════════════════════════ -->
+<body data-view="access">
 <div id="successPopup" role="dialog" aria-modal="true" aria-label="Account created">
   <div class="popup-card">
 
@@ -937,43 +697,65 @@ a,button,input,.card,.link-acc{transition:all 0.3s ease;}
 </div>
 
 
-<!-- ════ NAVBAR ════ -->
-<nav class="navbar">
-  <a href="/" class="nav-logo" title="GETXH - #1 Cheapest SMM Panel India">
-    <img src="/assets/getxh-logo-nav.webp" alt="GETXH Logo - SMM Panel India" width="78" height="52"/>
-  </a>
-  <div class="nav-links">
-    <a href="/" class="nav-link">Home</a>
-    <a href="/blogs" class="nav-link">Blog</a>
-    <a href="/contact" class="nav-link">Contact</a>
-    <a href="https://youtube.com/shorts/5uHqBSYV_7o?si=aBXODEVfKQ7l7qWC" target="_blank" rel="noopener" class="nav-btn nav-btn-demo">▶ Watch Demo</a>
-    <a href="/" class="nav-btn">Login</a>
-  </div>
-  <button class="nav-ham" onclick="toggleNavDrawer()" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+<header class="home-header">
+  <nav class="home-bar" aria-label="Main">
+    <a class="home-brand" href="/" aria-label="GETXH home">
+      <span aria-hidden="true"></span>GETXH
+    </a>
+    <div class="home-links">
+      <a href="/services">Services</a>
+      <a href="/blogs/">Blog</a>
+      <a href="https://youtube.com/shorts/5uHqBSYV_7o?si=aBXODEVfKQ7l7qWC" target="_blank" rel="noopener">Watch demo</a>
+    </div>
+    <a href="/contact/"><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <path d="M12 17h.01" /></svg> Get help</a>
+    <button type="button" class="nav-ham" aria-controls="navDrawer" aria-label="Toggle navigation" onclick="toggleNavDrawer()">
+      <svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></svg>
+    </button>
+    <div class="home-drawer" id="navDrawer">
+      <a href="/services">Services</a>
+      <a href="/blogs/">Blog</a>
+      <a href="https://youtube.com/shorts/5uHqBSYV_7o?si=aBXODEVfKQ7l7qWC" target="_blank" rel="noopener">Watch demo</a>
+      <a href="/">Sign In</a>
+    </div>
+  </nav>
+</header>
 
-<!-- Mobile nav drawer -->
-<div class="nav-drawer" id="navDrawer">
-  <a href="/" class="nav-link">Home</a>
-  <a href="/blogs" class="nav-link">Blog</a>
-  <a href="/contact" class="nav-link">Contact</a>
-  <a href="https://youtube.com/shorts/5uHqBSYV_7o?si=aBXODEVfKQ7l7qWC" target="_blank" rel="noopener" class="nav-btn nav-btn-demo">▶ Watch Demo</a>
-  <a href="/" class="nav-btn">Login</a>
-</div>
 
-<div class="page">
-
-  <div class="card-shine-wrap">
-    <div class="card">
-      <!-- Card header -->
-      <div class="card-head">
-        <h1 class="card-title">Create Account</h1>
-        <div class="card-sub">Sign up to get free 1000 views</div>
+<main>
+  <section class="home-login" aria-label="Account access">
+    <div class="login-panel">
+      <div class="login-intro">
+        <svg class="login-wave" aria-hidden="true" viewBox="0 0 400 172">
+          <defs>
+            <path id="curve" d="M-4 108 C130 52 168 225 410 8"/>
+            <g id="band">
+              <use href="#curve"/><use href="#curve" y="5"/><use href="#curve" y="10"/><use href="#curve" y="15"/>
+            </g>
+          </defs>
+          <use href="#band"/><use href="#band" y="20"/><use href="#band" y="40"/><use href="#band" y="60"/>
+        </svg>
+        <p class="login-kicker">GETXH</p>
+        <h1><span>Your first order starts here.</span><span>Getting started</span></h1>
+        <p class="login-summary">Check service terms and platform rules before you order. You can browse prices without an account.</p>
+        <a href="/services">See services &amp; prices <svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></svg></a>
       </div>
 
-      <!-- Feedback boxes -->
+      <div class="login-fields"><div class="card-head">
+        <h2 class="card-title">Create Account</h2>
+        <div class="card-sub">Use Google or register with your email.</div>
+      </div>
+
+      <button type="button" class="btn-google">
+        <svg width="18" height="18" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+        </svg>
+        <span class="google-label">Continue with Google</span>
+      </button>
+        <p id="googleNote" role="status" hidden></p>
+      <div class="divider-or">or</div>
       <!-- Referral Welcome Bonus Banner -->
       <div id="refBonusBanner" style="display:none;" class="ref-bonus-banner">
         <div class="ref-bonus-icon">
@@ -985,19 +767,14 @@ a,button,input,.card,.link-acc{transition:all 0.3s ease;}
         </div>
       </div>
 
-      <div id="errorBox"></div>
-      <div id="infoBox"></div>
+      <div id="errorBox" role="alert"></div>
+      <div id="infoBox" role="status"></div>
 
       <!-- Username -->
       <div class="fgroup">
-        <label class="flabel" for="username">Username</label>
+        <label class="login-label" for="username">Username</label>
         <div class="iwrap">
-          <span class="iicon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-              <circle cx="12" cy="7" r="4"/>
-            </svg>
-          </span>
+
           <input id="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"
             class="finput" placeholder="Choose a username"
             oninput="clearErr('username','err-username')"
@@ -1008,14 +785,9 @@ a,button,input,.card,.link-acc{transition:all 0.3s ease;}
 
       <!-- Email -->
       <div class="fgroup">
-        <label class="flabel" for="email">Email Address</label>
+        <label class="login-label" for="email">Email Address</label>
         <div class="iwrap">
-          <span class="iicon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-              <polyline points="22,6 12,13 2,6"/>
-            </svg>
-          </span>
+
           <input id="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false"
             class="finput" placeholder="you@example.com"
             oninput="clearErr('email','err-email')"
@@ -1026,14 +798,9 @@ a,button,input,.card,.link-acc{transition:all 0.3s ease;}
 
       <!-- Mobile Number -->
       <div class="fgroup">
-        <label class="flabel" for="mobile">Mobile Number</label>
+        <label class="login-label" for="mobile">Mobile Number</label>
         <div class="iwrap">
-          <span class="iicon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
-              <line x1="12" y1="18" x2="12.01" y2="18"/>
-            </svg>
-          </span>
+
           <input id="mobile" type="tel" autocomplete="tel" inputmode="numeric"
             class="finput" placeholder="+91 00000 00000"
             oninput="clearErr('mobile','err-mobile')"
@@ -1044,24 +811,19 @@ a,button,input,.card,.link-acc{transition:all 0.3s ease;}
 
       <!-- Password -->
       <div class="fgroup">
-        <label class="flabel" for="password">Password</label>
+        <label class="login-label" for="password">Password</label>
         <div class="iwrap">
-          <span class="iicon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
-          </span>
+
           <input id="password" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false"
             class="finput has-toggle" placeholder="Min. 8 characters"
             oninput="onPasswordInput(this.value)"
             onkeydown="if(event.key==='Enter')document.getElementById('confirmPassword').focus()"/>
-          <div class="toggle-pwd" onclick="togglePwd('password','eyeIcon1')" title="Show/hide password">
+          <button type="button" class="toggle-pwd" aria-label="Show or hide password" onclick="togglePwd('password','eyeIcon1')" title="Show/hide password">
             <svg id="eyeIcon1" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
               <circle cx="12" cy="12" r="3"/>
             </svg>
-          </div>
+          </button>
         </div>
         <div class="field-err" id="err-password"></div>
         <!-- Live password rules -->
@@ -1080,24 +842,19 @@ a,button,input,.card,.link-acc{transition:all 0.3s ease;}
 
       <!-- Confirm Password -->
       <div class="fgroup">
-        <label class="flabel" for="confirmPassword">Confirm Password</label>
+        <label class="login-label" for="confirmPassword">Confirm Password</label>
         <div class="iwrap">
-          <span class="iicon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
-          </span>
+
           <input id="confirmPassword" type="password" autocomplete="new-password" autocapitalize="none" spellcheck="false"
             class="finput has-toggle" placeholder="Re-enter your password"
             oninput="onConfirmInput(this.value)"
             onkeydown="if(event.key==='Enter')validateAndSendOTP()"/>
-          <div class="toggle-pwd" onclick="togglePwd('confirmPassword','eyeIcon2')" title="Show/hide password">
+          <button type="button" class="toggle-pwd" aria-label="Show or hide password" onclick="togglePwd('confirmPassword','eyeIcon2')" title="Show/hide password">
             <svg id="eyeIcon2" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
               <circle cx="12" cy="12" r="3"/>
             </svg>
-          </div>
+          </button>
         </div>
         <div class="field-err" id="err-confirmPassword"></div>
         <div class="confirm-hint" id="confirmHint"></div>
@@ -1105,14 +862,9 @@ a,button,input,.card,.link-acc{transition:all 0.3s ease;}
 
       <!-- OTP Input — slides in after Send OTP -->
       <div id="otpBox">
-        <label class="flabel" for="otp">OTP Code</label>
+        <label class="login-label" for="otp">OTP Code</label>
         <div class="iwrap">
-          <span class="iicon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
-          </span>
+
           <input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" spellcheck="false"
             class="finput-otp" placeholder="Enter OTP from email" maxlength="8"
             oninput="clearOtpError()"
@@ -1122,20 +874,12 @@ a,button,input,.card,.link-acc{transition:all 0.3s ease;}
       </div>
 
       <!-- Primary Button -->
-      <button id="registerBtn" class="btn" onclick="validateAndSendOTP()">Send OTP</button>
+      <button id="registerBtn" class="gx-btn" onclick="validateAndSendOTP()">Send code to email</button>
 
-      <div class="divider-or"><span>OR</span></div>
+
 
       <!-- Google Sign In Button -->
-      <button type="button" class="btn-google" onclick="signInWithGoogle()">
-        <svg width="18" height="18" viewBox="0 0 24 24">
-          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-        </svg>
-        Continue with Google
-      </button>
+
 
       <!-- Terms -->
       <p class="terms-text">
@@ -1155,13 +899,16 @@ a,button,input,.card,.link-acc{transition:all 0.3s ease;}
           </svg>
         </a>
       </div>
+    </div>
+    </div>
+    <nav class="login-legal" aria-label="Policies">
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/refund/">Refund policy</a>
+    </nav>
+  </section>
 
-    </div><!-- /.card -->
-  </div><!-- /.card-shine-wrap -->
-</div><!-- /.page -->
-
-
-
+</main>
 <script>
 /* ─── password toggle ─── */
 function togglePwd(inputId, iconId) {

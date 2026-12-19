@@ -1,7 +1,9 @@
-/* Home sign-in only. The existing guide, FAQ and footer keep their own theme. */
-.home-header, .home-login, .home-shortcuts {
+/* Shared Home palette, including the guide, FAQ and signup panel. */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --action-hover: #943606;
   --paper: #fff;
-  --canvas: #f8fafc;
+  --canvas: var(--gx-bg);
   --ink: #1e293b;
   --secondary: #475569;
   --line: #e2e8f0;
@@ -9,18 +11,23 @@
   --action: #b94308;
   --on-action: var(--paper);
   --link: #2563eb;
-  --wave: #3b82f6;
+  --wave: var(--gx-accent);
   --danger: #dc2626;
   --radius: 8px;
   --lift: 0 14px 45px -25px color-mix(in srgb, var(--ink) 24%, transparent);
-  position: relative;
-  background: var(--paper);
+}
+body {
+  background: var(--canvas);
+  overflow-wrap: anywhere;
   color: var(--ink);
   font: 500 1rem/1.5 'Plus Jakarta Sans', system-ui, sans-serif;
-  overflow-wrap: anywhere;
+}
+.home-header, .home-login {
+  position: relative;
+  background: var(--paper);
 }
 
-:is(.home-header, .home-login, .home-shortcuts) :is(a, button) {
+:is(.home-header, .home-login) :is(a, button) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -36,7 +43,7 @@
   text-decoration: none;
   transition: color .18s, background-color .18s, box-shadow .18s;
 }
-:is(.home-header, .home-login, .home-shortcuts) :focus-visible {
+:is(.home-header, .home-login) :focus-visible {
   outline: 3px solid var(--link);
   outline-offset: 3px;
 }
@@ -93,19 +100,19 @@
   box-shadow: var(--lift);
 }
 .home-bar a:hover, .home-bar button:hover,
-.home-shortcuts a:hover, .login-legal a:hover { color: var(--link); }
+.login-legal a:hover { color: var(--link); }
 
 .home-login {
-  background: var(--canvas);
+  background: var(--gx-backdrop);
   min-height: calc(100svh - 63px);
-  padding: 20px 16px calc(72px + env(safe-area-inset-bottom));
+  padding: 20px 16px 20px;
 }
 .login-panel {
   margin-inline: auto;
   max-width: 490px;
   background: var(--paper);
   border-radius: 16px;
-  box-shadow: 0 0 0 1px var(--line), var(--lift);
+  box-shadow: 0 0 0 1px var(--gx-line), var(--gx-shadow);
   overflow: hidden;
 }
 .login-intro {
@@ -240,20 +247,6 @@
   color: var(--secondary);
 }
 .login-legal a { font-size: .8125rem; font-weight: 500; min-height: 44px; }
-.home-shortcuts {
-  position: fixed;
-  inset: auto 0 0;
-  z-index: 4;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  padding: 4px 0 calc(4px + env(safe-area-inset-bottom));
-}
-.home-shortcuts a { flex-direction: column; gap: 3px; min-height: 54px; font-size: .75rem; }
-@media (max-width: 719px) {
-  html { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
-  body .site-footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
-}
 @media (max-width: 340px) {
   .home-bar { gap: 4px; padding-inline: 10px; }
   .home-brand span, .home-bar > a .home-icon { display: none; }
@@ -266,10 +259,9 @@
 }
 @media (max-width: 270px) {
   .login-fields input::placeholder { opacity: 0; }
-  .home-shortcuts a { font-size: .6875rem; }
 }
 @media (min-width: 720px) {
-  .home-shortcuts, .home-bar .nav-ham, .home-drawer.open { display: none; }
+  .home-bar .nav-ham, .home-drawer.open { display: none; }
   .home-links { display: flex; }
   .home-bar { padding: 0; width: calc(100% - 64px); min-height: 76px; gap: 28px; }
   .home-login { min-height: calc(100svh - 77px); padding: clamp(40px, 7vh, 88px) 32px 24px; }
@@ -292,5 +284,176 @@
   .login-fields .shake { animation: shake .4s ease both; }
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.home-header, .home-login, .home-shortcuts) * { animation: none !important; transition: none; }
+  :is(.home-header, .home-login) * { animation: none !important; transition: none; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* The process and the service guide share a reading grid. */
+.lp-section, .cta-section, .site-footer {
+  padding: clamp(36px, 5vw, 72px) clamp(16px, 4vw, 48px);
+  border-top: 1px solid var(--line);
+}
+.lp-inner, .cta-inner, .footer-bottom { max-width: 1040px; margin: auto; }
+.how-it-works-section:not(#guide), .testimonials-section, .site-footer { background: var(--paper); }
+.section-label, .timeline-step {
+  display: block;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--action);
+}
+.section-title, .cta-title {
+  margin: 8px 0;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.section-sub, .cta-sub { max-width: 60ch; color: var(--secondary); font-size: .9375rem; }
+.timeline-flow, .reviews-track, .faq-list { display: grid; gap: 16px; margin-top: 28px; }
+.timeline-item { display: flex; gap: 16px; padding: 12px 0; }
+.timeline-icon {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  color: var(--action);
+  background: var(--paper);
+}
+.timeline-icon svg { width: 20px; height: 20px; }
+.timeline-title { font-size: 1.0625rem; letter-spacing: -.015em; margin: 5px 0; }
+.timeline-desc, .review-text, .faq-a {
+  font-size: .9375rem;
+  color: var(--secondary);
+  line-height: 1.7;
+}
+.timeline-desc a, .footer-bottom a {
+  color: var(--action);
+  font-weight: 700;
+  text-underline-offset: 3px;
+  transition: color .18s;
+}
+.timeline-desc a:hover, .footer-bottom a:hover { color: var(--action-hover); }
+#guide .timeline-item, .review-card, .faq-item, .cta-inner {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+#guide .timeline-item, .review-card { padding: clamp(16px, 2vw, 24px); }
+#guide .timeline-left, .timeline-line { display: none; }
+
+/* All three reviews remain readable without swiping. */
+.reviews-track { transform: none !important; }
+.reviews-nav { display: none; }
+.review-top, .verif-badge, .review-stars { display: flex; align-items: center; gap: 10px; }
+.review-top { flex-wrap: wrap; }
+.review-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.review-name { font-size: .9375rem; font-weight: 700; }
+.review-role, .verif-badge { color: var(--secondary); font-size: .8125rem; }
+.verif-badge { width: 100%; gap: 6px; }
+.verif-badge br { display: none; }
+.verif-icon { width: 16px; height: 16px; }
+.review-stars { gap: 4px; margin: 16px 0 10px; }
+.review-stars svg { width: 15px; height: 15px; fill: var(--action); }
+
+.faq-list { gap: 12px; }
+.faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 52px;
+  padding: 18px 20px;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  transition: color .18s;
+}
+.faq-q:hover, .faq-icon { color: var(--action); }
+.faq-icon { transition: transform .18s; }
+.faq-item.open .faq-icon { transform: rotate(180deg); }
+.faq-a { display: none; padding: 0 20px 20px; }
+.faq-item.open .faq-a { display: block; }
+.cta-section { padding-top: 0; border: 0; }
+.cta-inner { padding: clamp(20px, 3.5vw, 40px); box-shadow: var(--lift); }
+.cta-title { margin-top: 0; font-size: 1.45rem; }
+.cta-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.cta-btns a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 18px;
+  font-size: .9375rem;
+  font-weight: 700;
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: background-color .18s;
+}
+.cta-btn-primary { background: var(--action); color: var(--paper); }
+.cta-btn-primary:hover { background: var(--action-hover); }
+.cta-btn-secondary { color: var(--ink); border: 1px solid var(--secondary); }
+.cta-btn-secondary:hover { background: var(--canvas); }
+.site-footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom)); }
+.footer-bottom { color: var(--secondary); font-size: .875rem; line-height: 2; }
+:where(.lp-section, .cta-section, .site-footer) :focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+@media (min-width: 580px) {
+  .cta-btns a { width: auto; }
+  .timeline-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .timeline-flow, .reviews-track { gap: 24px; }
+  .how-it-works-section:not(#guide) .timeline-flow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .timeline-item { flex-direction: column; }
+  .reviews-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #faq .lp-inner { display: grid; grid-template-columns: 1fr 1.65fr; grid-template-rows: auto auto 1fr; column-gap: 48px; }
+  .faq-list { grid-column: 2; grid-row: 1 / 4; margin: 0; }
+  .cta-inner { display: flex; gap: 24px; justify-content: space-between; align-items: center; }
+  .cta-btns { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-section *, .cta-section *, .site-footer * { transition: none; }
+}
+
+/* Preserve the horizontal grid and compact just the sign-in screens. */
+.sign-in-panel .login-fields { padding-block: 16px; }
+.sign-in-panel .login-fields h2 { margin-bottom: 4px; }
+.sign-in-panel .login-label { margin-block: 12px 5px; }
+.sign-in-panel .switch-row { margin-top: 10px; }
+.sign-in-panel .login-fields :is(#loginBtn, #submitBtn) { margin-top: 14px; }
+.sign-in-panel .divider-or { margin-block: 10px; }
+.sign-in-panel .login-create { margin-top: 12px; }
+.sign-in-panel .login-offer { margin-top: 2px; }
+.login-fields .btn-google svg { position: relative; z-index: 1; flex: none; }
+.login-fields .btn-google[aria-busy] { cursor: wait; background: var(--paper); }
+.login-fields #googleNote { margin-top: 8px; color: var(--secondary); font-size: .875rem; }
+@media (max-width: 719px) {
+  .sign-in-panel .login-intro { padding-block: 16px 8px; }
+}
+@media (min-width: 720px) {
+  .sign-in-panel .login-fields { padding-block: 28px; }
+  .sign-in-panel .login-intro { padding-block: 40px 80px; }
+  .sign-in-panel .login-intro h1 { margin-block: 22px 16px; }
+  .sign-in-panel .login-label { margin-top: 14px; }
 }

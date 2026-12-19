@@ -53,74 +53,57 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    html{
-      background-color:#090a0f !important;
-      overscroll-behavior:none !important;
-      overscroll-behavior-y:none !important;
-      -webkit-overscroll-behavior:none !important;
-    }
-    html,body{
-      overscroll-behavior:none !important;
-      overscroll-behavior-y:none !important;
-      -webkit-overscroll-behavior:none !important;
-    }
-    body{font-family:'Inter',sans-serif;background:#090a0f;color:#cbd5e1;min-height:100vh;min-height:100dvh;line-height:1.7;}
-    body::before{
-      content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
-      background:
-        radial-gradient(ellipse 90% 40% at 50% 10%, rgba(59,130,246,0.08) 0%, transparent 60%),
-        radial-gradient(ellipse 80% 60% at 90% 90%, rgba(139,92,246,0.08) 0%, transparent 60%),
-        linear-gradient(180deg, #0d0f17 0%, #08090d 100%);
-    }
-    body::after{
-      content:'';position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.095;
-      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-repeat:repeat;
-      background-size:160px 160px;
-    }
-    .wrap{position:relative;z-index:2;max-width:680px;margin:0 auto;padding:48px 24px 80px;}
-    .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:52px;}
-    .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:#94a3b8;text-decoration:none;cursor:pointer;background:none;border:none;padding:0;}
-    .back:hover{color:#f1f5f9;}
-    .updated{font-size:12px;color:#94a3b8;font-weight:500;}
-    .tag{font-size:11px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#a5b4fc;margin-bottom:10px;}
-    h1{font-size:30px;font-weight:800;color:#f1f5f9;letter-spacing:-0.02em;margin-bottom:12px;}
-    .intro{font-size:15px;color:#94a3b8;line-height:1.75;margin-bottom:40px;}
-    .divider{height:1px;background:rgba(255,255,255,0.06);margin:28px 0;}
-    .section{margin-bottom:28px;}
-    .sec-num{font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#94a3b8;margin-bottom:6px;}
-    h2{font-size:16px;font-weight:700;color:#e2e8f0;margin-bottom:8px;}
-    p{font-size:14px;color:#94a3b8;line-height:1.8;margin-bottom:8px;}
-    p strong{color:#cbd5e1;}
-    a{color:#818cf8;text-decoration:none;}
-    a:hover{text-decoration:underline;}
-    ul{padding-left:0;list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:6px;}
-    ul li{font-size:14px;color:#94a3b8;padding-left:16px;position:relative;line-height:1.7;}
-    ul li::before{content:'–';position:absolute;left:0;color:#94a3b8;}
-    .highlight{background:rgba(99,102,241,0.06);border-left:2px solid #6366f1;padding:12px 16px;border-radius:0 8px 8px 0;margin-bottom:28px;}
-    .highlight p{color:#8b9cf4;margin:0;}
-    .highlight strong{color:#a5b4fc;}
-    .note{background:rgba(99,102,241,0.04);border:1px solid rgba(99,102,241,0.1);border-radius:8px;padding:16px;margin-top:12px;margin-bottom:8px;}
-    .note p{color:#8b9cf4;margin:0;font-size:13px;}
-    .def-list{margin-top:10px;display:flex;flex-direction:column;gap:6px;}
-    .def-list p{margin:0;font-size:13px;}
-    .def-list strong{color:#94a3b8;}
-  </style>
+
   <script>if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');</script>
-  <style>body{opacity:0;transition:opacity .18s ease}</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/getxh.css">
+<link rel="stylesheet" href="/assets/reading.css">
+<script defer src="/assets/back-gesture.js"></script>
 </head>
-<body>
-<div class="wrap">
+<body data-view="document">
+<header class="gx-header">
+  <nav aria-label="Main">
+    <button type="button" onclick="history.back()" class="gx-back" aria-label="Go back"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+    <h1>Terms &amp; Conditions</h1>
+    <a class="gx-logo" href="/" aria-label="GETXH home"><span aria-hidden="true"></span>GETXH</a>
+    <a href="/services/">Services</a><a href="/blogs/">Blog</a><a href="/contact/">Get help</a>
+    <a class="gx-sign" href="/">Sign In</a>
+  </nav>
+</header>
+
+<main class="gx-doc">
+  <aside><details><summary>On this page</summary>
+    <a href="#introduction">Introduction</a>
+    <a href="#definitions">Definitions</a>
+    <a href="#eligibility">Eligibility</a>
+    <a href="#account-registration">Account Registration</a>
+    <a href="#user-accounts-security">User Accounts &amp; Security</a>
+    <a href="#wallet-add-funds">Wallet &amp; Add Funds</a>
+    <a href="#orders-service-delivery">Orders &amp; Service Delivery</a>
+    <a href="#service-availability">Service Availability</a>
+    <a href="#refill-cancel-policy">Refill &amp; Cancel Policy</a>
+    <a href="#pricing-service-changes">Pricing &amp; Service Changes</a>
+    <a href="#refund-policy">Refund Policy</a>
+    <a href="#user-responsibilities">User Responsibilities</a>
+    <a href="#platform-rules">Prohibited Activities</a>
+    <a href="#third-party-service-providers">Third-Party Service Providers</a>
+    <a href="#intellectual-property">Intellectual Property</a>
+    <a href="#disclaimer-of-warranties">Disclaimer of Warranties</a>
+    <a href="#limitation-of-liability">Limitation of Liability</a>
+    <a href="#account-suspension-termination">Account Suspension &amp; Termination</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#governing-law">Governing Law</a>
+    <a href="#changes-to-these-terms">Changes to These Terms</a>
+    <a href="#contact-information">Contact Information</a>
+  </details></aside>
+  <article class="wrap">
 
   <div class="top">
-    <button onclick="history.back()" class="back">← Back</button>
     <span class="updated">Last updated: August 2026</span>
   </div>
 
-  <div class="tag">GETXH Legal</div>
-  <h1>Terms &amp; Conditions</h1>
+
   <p class="intro">Welcome to GETXH. These Terms and Conditions ("Terms") govern your access to and use of the GETXH website, dashboard, products, services, software, wallet, payment tools, order system, support system, and related offerings (collectively, the "Services").</p>
 
   <div class="highlight">
@@ -130,7 +113,7 @@
   <!-- Section 1 -->
   <div class="section">
     <div class="sec-num">01</div>
-    <h2>Introduction</h2>
+    <h2 id="introduction">Introduction</h2>
     <p>GETXH is an SMM panel that provides digital social media marketing services, which may include followers, likes, views, comments, saves, shares, and related promotional services.</p>
     <p>These Terms apply to all users of GETXH, including visitors, registered users, customers, and anyone who places an order or uses our wallet system.</p>
   </div>
@@ -140,7 +123,7 @@
   <!-- Section 2 -->
   <div class="section">
     <div class="sec-num">02</div>
-    <h2>Definitions</h2>
+    <h2 id="definitions">Definitions</h2>
     <p>For the purpose of these Terms:</p>
     <div class="def-list">
       <p><strong>"Website"</strong> means GETXH.in and any related pages or subdomains.</p>
@@ -159,7 +142,7 @@
   <!-- Section 3 -->
   <div class="section">
     <div class="sec-num">03</div>
-    <h2>Eligibility</h2>
+    <h2 id="eligibility">Eligibility</h2>
     <p>You must be at least 18 years old to use our Services.</p>
     <p>By using GETXH, you represent and warrant that:</p>
     <ul>
@@ -176,7 +159,7 @@
   <!-- Section 4 -->
   <div class="section">
     <div class="sec-num">04</div>
-    <h2>Account Registration</h2>
+    <h2 id="account-registration">Account Registration</h2>
     <p>To use some features, you may be required to create an account.</p>
     <p>You agree to:</p>
     <ul>
@@ -194,7 +177,7 @@
   <!-- Section 5 -->
   <div class="section">
     <div class="sec-num">05</div>
-    <h2>User Accounts &amp; Security</h2>
+    <h2 id="user-accounts-security">User Accounts &amp; Security</h2>
     <p>You are responsible for maintaining the confidentiality of your account credentials.</p>
     <p>You must not:</p>
     <ul>
@@ -211,7 +194,7 @@
   <!-- Section 6 -->
   <div class="section">
     <div class="sec-num">06</div>
-    <h2>Wallet &amp; Add Funds</h2>
+    <h2 id="wallet-add-funds">Wallet &amp; Add Funds</h2>
     <p>GETXH uses a wallet-based system.</p>
     <p>When you add funds:</p>
     <ul>
@@ -229,7 +212,7 @@
   <!-- Section 7 -->
   <div class="section">
     <div class="sec-num">07</div>
-    <h2>Orders &amp; Service Delivery</h2>
+    <h2 id="orders-service-delivery">Orders &amp; Service Delivery</h2>
     <p>When you place an order, you agree that:</p>
     <ul>
       <li>You have selected the correct service</li>
@@ -255,7 +238,7 @@
   <!-- Section 8 -->
   <div class="section">
     <div class="sec-num">08</div>
-    <h2>Service Availability</h2>
+    <h2 id="service-availability">Service Availability</h2>
     <p>All services are subject to availability.</p>
     <p>We may change, pause, remove, or replace any service at any time without prior notice.</p>
     <p>A service may be unavailable due to:</p>
@@ -276,7 +259,7 @@
   <!-- Section 9 -->
   <div class="section">
     <div class="sec-num">09</div>
-    <h2>Refill &amp; Cancel Policy</h2>
+    <h2 id="refill-cancel-policy">Refill &amp; Cancel Policy</h2>
     <p>Some services may include refill or cancellation support, while others may not.</p>
     <p>You agree that:</p>
     <ul>
@@ -293,7 +276,7 @@
   <!-- Section 10 -->
   <div class="section">
     <div class="sec-num">10</div>
-    <h2>Pricing &amp; Service Changes</h2>
+    <h2 id="pricing-service-changes">Pricing &amp; Service Changes</h2>
     <p>Prices may change at any time without notice.</p>
     <p>We may update:</p>
     <ul>
@@ -314,7 +297,7 @@
   <!-- Section 11 -->
   <div class="section">
     <div class="sec-num">11</div>
-    <h2>Refund Policy</h2>
+    <h2 id="refund-policy">Refund Policy</h2>
     <p>Refunds are handled according to our Refund Policy.</p>
     <p>In general:</p>
     <ul>
@@ -331,7 +314,7 @@
   <!-- Section 12 -->
   <div class="section">
     <div class="sec-num">12</div>
-    <h2>User Responsibilities</h2>
+    <h2 id="user-responsibilities">User Responsibilities</h2>
     <p>You agree to:</p>
     <ul>
       <li>Use the platform lawfully</li>
@@ -373,7 +356,7 @@
   <!-- Section 14 -->
   <div class="section">
     <div class="sec-num">14</div>
-    <h2>Third-Party Service Providers</h2>
+    <h2 id="third-party-service-providers">Third-Party Service Providers</h2>
     <p>Some orders may be fulfilled using third-party providers, APIs, infrastructure, or automation systems.</p>
     <p>We do not control third-party platforms and are not responsible for:</p>
     <ul>
@@ -392,7 +375,7 @@
   <!-- Section 15 -->
   <div class="section">
     <div class="sec-num">15</div>
-    <h2>Intellectual Property</h2>
+    <h2 id="intellectual-property">Intellectual Property</h2>
     <p>All content on GETXH, including the website design, logo, text, graphics, icons, software, layout, database structure, and brand elements, belongs to GETXH or its licensors unless otherwise stated.</p>
     <p>You may not:</p>
     <ul>
@@ -409,7 +392,7 @@
   <!-- Section 16 -->
   <div class="section">
     <div class="sec-num">16</div>
-    <h2>Disclaimer of Warranties</h2>
+    <h2 id="disclaimer-of-warranties">Disclaimer of Warranties</h2>
     <p>GETXH is provided on an "as is" and "as available" basis.</p>
     <p>We do not guarantee that:</p>
     <ul>
@@ -427,7 +410,7 @@
   <!-- Section 17 -->
   <div class="section">
     <div class="sec-num">17</div>
-    <h2>Limitation of Liability</h2>
+    <h2 id="limitation-of-liability">Limitation of Liability</h2>
     <p>To the maximum extent permitted by law, GETXH, its owners, employees, contractors, affiliates, and partners shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from:</p>
     <ul>
       <li>Loss of profits</li>
@@ -448,7 +431,7 @@
   <!-- Section 18 -->
   <div class="section">
     <div class="sec-num">18</div>
-    <h2>Account Suspension &amp; Termination</h2>
+    <h2 id="account-suspension-termination">Account Suspension &amp; Termination</h2>
     <p>We may suspend or terminate any account at any time if we believe the user has:</p>
     <ul>
       <li>Violated these Terms</li>
@@ -466,7 +449,7 @@
   <!-- Section 19 -->
   <div class="section">
     <div class="sec-num">19</div>
-    <h2>Privacy</h2>
+    <h2 id="privacy">Privacy</h2>
     <p>Your use of GETXH is also governed by our <a href="/privacy/">Privacy Policy</a>.</p>
     <p>By using our Services, you acknowledge that we may collect, use, store, and process data as described in our Privacy Policy.</p>
   </div>
@@ -476,7 +459,7 @@
   <!-- Section 20 -->
   <div class="section">
     <div class="sec-num">20</div>
-    <h2>Governing Law</h2>
+    <h2 id="governing-law">Governing Law</h2>
     <p>These Terms shall be governed by and interpreted in accordance with the laws of India.</p>
     <p>Any dispute arising from these Terms or the use of our Services shall be subject to the jurisdiction of the competent courts in <strong>Rajasthan, India</strong>.</p>
   </div>
@@ -486,7 +469,7 @@
   <!-- Section 21 -->
   <div class="section">
     <div class="sec-num">21</div>
-    <h2>Changes to These Terms</h2>
+    <h2 id="changes-to-these-terms">Changes to These Terms</h2>
     <p>We may update these Terms from time to time to reflect:</p>
     <ul>
       <li>Service changes</li>
@@ -503,7 +486,7 @@
   <!-- Section 22 -->
   <div class="section">
     <div class="sec-num">22</div>
-    <h2>Contact Information</h2>
+    <h2 id="contact-information">Contact Information</h2>
     <p>If you have any questions about these Terms, contact us at:</p>
     <p><strong>GETXH</strong></p>
     <p>Email: <a href="mailto:agency@getxh.in"><strong>agency@getxh.in</strong></a></p>
@@ -516,7 +499,8 @@
     <p><strong>By using GETXH,</strong> you confirm that you have read, understood, and agreed to these Terms and Conditions.</p>
   </div>
 
-</div>
+</article>
+</main>
 <script>requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.style.opacity=1))</script>
 </body>
 </html>

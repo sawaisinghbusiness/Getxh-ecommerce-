@@ -9,7 +9,7 @@
 </script>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YouTube Shorts Custom Thumbnail Phone Se Kaise Lagayein?</title>
+<title>YouTube Shorts Custom Thumbnail Phone Se Kaise Lagayein? | GETXH</title>
 
 <meta name="robots" content="index, follow"/>
 
@@ -431,7 +431,7 @@ body::before { content:none; }
 
 <meta name="description" content="Phone se YouTube Shorts ka custom thumbnail lagana seekhein. Published Short ka cover badalne ke steps aur 9:16 image mein text rakhne ki practical guide.">
 <link rel="canonical" href="https://getxh.in/blog/UBg53W9GSNA7zkdnnt8c/">
-<meta property="og:title" content="YouTube Shorts Custom Thumbnail Phone Se Kaise Lagayein?">
+<meta property="og:title" content="YouTube Shorts Custom Thumbnail Phone Se Kaise Lagayein? | GETXH">
 <meta property="og:description" content="Phone se YouTube Shorts ka custom thumbnail lagana seekhein. Published Short ka cover badalne ke steps aur 9:16 image mein text rakhne ki practical guide.">
 <meta property="og:image" content="https://getxh.in/blog/UBg53W9GSNA7zkdnnt8c/cover-07720573939e6cc1.jpg">
 <meta property="og:url" content="https://getxh.in/blog/UBg53W9GSNA7zkdnnt8c/">
@@ -440,14 +440,16 @@ body::before { content:none; }
 <meta name="twitter:image" content="https://getxh.in/blog/UBg53W9GSNA7zkdnnt8c/cover-07720573939e6cc1.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"YouTube Shorts par phone se custom thumbnail kaise lagayein?","description":"Phone se YouTube Shorts ka custom thumbnail lagana seekhein. Published Short ka cover badalne ke steps aur 9:16 image mein text rakhne ki practical guide.","image":"https://getxh.in/blog/UBg53W9GSNA7zkdnnt8c/cover-07720573939e6cc1.jpg","datePublished":"2026-11-30T14:18:41.014Z","dateModified":"2026-12-08T13:40:41.297Z","author":{"@type":"Organization","name":"GETXH"},"publisher":{"@type":"Organization","name":"GETXH"},"mainEntityOfPage":"https://getxh.in/blog/UBg53W9GSNA7zkdnnt8c/","url":"https://getxh.in/blog/UBg53W9GSNA7zkdnnt8c/"}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/getxh.css">
+<link rel="stylesheet" href="/assets/public.css">
+<script defer src="/assets/back-gesture.js"></script>
 </head>
-<body>
+<body data-view="article">
 
 <!-- NAVBAR -->
 <nav class="navbar">
-  <a href="/" class="nav-logo">
-    <img src="/assets/getxh-logo-nav.webp" alt="GETXH" width="66" height="44"/>
-  </a>
+  <a class="gx-logo" href="/" aria-label="GETXH home"><span aria-hidden="true"></span>GETXH</a>
   <div class="nav-links">
     <a href="/" class="nav-link">Home</a>
     <a href="/blogs" class="nav-link active">Blog</a>
@@ -514,7 +516,7 @@ body::before { content:none; }
 
 <!-- FOOTER -->
 <footer class="footer">
-  <p>© 2026 GETXH™</p>
+  <p>© 2026 GETXH</p>
 </footer>
 
 <script type="module">
@@ -637,7 +639,8 @@ async function loadPost() {
     const post = { id: snap.id, ...snap.data() };
 
     // Update page title and meta
-    document.title = post.seoTitle || `${post.title || 'Article'} | GETXH Blog`;
+    const pageTitle = post.seoTitle || post.title || 'Article';
+    document.title = /\bGETXH\b/.test(pageTitle) ? pageTitle : pageTitle + ' | GETXH';
     const canonical = document.querySelector('link[rel="canonical"]') || document.createElement('link');
     canonical.rel = 'canonical';
     const postUrl = new URL('/blog/' + encodeURIComponent(snap.id) + '/', 'https://getxh.in');
