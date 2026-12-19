@@ -7,13 +7,33 @@
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const note = document.getElementById('googleNote');
   let retry = false;
+  let current;
+
+  function reset(attempt) {
+    if (!attempt || current !== attempt) return;
+    current = null;
+    attempt.animations.forEach(animation => animation.cancel());
+    button.disabled = false;
+    button.removeAttribute('aria-busy');
+  }
+
+  // On mobile, Back can restore the page before Firebase settles the popup.
+  function resume() {
+    if (current?.opened && !document.hidden) reset(current);
+  }
+  window.addEventListener('focus', resume);
+  document.addEventListener('visibilitychange', resume);
+  window.addEventListener('pageshow', resume);
+  window.addEventListener('pagehide', () => reset(current));
 
   button.addEventListener('click', async () => {
     if (button.disabled) return;
     button.disabled = true;
     button.setAttribute('aria-busy', 'true');
     note.hidden = true;
-    const animations = [];
+    const attempt = { animations: [], opened: false };
+    current = attempt;
+    const { animations } = attempt;
     try {
       if (!retry && motion.matches && logo.animate) {
         const icon = logo.getBoundingClientRect();
@@ -28,7 +48,11 @@
           { clipPath: 'inset(-4px 0 -4px -' + offset + 'px)' },
           { clipPath: 'inset(-4px 0 -4px 100%)' }
         ], timing));
-        await Promise.all(animations.map(animation => animation.finished));
+        await Promise.all(animations.map(animation => animation.finished))
+          .catch(error => {
+            if (error.name !== 'AbortError') throw error;
+          });
+        if (current !== attempt) return;
       }
       if (typeof window.signInWithGoogle !== 'function') {
         note.textContent = 'Google sign-in is still loading. Please try again.';
@@ -43,11 +67,13 @@
         return;
       }
       retry = false;
+      attempt.opened = true;
+      // The completed wipe should never hide the label while the provider is open.
+      animations.forEach(animation => animation.cancel());
       await window.signInWithGoogle();
     } finally {
-      animations.forEach(animation => animation.cancel());
-      button.disabled = false;
-      button.removeAttribute('aria-busy');
+      // A late cancellation from an older popup must not unlock a new attempt.
+      reset(attempt);
     }
   });
 })();
