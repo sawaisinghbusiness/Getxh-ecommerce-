@@ -176,38 +176,6 @@ var SVCS={
    ]
   },
   {
-   "id": 1140,
-   "name": "Instagram cheapest likes",
-   "price": 11,
-   "min": 100,
-   "max": 100000,
-   "d": [
-    "⏱ Start time: 0-10 Mins",
-    "🚄 Speed: 20K-50K/Day",
-    "👑 Quality: HQ Real Accounts",
-    "📉 Drop: Low Drop",
-    "♻ Refill: No Refill ♻",
-    "🔗 Link Type Example: Profile or Post link",
-    "🔓 Make sure account is PUBLIC"
-   ]
-  },
-  {
-   "id": 6332,
-   "name": "Instagram ultrafast views service",
-   "price": 0.12,
-   "min": 100,
-   "max": 100000000,
-   "d": [
-    "⏱ Start time: 0-10 Mins",
-    "🚄 Speed: 20K-50K/Day",
-    "👑 Quality: HQ Real Accounts",
-    "📉 Drop: Non Drop",
-    "♻ Refill: No Refill ♻",
-    "🔗 Link Type Example: Profile or Post link",
-    "🔓 Make sure account is PUBLIC"
-   ]
-  },
-  {
    "id": 55,
    "name": "Instagram new random comments",
    "price": 55.51,
@@ -241,8 +209,8 @@ var SVCS={
   },
   {
    "id": 6346,
-   "name": "Instagram cheapest views",
-   "price": 0.087,
+   "name": "Instagram fastest views (interval)",
+   "price": 2.7,
    "min": 100,
    "max": 100000,
    "d": [
@@ -258,7 +226,7 @@ var SVCS={
   {
    "id": 6130,
    "name": "Instagram high quality real likes 🇮🇳",
-   "price": 58,
+   "price": 78,
    "min": 100,
    "max": 100000,
    "d": [
@@ -274,7 +242,7 @@ var SVCS={
   {
    "id": 6128,
    "name": "Instagram likes ( fastest 🤩) and indian 🇮🇳",
-   "price": 51,
+   "price": 59,
    "min": 100,
    "max": 100000,
    "d": [
@@ -299,6 +267,22 @@ var SVCS={
     "👑 Quality: HQ Real Accounts",
     "📉 Drop: Non Drop",
     "♻ Refill: No Refill ♻",
+    "🔗 Link Type Example: Profile or Post link",
+    "🔓 Make sure account is PUBLIC"
+   ]
+  },
+  {
+   "id": 6131,
+   "name": "Instagram real likes 🇮🇳 (story and profile photo)",
+   "price": 219,
+   "min": 100,
+   "max": 100000,
+   "d": [
+    "⏱ Start time: 0-10 Mins",
+    "🚄 Speed: 20K-50K/Day",
+    "👑 Quality: HQ Real Accounts",
+    "📉 Drop: Low Drop",
+    "♻ Refill: 30 Refill ♻",
     "🔗 Link Type Example: Profile or Post link",
     "🔓 Make sure account is PUBLIC"
    ]
@@ -479,7 +463,7 @@ var SVCS={
   {
    "id": 5869,
    "name": "Instagram Likes - Real Profile",
-   "price": 15.55,
+   "price": 35.55,
    "min": 100,
    "max": 500000,
    "d": [
@@ -490,72 +474,6 @@ var SVCS={
     "♻ Refill: 365 Days ♻",
     "🔗 Works on Posts, Reels, IGTV",
     "🔓 Make sure post/profile is public."
-   ]
-  },
-  {
-   "id": 5893,
-   "name": "Instagram Likes - Indian Profiles",
-   "price": 21.17,
-   "min": 10,
-   "max": 500000,
-   "d": [
-    "⏱ Start time: Instant",
-    "🚄 Speed: 300K/Day",
-    "👑 Quality: Indian Profiles 🇮🇳",
-    "📉 Drop: Non Drop",
-    "♻ Refill: 30 Days ♻",
-    "🔗 Location: India 🇮🇳",
-    "❌ Cancel Button Enabled",
-    "🔓 Post link must be public."
-   ]
-  },
-  {
-   "id": 5112,
-   "name": "Instagram Likes - Indian Profiles",
-   "price": 22.15,
-   "min": 10,
-   "max": 500000,
-   "d": [
-    "⏱ Start time: Instant",
-    "🚄 Speed: 300K/Day",
-    "👑 Quality: Indian Profiles 🇮🇳",
-    "📉 Drop: Non Drop",
-    "♻ Refill: Lifetime ♻",
-    "🔗 Location: India 🇮🇳",
-    "❌ Cancel Button Enabled",
-    "🔓 Post link must be public."
-   ]
-  },
-  {
-   "id": 5209,
-   "name": "Instagram Likes - Indian Profile",
-   "price": 86,
-   "min": 10,
-   "max": 1000000,
-   "d": [
-    "⏱ Start time: 0-1 Min",
-    "🚄 Speed: 10K+/Hour",
-    "👑 Quality: 100% Real Indian with Story 🇮🇳",
-    "📉 Drop: Non Drop",
-    "♻ Refill: Lifetime ♻",
-    "👑 100% Real Indian Profiles with active stories"
-   ]
-  },
-  {
-   "id": 5210,
-   "name": "real indian likes with profile photo and stories also drip feed (interval availble )",
-   "price": 99.34,
-   "min": 10,
-   "max": 5000,
-   "d": [
-    "⏱ Start time: Instant",
-    "🚄 Speed: 10K+/Day",
-    "👑 Quality: Real Indian with Photo & Stories 🇮🇳",
-    "📉 Drop: Non Drop",
-    "♻ Refill: Lifetime ♻",
-    "🇮🇳 Real Indian Profiles with DP & Stories",
-    "🔄 Drip Feed / Interval available",
-    "❌ Cancel Button Enabled"
    ]
   }
  ],
