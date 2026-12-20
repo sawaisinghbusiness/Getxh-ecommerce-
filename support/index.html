@@ -449,131 +449,14 @@ html, body { font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI'
 /* body must not become its own scroll box (overflow-x:hidden + overscroll-behavior:none trapped touch/wheel scroll) */
 body { overflow-x: clip !important; }
 body { font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; }
-main .font-black { font-weight: 700 !important; }
-
-/* header card */
-main section[style*="background:#152234"] {
-  background: var(--o-card) !important;
-  border: 1px solid var(--o-border) !important;
-  border-radius: 16px !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 1px 2px rgba(0,0,0,0.4), 0 12px 30px rgba(0,0,0,0.35) !important;
-}
-main section[style*="background:#152234"] p[style*="rgba(255,255,255,0.4)"] { color: var(--o-muted) !important; }
-main section[style*="background:#152234"] p[style*="rgba(148,163,184,0.55)"] { color: #71717a !important; }
-#newTicketBtn {
-  background: #ffffff !important;
-  border: 1px solid #ffffff !important;
-  color: #0a0a0a !important;
-  border-radius: 8px !important;
-  padding: 6px 12px !important;
-  font-weight: 600 !important;
-}
-#newTicketBtn:hover { background: #e9e9ec !important; }
-
-/* create ticket panel */
-#createPanel { background: var(--o-card) !important; border: 1px solid var(--o-border) !important; border-radius: 16px !important; }
-#createPanel .text-slate-500 { color: var(--o-muted) !important; }
-.field, .select-btn, textarea {
-  background: var(--o-inner) !important;
-  border: 1px solid var(--o-border) !important;
-  border-radius: 10px !important;
-}
-.field:focus, .select-btn.open, textarea:focus {
-  border-color: var(--o-accent) !important;
-  box-shadow: 0 0 0 3px rgba(31,111,255,0.25) !important;
-}
-.field::placeholder, textarea::placeholder { color: #5c5c63 !important; }
-.dropdown-list { background: var(--o-card) !important; border: 1px solid var(--o-border) !important; border-radius: 12px !important; padding: 6px; }
-.dropdown-item { border-bottom: none !important; border-radius: 8px; }
-.dropdown-item:hover { background: var(--o-inner) !important; }
-.dropdown-item.selected { color: #fff !important; background: var(--o-inner); box-shadow: inset 3px 0 0 var(--o-accent); }
-.dropdown-item.selected .radio-circle { border-color: var(--o-accent) !important; }
-.radio-dot { background: var(--o-accent) !important; }
-#subCategoryHint { color: var(--o-accent) !important; }
-#submitTicketBtn {
-  background: #ffffff !important;
-  color: #0a0a0a !important;
-  border-radius: 10px !important;
-  font-weight: 700 !important;
-}
-#submitTicketBtn:hover { background: #e9e9ec !important; }
-
-/* ticket rows */
-.ticket-row {
-  background: var(--o-card) !important;
-  border: 1px solid var(--o-border) !important;
-  border-radius: 16px !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 1px 2px rgba(0,0,0,0.4), 0 12px 30px rgba(0,0,0,0.35) !important;
-}
-.ticket-row:hover { border-color: #3a3a42 !important; }
-.ticket-row p[style*="rgba(148,163,184,0.5)"] { color: #71717a !important; }
-/* status: neutral pill, color only in the dot */
-.ticket-row span.inline-flex[style*="background"] {
-  background: var(--o-inner) !important;
-  border: 1px solid var(--o-border) !important;
-  color: #e4e4e7 !important;
-  border-radius: 999px !important;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 10px 3px 9px !important;
-  font-weight: 500 !important;
-  text-transform: capitalize !important;
-  letter-spacing: 0 !important;
-  font-size: 12px !important;
-}
-.ticket-row span.inline-flex[style*="background"]::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--o-accent); }
-.ticket-row span.inline-flex[style*="#6ee7b7"]::before { background: #4ade80; }
-
-/* ticket chat modal */
-.ticket-modal-shell { background: #0c0c0e !important; }
-/* overlay stays see-through so the ticket list shows behind the chat as it slides away */
-.modal-overlay { background: transparent !important; }
-.ticket-modal-shell > div:first-child { border-color: var(--o-border) !important; }
-.ticket-modal-shell > div:last-child { background: var(--o-inner) !important; border-color: var(--o-border) !important; }
-#messageInput { background: var(--o-card) !important; border-color: var(--o-border) !important; border-radius: 10px !important; }
-#messageInput:focus { border-color: var(--o-accent) !important; }
-#messageComposeArea button { background: #ffffff !important; color: #0a0a0a !important; border-radius: 10px !important; box-shadow: none !important; }
-.bubble-user { background: var(--o-card) !important; border: 1px solid var(--o-border) !important; }
-.bubble-admin { background: var(--o-accent) !important; }
-#modalStatusBadge {
-  background: var(--o-card) !important;
-  border: 1px solid var(--o-border);
-  color: #e4e4e7 !important;
-  font-weight: 500 !important;
-  text-transform: capitalize !important;
-  letter-spacing: 0 !important;
-  font-size: 12px !important;
-}
-#closeTicketAction { background: transparent !important; border-color: var(--o-border) !important; color: #d4d4d8 !important; border-radius: 8px !important; font-weight: 500 !important; }
-#closeTicketAction:hover { border-color: rgba(239,68,68,0.35) !important; color: #f87171 !important; }
-#ticketMessages .text-sky-400 { color: var(--o-accent) !important; }
 </style>
 <link rel="stylesheet" href="/assets/sidebar-theme.css">
 <link rel="stylesheet" href="/assets/bottom-tabs.css?v=3">
-<style>
-.support-field-label {
-  display: block;
-  margin-bottom: 8px;
-  color: #becbdd;
-  font-size: 13px;
-  font-weight: 600;
-}
-#submitTicketBtn, #messageComposeArea button {
-  background: #2563eb !important;
-  color: #fff !important;
-  box-shadow: none !important;
-  border-radius: 10px;
-  font-weight: 600;
-}
-#submitTicketBtn:focus-visible,
-#ticketModal :is(button, input):focus-visible,
-:is(#orderIdInput, #ticketMessageInput):focus-visible {
-  outline: 2px solid #8ab8ff;
-  outline-offset: 2px;
-}
-</style>
+<link rel="stylesheet" href="/assets/portal/customer.css">
+<link rel="stylesheet" href="/support/support.css">
+<script defer src="/assets/portal/customer.js"></script>
 </head>
-<body class="text-white pb-24 lg:pb-0">
+<body class="customer support-page text-white pb-24 lg:pb-0">
 
 <aside class="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-[250px] lg:flex-col lg:overflow-hidden lg:border-r lg:border-white/10 desktop-sidebar"
   style="background:linear-gradient(180deg,#0a1628 0%,#0e1f3d 50%,#0a1628 100%);">
@@ -655,49 +538,55 @@ main section[style*="background:#152234"] p[style*="rgba(148,163,184,0.55)"] { c
   </div>
 </aside>
 
-<div class="lg:pl-[250px]">
-<main class="px-4 pt-4 pb-[calc(74px+env(safe-area-inset-bottom))] lg:px-8 lg:pt-8 lg:pb-8">
-  <div class="lg:mx-auto lg:max-w-6xl">
-  <div id="pageNotice" role="status" class="mb-4 hidden rounded-2xl px-4 py-3 text-sm font-semibold"></div>
+<div class="portal">
+<div class="glow" aria-hidden="true"><div class="flow"><svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 172" fill="none" stroke="#E87938" opacity=".5">
+  <defs>
+    <path id="curve" d="M-4 108 C130 52 168 225 410 8"/>
+    <g id="band">
+      <use href="#curve"/><use href="#curve" y="5"/><use href="#curve" y="10"/><use href="#curve" y="15"/>
+    </g>
+  </defs>
+  <use href="#band"/><use href="#band" y="20"/><use href="#band" y="40"/><use href="#band" y="60"/>
+</svg>
+<svg class="back" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 172" fill="none" stroke="#E87938" opacity=".5">
+  <defs>
+    <path id="curve2" d="M-4 108 C130 52 168 225 410 8"/>
+    <g id="band2">
+      <use href="#curve2"/><use href="#curve2" y="5"/><use href="#curve2" y="10"/><use href="#curve2" y="15"/>
+    </g>
+  </defs>
+  <use href="#band2"/><use href="#band2" y="20"/><use href="#band2" y="40"/><use href="#band2" y="60"/>
+</svg>
+</div></div>
+<main class="portal-main">
 
-  <section style="margin-bottom:16px;border-radius:15px;padding:15px;
-                  background:#152234;
-                  border:1px solid #2a3f5a;
-                  box-shadow:rgba(0,0,0,0.3) 0 4px 6px -1px,rgba(0,0,0,0.12) 0 2px 4px -1px;">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-      <!-- Left: icon + text -->
-      <div style="display:flex;align-items:center;gap:14px;">
-        <div style="width:46px;height:46px;border-radius:12px;flex-shrink:0;
-                    background:linear-gradient(135deg,#22c55e,#16a34a);
-                    display:flex;align-items:center;justify-content:center;">
-          <span class="material-symbols-outlined" style="font-size:22px;color:#fff;">support_agent</span>
-        </div>
-        <div>
-          <p style="font-size:17px;font-weight:800;color:#f1f5f9;line-height:1.1;margin-bottom:3px;">Support Center</p>
-          <p style="font-size:12px;color:rgba(148,163,184,0.55);font-weight:400;">Raise a ticket, we'll get back to you shortly.</p>
-        </div>
+  <div class="hero"><h1>How can we<br><b>help you?</b></h1><button type="button" class="art" aria-label="Pause background animation" title="Pause animation"><span class="set"><img src="/assets/portal/headset.svg" alt=""><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span></button></div>
+  <div class="pill" role="search"><svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#search"/></svg> <input id="helpSearch" autocomplete="off" aria-label="Search help and tickets" placeholder="Search help or enter an order ID"><button hidden class="clear" aria-label="Clear search"><svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#x"/></svg> </button></div>
+
+  <div id="pageNotice" role="status" class="hidden"></div>
+  <div class="help-grid">
+    <section class="section"><div class="between"><h2>Quick help</h2><button class="cta" id="newTicketBtn" onclick="openCreatePanel()">New ticket</button></div><div class="tiles">
+<button class="tile" onclick="openCreatePanel('Orders')"><img src="/assets/portal/package.svg" alt=""><span class="circle"><svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#arrow-up-right"/></svg> </span><strong>Orders</strong><small>Refill, cancel or refund</small></button>
+<button class="tile pay" onclick="openCreatePanel('Payments')"><img src="/assets/portal/wallet.svg" alt=""><span class="circle"><svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#arrow-up-right"/></svg> </span><strong>Payments</strong><small>Payment not added</small></button></div></section>
+
+    <section class="tickets">
+      <div class="between"><h2>My tickets</h2>
+        <button type="button" class="more" id="allTickets" hidden onclick="toggleTickets()">View all</button>
       </div>
-      <!-- Right: new ticket -->
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex-shrink:0;">
-        <button id="newTicketBtn" onclick="openCreatePanel()"
-          style="display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:30px;cursor:pointer;background:#38a820;border:1px solid #2588d7;color:#fff;font-size:12px;font-weight:600;transition:all 0.2s ease;">
-          New Ticket
-        </button>
-      </div>
+      <div id="ticketList"><p role="status">Loading tickets…</p></div>
+    </section>
+    <section class="faq">
+      <h2>Common questions</h2>
+      <details><summary>How do I track my order? <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#chevron-down"/></svg> </summary><p>Open <a href="/orders/">Orders</a>, search by order ID and select View details to check the latest status and remaining quantity.</p></details>
+      <details><summary>Why hasn’t my wallet balance updated? <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#chevron-down"/></svg> </summary><p>If you paid but the balance is missing, do not pay again. Choose Payments above and include your transaction reference and amount.</p></details>
+      <details><summary>How do I request a refill? <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#chevron-down"/></svg> </summary><p>Open the order in <a href="/orders/">Orders</a>. If Refill is available, select it there. Otherwise, choose Orders above and include your order ID so support can check eligibility.</p></details>
+    </section>
+    <p id="helpEmpty" role="status" hidden>No matching help or tickets.</p>
+  </div>
+  <dialog id="createPanel" class="hidden" aria-labelledby="createTitle">
+    <div class="between mb-4"><h2 id="createTitle">New ticket</h2>
+      <button type="button" class="dismiss" onclick="closeCreatePanel()" aria-label="Close ticket form"><svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#x"/></svg> </button>
     </div>
-  </section>
-
-  <section id="createPanel" class="mb-4 hidden rounded-[20px] border border-white/5 bg-[#11192d] p-4 shadow-[0_20px_40px_rgba(0,0,0,0.2)]">
-    <div class="mb-4 flex items-center justify-between gap-3">
-      <div>
-        <p class="text-sm font-black text-white">Create Ticket</p>
-        <p class="mt-1 text-xs text-slate-400">Order tickets require a valid Order ID from your account.</p>
-      </div>
-      <button onclick="closeCreatePanel()" class="flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 text-slate-300">
-        <span class="material-symbols-outlined text-[20px]">close</span>
-      </button>
-    </div>
-
     <div id="formNotice" role="status" class="mb-4 hidden rounded-2xl px-4 py-3 text-sm font-semibold"></div>
 
     <div class="mb-4">
@@ -713,12 +602,12 @@ main section[style*="background:#152234"] p[style*="rgba(148,163,184,0.55)"] { c
 
     <div id="subCategoryWrap" class="mb-4 hidden">
       <div class="mb-2 flex items-center justify-between gap-3">
-        <p id="subCategoryLabel" class="support-field-label" style="margin-bottom:0">Subcategory</p>
+        <p id="subCategoryLabel" class="support-field-label" style="margin-bottom:0">Issue</p>
         <span id="subCategoryHint" class="hidden text-xs font-medium text-sky-400">Selected for you</span>
       </div>
       <div class="custom-select">
         <button type="button" class="select-btn" id="subCategoryBtn" aria-labelledby="subCategoryLabel subCategoryBtnText" onclick="toggleDropdown('subCategoryDropdown','subCategoryBtn')">
-          <span id="subCategoryBtnText" class="text-slate-400">Select subcategory</span>
+          <span id="subCategoryBtnText" class="text-slate-400">Select issue</span>
           <span class="material-symbols-outlined text-slate-500 text-[18px]">expand_more</span>
         </button>
         <div id="subCategoryDropdown" class="dropdown-list"></div>
@@ -735,23 +624,16 @@ main section[style*="background:#152234"] p[style*="rgba(148,163,184,0.55)"] { c
     <div class="mb-4">
       <label for="ticketMessageInput" class="support-field-label">Message</label>
       <textarea id="ticketMessageInput" maxlength="300" placeholder="Describe your issue clearly"></textarea>
+      <p id="messageLength">0 / 300</p>
       <p id="ticketMessageError" class="field-error hidden" role="alert"></p>
     </div>
 
-    <button id="submitTicketBtn" onclick="createTicket()" class="w-full rounded-2xl px-4 py-4 text-sm text-white">
+    <button id="submitTicketBtn" onclick="createTicket()" class="cta w-full">
       Create ticket
     </button>
-  </section>
-
-  <section>
-    <div id="ticketList" class="space-y-3">
-      <p class="px-4 py-6 text-sm text-slate-400" role="status">Loading tickets…</p>
-    </div>
-  </section>
-  </div>
+  </dialog>
 </main>
-
-<div id="ticketModal" class="modal-overlay fixed inset-0 z-50 hidden">
+<dialog id="ticketModal" aria-labelledby="modalTitle" class="hidden">
   <div class="ticket-modal-shell flex h-screen w-full flex-col">
     <div class="flex items-center gap-3 border-b border-white/8 px-4 py-4">
       <button onclick="closeTicketModal()" aria-label="Close conversation" class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-slate-300">
@@ -761,8 +643,9 @@ main section[style*="background:#152234"] p[style*="rgba(148,163,184,0.55)"] { c
         <p id="modalTitle" class="truncate text-lg font-black text-white">Orders - Refill</p>
         <p id="modalOrderId" class="mt-1 truncate text-xs text-slate-400">Order ID: -</p>
       </div>
+      <span id="modalStatusBadge" class="status open">Open</span>
     </div>
-    <div id="ticketMessages" class="ticket-modal-messages flex-1 overflow-y-auto px-4 py-5"></div>
+    <div id="ticketMessages" role="log" aria-label="Conversation" class="ticket-modal-messages flex-1 overflow-y-auto px-4 py-5"></div>
     <p id="replyNotice" class="hidden px-4 py-2 text-sm" role="status"></p>
     <div class="border-t border-white/8 bg-[#0d1628]/95 px-4 py-3 backdrop-blur-sm">
       <div id="messageComposeArea" class="mb-3 flex items-center gap-2">
@@ -770,37 +653,35 @@ main section[style*="background:#152234"] p[style*="rgba(148,163,184,0.55)"] { c
           class="flex-1 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition focus:border-sky-400/60"
           onkeydown="if(event.key==='Enter')sendMessage()"/>
         <button onclick="sendMessage()" aria-label="Send message" class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl text-white">
-          <span class="material-symbols-outlined text-[20px]">send</span>
+          <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#send"/></svg>
         </button>
       </div>
-      <div class="flex items-center justify-between gap-3">
-        <span id="modalStatusBadge" class="rounded-full px-3 py-1 text-[11px] font-black uppercase tracking-[0.08em]">Open</span>
-        <button id="closeTicketAction" onclick="closeCurrentTicket()" class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-bold text-slate-200">
-          Close ticket
-        </button>
+      <div class="chat-end">
+        <button id="closeTicketAction" onclick="closeCurrentTicket()">Close ticket</button>
+        <span id="closedNote" hidden>This ticket is closed.</span>
       </div>
     </div>
   </div>
-</div>
+</dialog>
 
-<div class="bnav">
+<div class="bnav" role="navigation" aria-label="Main">
   <button onclick="openMenu()" class="bnav-item">
-    <span class="material-symbols-outlined bnav-icon">grid_view</span>
+    <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#menu"/></svg>
     <span class="bnav-label">Menu</span>
   </button>
   <a href="/orders" class="bnav-item">
-    <span class="material-symbols-outlined bnav-icon">receipt_long</span>
+    <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#receipt-text"/></svg>
     <span class="bnav-label">Orders</span>
   </a>
   <a href="/dashboard" class="bnav-fab" aria-label="New Order">
-    <span class="material-symbols-outlined" style="font-size:28px;color:#fff;display:block;line-height:1;">add</span>
+    <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#plus"/></svg>
   </a>
   <a href="/support" class="bnav-item active" aria-current="page">
-    <span class="material-symbols-outlined bnav-icon">headset_mic</span>
+    <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#headset"/></svg>
     <span class="bnav-label">Support</span>
   </a>
   <button onclick="openAccountPopup()" class="bnav-item">
-    <span class="material-symbols-outlined bnav-icon">person</span>
+    <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#user-round"/></svg>
     <span class="bnav-label">Account</span>
   </button>
 </div>
@@ -1078,14 +959,15 @@ function showNotice(id, message, type = 'error') {
   if (type === 'error') {
     el.style.background = 'rgba(239,68,68,0.12)';
     el.style.border = '1px solid rgba(239,68,68,0.18)';
-    el.style.color = '#fca5a5';
+    el.style.color = '#9d291c';
   } else {
     el.style.background = 'rgba(56,189,248,0.12)';
     el.style.border = '1px solid rgba(56,189,248,0.18)';
-    el.style.color = '#7dd3fc';
+    el.style.color = '#174c64';
   }
   el.classList.remove('hidden');
   el.textContent = message;
+  if (id === 'pageNotice' || id === 'formNotice') el.scrollIntoView({block: 'nearest'});
 }
 
 function hideNotice(id) {
@@ -1147,7 +1029,8 @@ function renderCategoryDropdown() {
   const root = document.getElementById('categoryDropdown');
   root.innerHTML = '';
   Object.keys(CATEGORIES).forEach(category => {
-    const item = document.createElement('div');
+    const item = document.createElement('button');
+    item.type = 'button';
     item.className = 'dropdown-item' + (currentCategory === category ? ' selected' : '');
     item.innerHTML = `<span>${category}</span><div class="radio-circle"><div class="radio-dot"></div></div>`;
     item.onclick = () => selectCategory(category);
@@ -1159,7 +1042,8 @@ function renderSubCategoryDropdown() {
   const root = document.getElementById('subCategoryDropdown');
   root.innerHTML = '';
   (CATEGORIES[currentCategory] || []).forEach(sub => {
-    const item = document.createElement('div');
+    const item = document.createElement('button');
+    item.type = 'button';
     item.className = 'dropdown-item' + (currentSubCategory === sub ? ' selected' : '');
     item.innerHTML = `<span>${sub}</span><div class="radio-circle"><div class="radio-dot"></div></div>`;
     item.onclick = () => selectSubCategory(sub);
@@ -1204,7 +1088,7 @@ function selectCategory(category) {
   subWrap.classList.add('subcat-fade');
   document.getElementById('categoryDropdown').classList.remove('open');
   document.getElementById('categoryBtn').classList.remove('open');
-  document.getElementById('subCategoryBtnText').textContent = 'Select subcategory';
+  document.getElementById('subCategoryBtnText').textContent = 'Select issue';
   document.getElementById('subCategoryBtnText').className = 'text-slate-400';
   document.getElementById('subCategoryHint').classList.add('hidden');
   document.getElementById('orderWrap').classList.add('hidden');
@@ -1238,7 +1122,7 @@ function selectSubCategory(sub) {
   renderSubCategoryDropdown();
 }
 
-function openCreatePanel() {
+function openCreatePanel(category) {
   const openTickets = ticketRows.filter(ticket => String(ticket.status || '').toLowerCase() === 'open').length;
   if (openTickets >= 3) {
     showNotice('pageNotice', 'You have opened maximum tickets. Please close one before creating a new ticket.');
@@ -1247,28 +1131,39 @@ function openCreatePanel() {
   hideNotice('pageNotice');
   const panel = document.getElementById('createPanel');
   panel.classList.remove('hidden');
-  panel.style.animation = 'panelIn 200ms cubic-bezier(0.2, 0, 0, 1) forwards';
-  if (!currentCategory) {
-    selectCategory('Orders');
-    selectSubCategory('Refill');
+  if (category || !currentCategory) {
+    selectCategory(category || 'Orders');
+    if (currentCategory === 'Orders') selectSubCategory('Refill');
   }
+  if (!panel.open) panel.showModal();
+  panel.scrollTop = 0;
+  updateMessageLength();
 }
 
 function closeCreatePanel() {
   const panel = document.getElementById('createPanel');
-  panel.style.animation = 'panelOut 150ms cubic-bezier(0.4, 0, 1, 1) forwards';
-  setTimeout(() => {
-    panel.classList.add('hidden');
-    panel.style.animation = '';
-  }, 150);
+  panel.querySelectorAll('.open').forEach(node => node.classList.remove('open'));
+  panel.close();
+  panel.classList.add('hidden');
 }
+
+function updateMessageLength() {
+  const length = document.getElementById('ticketMessageInput').value.length;
+  document.getElementById('messageLength').textContent = length + ' / 300';
+}
+
+document.getElementById('ticketMessageInput').addEventListener('input', updateMessageLength);
+document.getElementById('createPanel').addEventListener('cancel', event => {
+  event.preventDefault();
+  closeCreatePanel();
+});
 
 function resetCreateForm() {
   currentCategory = null;
   currentSubCategory = null;
   document.getElementById('categoryBtnText').textContent = 'Select category';
   document.getElementById('categoryBtnText').className = 'text-slate-400';
-  document.getElementById('subCategoryBtnText').textContent = 'Select subcategory';
+  document.getElementById('subCategoryBtnText').textContent = 'Select issue';
   document.getElementById('subCategoryBtnText').className = 'text-slate-400';
   document.getElementById('subCategoryWrap').classList.add('hidden');
   document.getElementById('subCategoryHint').classList.add('hidden');
@@ -1282,52 +1177,88 @@ function resetCreateForm() {
   renderCategoryDropdown();
 }
 
+let showAllTickets = false;
+let lastOpenedTicket = null;
+const helpSearch = document.getElementById('helpSearch');
+
+function toggleTickets() {
+  showAllTickets = !showAllTickets;
+  filterHelp();
+}
+
+function filterHelp() {
+  const query = helpSearch.value.toLowerCase().trim().replace(/^#/, '');
+  const matches = node => node.textContent.toLowerCase().includes(query);
+  const rows = document.querySelectorAll('#ticketList .ticket-row');
+  rows.forEach((row, index) => {
+    row.hidden = query ? !matches(row) : !showAllTickets && index >= 2;
+  });
+  const more = document.getElementById('allTickets');
+  more.hidden = Boolean(query) || rows.length <= 2;
+  more.textContent = showAllTickets ? 'Show less' : 'View all';
+  document.querySelectorAll('.faq details,.tiles .tile').forEach(node => {
+    node.hidden = !matches(node);
+  });
+  const tickets = document.querySelector('.tickets');
+  tickets.hidden = Boolean(query) && !tickets.querySelector('.ticket-row:not([hidden])');
+  const faq = document.querySelector('.faq');
+  faq.hidden = !faq.querySelector('details:not([hidden])');
+  const tiles = document.querySelector('.tiles');
+  tiles.hidden = !tiles.querySelector('.tile:not([hidden])');
+  document.getElementById('helpEmpty').hidden = !(tickets.hidden && faq.hidden && tiles.hidden);
+}
+
+helpSearch.addEventListener('input', filterHelp);
+
 function renderTicketList(tickets) {
   const list = document.getElementById('ticketList');
-  const openTickets = tickets.filter(ticket => String(ticket.status || '').toLowerCase() === 'open').length;
-  const countEl = document.getElementById('openCount');
-  const prevCount = countEl ? countEl.textContent : '';
-  if (countEl) countEl.textContent = String(openTickets);
-  if (countEl && prevCount !== String(openTickets)) {
-    countEl.classList.remove('pop-num-active');
-    void countEl.offsetWidth;
-    countEl.classList.add('pop-num-active');
-  }
-
-  if (!tickets.length) {
-    list.innerHTML = `
-      <div class="ticket-row rounded-[20px] px-4 py-10 text-center text-slate-400">
-        <p class="text-sm font-semibold">No tickets yet</p>
-        <p class="mt-1 text-xs text-slate-500">Create your first support ticket.</p>
-      </div>`;
-    return;
-  }
-
   list.replaceChildren();
+  if (!tickets.length) {
+    list.innerHTML = '<p>No tickets yet. Choose New ticket to get help.</p>';
+  }
   tickets.forEach(ticket => {
     const row = document.createElement('button');
     row.type = 'button';
     row.className = 'ticket-row support-ticket-row';
+    row.dataset.ticket = ticket.id;
+    row.toggleAttribute('data-last-opened', ticket.id === lastOpenedTicket);
     row.addEventListener('click', () => openTicketModal(ticket.id));
-
-    const heading = document.createElement('span');
-    heading.className = 'support-ticket-heading';
-    const subject = document.createElement('strong');
-    subject.textContent = [ticket.category || 'Order', ticket.subcategory].filter(Boolean).join(' / ');
-    const status = document.createElement('span');
-    status.className = 'support-ticket-status';
-    status.textContent = String(ticket.status || 'open').replace(/[_-]/g, ' ');
-    heading.append(subject, status);
-
-    const meta = document.createElement('span');
-    meta.className = 'support-ticket-meta';
-    meta.textContent = [
-      ticket.orderId ? 'Order ' + ticket.orderId : 'General inquiry',
+    const payment = ticket.category === 'Payments';
+    const state = String(ticket.status || 'open').toLowerCase();
+    const done = ['closed', 'resolved'].includes(state);
+    row.innerHTML = `
+      <span class="icon">${payment ? '<svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#wallet"/></svg> ' : '<svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#package"/></svg> '}</span>
+      <span class="copy support-ticket-heading"><strong></strong><small class="support-ticket-meta"></small></span>
+      <span class="support-ticket-status status ${done ? 'closed' : 'open'}"></span><svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#chevron-right"/></svg> `;
+    row.querySelector('strong').textContent = payment ? ticket.subcategory || 'Payments'
+      : 'Order ' + (ticket.subcategory || 'support').toLowerCase();
+    row.querySelector('.status').textContent = state.replace(/[_-]/g, ' ');
+    row.querySelector('small').textContent = [
+      ticket.orderId ? 'Order #' + ticket.orderId : ticket.category || 'General inquiry',
       formatDateTime(ticket.createdAt)
     ].filter(Boolean).join(' · ');
-    row.append(heading, meta);
     list.append(row);
   });
+  filterHelp();
+  handleOrderHelp(tickets);
+}
+
+// Opening help from an order never submits a form or bypasses account checks.
+let pendingOrder = new URLSearchParams(location.hash.slice(1)).get('order');
+function handleOrderHelp(tickets) {
+  if (!pendingOrder) return;
+  const id = pendingOrder;
+  pendingOrder = null;
+  const existing = tickets.find(t => String(t.orderId) === id && String(t.status).toLowerCase() === 'open');
+  if (existing) {
+    openTicketModal(existing.id);
+  } else {
+    openCreatePanel('Orders');
+    if (document.getElementById('createPanel').open) {
+      document.getElementById('orderIdInput').value = id;
+      document.getElementById('subCategoryBtn').focus();
+    }
+  }
 }
 
 function getTicketById(ticketId) {
@@ -1338,13 +1269,18 @@ function openTicketModal(ticketId) {
   const ticket = getTicketById(ticketId);
   if (!ticket) return;
   activeTicketDoc = ticketId;
+  lastOpenedTicket = ticketId;
+  document.querySelectorAll('#ticketList .ticket-row').forEach(row => {
+    row.toggleAttribute('data-last-opened', row.dataset.ticket === ticketId);
+  });
   hideNotice('replyNotice');
   renderTicketModal(ticket);
   if (typeof unsubscribeActiveTicket === 'function') unsubscribeActiveTicket();
   const modal = document.getElementById('ticketModal');
   const shell = modal.querySelector('.ticket-modal-shell');
   modal.classList.remove('hidden');
-  modal.style.display = 'block';
+  if (!modal.open) modal.showModal();
+  document.getElementById('ticketMessages').textContent = 'Loading messages…';
   if (shell) {
     shell.classList.remove('ticket-push-out');
     shell.classList.add('ticket-push-in');
@@ -1363,30 +1299,31 @@ function closeTicketModal() {
     unsubscribeActiveTicket = null;
   }
   const modal = document.getElementById('ticketModal');
-  const shell = modal.querySelector('.ticket-modal-shell');
-  // Page scroll unlocks right away so the list is ready behind the sliding chat
   document.body.style.overflow = '';
   document.body.classList.remove('ticket-open');
-  if (shell) {
-    shell.classList.remove('ticket-push-in');
-    shell.classList.add('ticket-push-out');
-  }
-  setTimeout(() => {
-    modal.classList.add('hidden');
-    modal.style.display = 'none';
-  }, 200);
+  modal.close();
+  modal.classList.add('hidden');
+  const row = document.getElementById('ticketList').querySelector('[data-last-opened]');
+  if (row && !row.hidden) row.focus({preventScroll:true});
 }
 
+document.getElementById('ticketModal').addEventListener('cancel', event => {
+  event.preventDefault();
+  closeTicketModal();
+});
+
 function renderTicketModal(ticket) {
-  document.getElementById('modalTitle').textContent = `${ticket.category || 'Orders'} - ${ticket.subcategory || 'Refill'}`;
-  document.getElementById('modalOrderId').textContent = `Order ID: ${ticket.orderId || 'GENERAL'}`;
+  document.getElementById('modalTitle').textContent = ticket.category === 'Orders'
+    ? 'Order ' + (ticket.subcategory || 'support').toLowerCase()
+    : ticket.subcategory || ticket.category || 'Support';
+  document.getElementById('modalOrderId').textContent = ticket.orderId ? 'Order #' + ticket.orderId : ticket.category || 'General inquiry';
 
   const status = String(ticket.status || 'open').toLowerCase();
   const badge = document.getElementById('modalStatusBadge');
   badge.textContent = status;
   const isDone = status === 'closed' || status === 'resolved';
-  badge.className = 'rounded-full px-3 py-1 text-[11px] font-black uppercase tracking-[0.08em] ' + (isDone ? 'bg-emerald-500/12 text-emerald-300' : 'bg-sky-500/12 text-sky-400');
-
+  badge.className = 'status ' + (isDone ? 'closed' : 'open');
+  document.getElementById('closedNote').hidden = !isDone;
   const isClosed = isDone;
   document.getElementById('closeTicketAction').classList.toggle('hidden', isClosed);
   const composeArea = document.getElementById('messageComposeArea');
@@ -1773,23 +1710,6 @@ onAuthStateChanged(auth, user => {
   </div>
 </div>
 <style>
-.support-ticket-row {
-  width: 100%;
-  padding: 12px 16px;
-  text-align: left;
-  border-radius: 12px;
-}
-.support-ticket-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 16px;
-  flex-wrap: wrap;
-}
-.support-ticket-heading strong { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
-.support-ticket-status { color: #adc5ea; font-size: 12px; text-transform: capitalize; }
-.support-ticket-meta { display: block; margin-top: 4px; color: #aebbd0; font-size: 12px; overflow-wrap: anywhere; }
-.support-ticket-row:focus-visible { outline: 2px solid #8ab8ff; outline-offset: 2px; }
 :is(#sideMenu, .desktop-sidebar) :is(a, button) > div[style*="width:25px"] {
   color: #fff;
 }
@@ -1814,16 +1734,6 @@ onAuthStateChanged(auth, user => {
 body { background-image: none !important; }
 .ticket-modal-messages { background-image: none !important; }
 .desktop-sidebar, .desktop-sidebar > div:first-child { background: #0b1220 !important; box-shadow: none !important; }
-/* Help and errors right under their field */
-.field-help { margin-top: 6px; color: #94a3b8; font-size: 12px; }
-.field-error { margin-top: 6px; color: #fca5a5; font-size: 12px; font-weight: 500; }
-[aria-invalid="true"] { border-color: rgba(248,113,113,0.7) !important; }
-/* Plain primary buttons: no gradient, shadow or bounce */
-#submitTicketBtn, #messageComposeArea button { transition: background-color .15s ease !important; transform: none !important; }
-#submitTicketBtn:hover, #messageComposeArea button:hover { background: #1d4ed8 !important; }
-#submitTicketBtn:disabled { opacity: .6; cursor: default; }
-/* Closing a ticket is final: shown apart from the back arrow, in red */
-#closeTicketAction { color: #fca5a5 !important; border-color: rgba(248,113,113,0.35) !important; }
 /* While a conversation is open the bottom tabs would cover the reply box */
 body.ticket-open .bnav { display: none !important; }
 </style>

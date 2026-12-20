@@ -269,124 +269,17 @@ button:focus-visible, input:focus-visible, a:focus-visible, select:focus-visible
   }
 }
 
-/* ── ORDERS PAGE THEME: Zinc + White CTA ── */
-:root {
-  --o-card: #18181b;
-  --o-inner: #111113;
-  --o-border: #2a2a2f;
-  --o-accent: #4f8cff;
-  --o-text: #f4f4f5;
-  --o-muted: #a1a1aa;
-}
-/* filter, search, cards, skeletons */
-#filterWrapper > button,
-#filterDropdown,
-#searchInput,
-#ordersList [style*="background:#121c33"] {
-  background: var(--o-card) !important;
-  border: 1px solid var(--o-border) !important;
-}
-#filterWrapper > button, #searchInput { border-radius: 10px !important; }
-#filterWrapper > button:hover { border-color: #3a3a42 !important; }
-#searchInput:focus { border-color: #1f6fff !important; box-shadow: 0 0 0 3px rgba(31,111,255,0.25) !important; }
-#searchInput::placeholder { color: #5c5c63 !important; }
-#filterDropdown { border-radius: 12px !important; padding: 6px; box-shadow: 0 16px 40px rgba(0,0,0,0.55) !important; }
-#filterDropdown > div { border-bottom: none !important; border-radius: 8px; color: var(--o-text); }
-#filterDropdown > div:hover { background: var(--o-inner) !important; }
-
-/* order cards */
-#ordersList .order-card {
-  border-radius: 16px !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 1px 2px rgba(0,0,0,0.4), 0 12px 30px rgba(0,0,0,0.35);
-  transition: border-color .2s, transform var(--dur-1, .2s) var(--ease-out, ease) !important;
-}
-#ordersList .order-card:hover { border-color: #3a3a42 !important; }
-#ordersList .order-card > div:first-child { border-bottom-color: var(--o-border) !important; }
-#ordersList .order-card [style*="border-bottom:1px solid rgba(255,255,255,0.04)"] { border-bottom-color: #222226 !important; }
-#ordersList .order-card > div:first-child > div > div:first-child { background: var(--o-inner) !important; border: 1px solid var(--o-border); }
-#ordersList .order-card [style*="color:#2196f3"] { color: var(--o-accent) !important; }
-#ordersList .text-gray-400 { color: var(--o-muted) !important; }
-
-/* typography: calm weights, aligned numbers */
-body { font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; }
-#ordersList .font-black { font-weight: 700 !important; }
-#ordersList .font-bold { font-weight: 600 !important; }
-#ordersList .order-card > div:first-child .font-black { font-size: 15px !important; letter-spacing: -0.01em; }
-#ordersList .text-xs { font-size: 12.5px !important; }
-#filterWrapper .font-bold { font-weight: 600 !important; }
-
-/* status badge: neutral pill, color only in the dot */
-#ordersList [id^="statusBadge-"] {
-  background: var(--o-inner) !important;
-  border: 1px solid var(--o-border) !important;
-  color: #e4e4e7 !important;
-  border-radius: 999px !important;
-  padding: 4px 10px 4px 9px !important;
-  font-size: 12px !important;
-  font-weight: 500 !important;
-  gap: 6px !important;
-}
-#ordersList [id^="statusDot-"] {
-  width: 7px !important;
-  height: 7px !important;
-  box-shadow: none !important;
-  animation: none !important;
-}
-
-/* refill / cancel: quiet secondary buttons */
-#ordersList [id^="refillBtn-"],
-#ordersList [id^="cancelBtn-"] {
-  background: transparent !important;
-  border: 1px solid var(--o-border) !important;
-  color: #d4d4d8 !important;
-  border-radius: 8px !important;
-  padding: 5px 11px !important;
-  font-size: 12px !important;
-  font-weight: 500 !important;
-  transition: background .15s, border-color .15s, color .15s !important;
-}
-#ordersList [id^="refillBtn-"] .material-symbols-outlined,
-#ordersList [id^="cancelBtn-"] .material-symbols-outlined { color: var(--o-muted) !important; font-size: 15px !important; transition: color .15s; }
-#ordersList [id^="refillBtn-"]:hover { background: #1c1c20 !important; border-color: #3a3a42 !important; color: #fff !important; }
-#ordersList [id^="refillBtn-"]:hover .material-symbols-outlined { color: #fff !important; }
-#ordersList [id^="cancelBtn-"]:hover { background: rgba(239,68,68,0.06) !important; border-color: rgba(239,68,68,0.35) !important; color: #f87171 !important; }
-#ordersList [id^="cancelBtn-"]:hover .material-symbols-outlined { color: #f87171 !important; }
-#ordersList [id^="refillBtn-"]:disabled, #ordersList [id^="cancelBtn-"]:disabled { opacity: .6; cursor: wait; }
-
-/* 3-dot action menu */
-.action-menu { background: var(--o-card) !important; border-color: var(--o-border) !important; }
-.action-menu button:hover { background: var(--o-inner) !important; }
 </style>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(r=>{r.forEach(reg=>reg.unregister())})}</script>
   <style>html,body{overflow-x:hidden !important;max-width:100vw;overflow-y:auto !important;-webkit-overflow-scrolling:touch !important;}body{opacity:0;transition:opacity .18s ease;}</style>
 <link rel="stylesheet" href="/assets/sidebar-theme.css">
 <link rel="stylesheet" href="/assets/bottom-tabs.css?v=3">
-<style>
-.order-summary { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-#ordersList .order-summary > div { display:grid; gap:4px; border:0 !important; padding:0 !important; }
-.order-disclosure summary { min-height:40px; padding:10px 0; color:#a8c9ff; font-size:13px; cursor:pointer; }
-.order-disclosure summary:focus-visible { outline:2px solid #8ab8ff; outline-offset:2px; }
-</style>
-<style>
-.order-details-close,
-.order-disclosure[open] .order-details-open { display: none; }
-.order-disclosure[open] .order-details-close { display: inline; }
-
-@supports (interpolate-size: allow-keywords) and selector(::details-content) {
-  @media (prefers-reduced-motion: no-preference) {
-    .order-disclosure::details-content {
-      interpolate-size: allow-keywords;
-      block-size: 0;
-      overflow: clip;
-      transition: block-size 220ms ease, content-visibility 220ms allow-discrete;
-    }
-    .order-disclosure[open]::details-content { block-size: auto; }
-  }
-}
-</style>
+<link rel="stylesheet" href="/assets/portal/customer.css">
+<link rel="stylesheet" href="/orders/orders.css">
+<script defer src="/assets/portal/customer.js"></script>
 </head>
 
-<body class="bg-[#0b1220] text-white min-h-screen">
+<body class="customer orders-page bg-[#0b1220] text-white min-h-screen">
 
 <aside class="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-[250px] lg:flex-col lg:overflow-hidden lg:border-r lg:border-white/10 desktop-sidebar"
   style="background:linear-gradient(180deg,#0a1628 0%,#0e1f3d 50%,#0a1628 100%);">
@@ -470,52 +363,49 @@ body { font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; }
 
 <span id="walletBalanceTop" class="hidden"></span>
 
-<div class="lg:pl-[250px]">
+<div class="portal">
+<div class="glow" aria-hidden="true"><div class="flow"><svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 172" fill="none" stroke="#E87938" opacity=".5">
+  <defs>
+    <path id="curve" d="M-4 108 C130 52 168 225 410 8"/>
+    <g id="band">
+      <use href="#curve"/><use href="#curve" y="5"/><use href="#curve" y="10"/><use href="#curve" y="15"/>
+    </g>
+  </defs>
+  <use href="#band"/><use href="#band" y="20"/><use href="#band" y="40"/><use href="#band" y="60"/>
+</svg>
+<svg class="back" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 172" fill="none" stroke="#E87938" opacity=".5">
+  <defs>
+    <path id="curve2" d="M-4 108 C130 52 168 225 410 8"/>
+    <g id="band2">
+      <use href="#curve2"/><use href="#curve2" y="5"/><use href="#curve2" y="10"/><use href="#curve2" y="15"/>
+    </g>
+  </defs>
+  <use href="#band2"/><use href="#band2" y="20"/><use href="#band2" y="40"/><use href="#band2" y="60"/>
+</svg>
+</div></div>
+<main class="portal-main">
+  <div class="hero"><h1>Track your<br><b>orders</b></h1>
+<button type="button" class="art" aria-label="Pause animation" title="Pause animation"><span class="set"><img src="/assets/portal/box.svg" alt=""><span class="seal"><svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#check"/></svg> </span></span></button></div>
+  <div class="pill" role="search"><svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#search"/></svg> <input id="searchInput" oninput="filterOrders()" autocomplete="off" aria-label="Search orders" placeholder="Search by order ID, service or link"><button hidden class="clear" aria-label="Clear search"><svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#x"/></svg> </button></div>
 
-<!-- MAIN CONTENT -->
-<div class="w-full px-4 py-4 pb-[120px] lg:px-8 lg:py-8">
-
-  <!-- Filter Dropdown -->
-  <div class="relative mb-3" id="filterWrapper">
-    <button onclick="toggleFilter()"
-      class="w-full flex items-center justify-between px-4 py-3.5 rounded-xl font-bold text-sm"
-      style="background:#121c33; border:1px solid rgba(255,255,255,0.08);">
-      <div class="flex items-center gap-2">
-        <div id="filterDot" class="w-2 h-2 rounded-full bg-gray-400"></div>
-        <span id="filterLabel">All Orders</span>
-      </div>
-      <span id="filterArrow" class="material-symbols-outlined text-gray-400 transition-transform duration-300" style="font-size:20px">expand_more</span>
-    </button>
-    <div id="filterDropdown" class="hidden absolute left-0 right-0 top-full mt-1 rounded-xl overflow-hidden z-50 shadow-2xl"
-         style="background:#121c33; border:1px solid rgba(255,255,255,0.08);">
-      <div onclick="setFilter('all','All Orders','bg-gray-400')" class="flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-white/5 text-sm font-semibold border-b border-white/5">
-        <div class="w-2 h-2 rounded-full bg-gray-400"></div> All Orders
-      </div>
-      <div onclick="setFilter('Pending','Pending','bg-orange-400')" class="flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-white/5 text-sm font-semibold border-b border-white/5">
-        <div class="w-2 h-2 rounded-full bg-orange-400"></div> Pending
-      </div>
-      <div onclick="setFilter('Processing','Processing','bg-blue-400')" class="flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-white/5 text-sm font-semibold border-b border-white/5">
-        <div class="w-2 h-2 rounded-full bg-blue-400"></div> Processing
-      </div>
-      <div onclick="setFilter('Completed','Completed','bg-green-400')" class="flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-white/5 text-sm font-semibold border-b border-white/5">
-        <div class="w-2 h-2 rounded-full bg-green-400"></div> Completed
-      </div>
-      <div onclick="setFilter('Cancelled','Cancelled','bg-red-400')" class="flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-white/5 text-sm font-semibold">
-        <div class="w-2 h-2 rounded-full bg-red-400"></div> Cancelled
+  <section class="history" aria-labelledby="historyHeading">
+    <div class="between">
+      <h2 id="historyHeading">Order history</h2>
+      <div id="filterWrapper">
+        <button type="button" id="filter" onclick="toggleFilter()" aria-controls="filterDropdown" aria-expanded="false">
+          <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#sliders-horizontal"/></svg>
+          <span id="filterDot" hidden></span><span id="filterLabel">All Orders</span>
+          <span id="filterArrow"><svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#chevron-down"/></svg> </span>
+        </button>
+        <div id="filterDropdown" class="hidden">
+        <button type="button" onclick="setFilter('all','All Orders','bg-gray-400')">All Orders</button>
+        <button type="button" onclick="setFilter('Pending','Pending','bg-orange-400')">Pending</button>
+        <button type="button" onclick="setFilter('Processing','Processing','bg-blue-400')">Processing</button>
+        <button type="button" onclick="setFilter('Completed','Completed','bg-green-400')">Completed</button>
+        <button type="button" onclick="setFilter('Cancelled','Cancelled','bg-red-400')">Cancelled</button>
+        </div>
       </div>
     </div>
-  </div>
-
-  <!-- Search -->
-  <label for="searchInput" class="block text-sm text-slate-300 mb-2">Search orders</label>
-<div class="relative mb-4">
-    <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-gray-500" style="font-size:18px">search</span>
-    <input type="text" id="searchInput" placeholder="Order ID, service or link"
-      oninput="filterOrders()"
-      class="w-full pl-10 pr-4 py-3 rounded-xl text-white text-sm outline-none placeholder-gray-500"
-      style="background:#121c33; border:1px solid rgba(255,255,255,0.08);"/>
-  </div>
-
   <!-- Orders List -->
   <div id="ordersList">
     <div class="flex flex-col items-center justify-center py-16 text-gray-500">
@@ -524,28 +414,29 @@ body { font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; }
     </div>
   </div>
 
+  </section>
+</main>
 </div>
-</div><!-- end lg:pl-72 -->
 
 <!-- BOTTOM NAV -->
-<div class="bnav">
+<div class="bnav" role="navigation" aria-label="Main">
   <button onclick="openMenu()" class="bnav-item">
-    <span class="material-symbols-outlined bnav-icon">grid_view</span>
+    <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#menu"/></svg>
     <span class="bnav-label">Menu</span>
   </button>
   <a href="/orders" class="bnav-item active" aria-current="page">
-    <span class="material-symbols-outlined bnav-icon">receipt_long</span>
+    <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#receipt-text"/></svg>
     <span class="bnav-label">Orders</span>
   </a>
   <a href="/dashboard" class="bnav-fab" aria-label="New Order">
-    <span class="material-symbols-outlined" style="font-size:28px;color:#fff;display:block;line-height:1;">add</span>
+    <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#plus"/></svg>
   </a>
   <a href="/support" class="bnav-item">
-    <span class="material-symbols-outlined bnav-icon">headset_mic</span>
+    <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#headset"/></svg>
     <span class="bnav-label">Support</span>
   </a>
   <button onclick="openAccountPopup()" class="bnav-item">
-    <span class="material-symbols-outlined bnav-icon">person</span>
+    <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#user-round"/></svg>
     <span class="bnav-label">Account</span>
   </button>
 </div>
@@ -883,6 +774,7 @@ async function fetchAndUpdateOrder(apiOrderId, eid, docId, provider) {
     const remainsNum = (data.remains !== undefined && data.remains !== null && data.remains !== '') ? Number(data.remains) : NaN;
     const remainsEl = document.getElementById('remains-' + eid);
     if (remainsEl && !isNaN(remainsNum)) remainsEl.textContent = remainsNum.toLocaleString();
+    if (cardEl?.querySelector('dialog[open]')) refreshOrderDetails(cardEl);
 
     // Update in-memory array so filter/re-renders retain the new status immediately
     if (Array.isArray(_allOrders)) {
@@ -1090,6 +982,7 @@ function toggleFilter() {
   const dd = document.getElementById('filterDropdown');
   const arr = document.getElementById('filterArrow');
   const isOpen = !dd.classList.contains('hidden');
+  document.getElementById('filter').setAttribute('aria-expanded', String(!isOpen));
   if (isOpen) {
     dd.classList.add('hidden');
     arr.style.transform = 'rotate(0deg)';
@@ -1101,10 +994,12 @@ function toggleFilter() {
 }
 function setFilter(status, label, dotClass) {
   _currentFilter = status;
+  document.getElementById('filter').focus();
   document.getElementById('filterLabel').textContent = label;
   const dot = document.getElementById('filterDot');
   dot.className = 'w-2 h-2 rounded-full ' + dotClass;
   document.getElementById('filterDropdown').classList.add('hidden');
+  document.getElementById('filter').setAttribute('aria-expanded', 'false');
   document.getElementById('filterArrow').style.transform = 'rotate(0deg)';
   filterOrders();
 }
@@ -1112,14 +1007,22 @@ document.addEventListener('click', e => {
   const fw = document.getElementById('filterWrapper');
   if(fw && !fw.contains(e.target)) {
     document.getElementById('filterDropdown').classList.add('hidden');
+    document.getElementById('filter').setAttribute('aria-expanded', 'false');
     document.getElementById('filterArrow').style.transform = 'rotate(0deg)';
+  }
+});
+
+document.getElementById('filterWrapper').addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !document.getElementById('filterDropdown').classList.contains('hidden')) {
+    toggleFilter();
+    document.getElementById('filter').focus();
   }
 });
 
 function showMoreOrders() { window._ordersShown = (window._ordersShown || 50) + 50; filterOrders(); }
 
 function filterOrders() {
-  const q = (document.getElementById('searchInput').value || '').toLowerCase();
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
   // A new filter or search starts again from the newest 50; a live update keeps what is already shown
   const _key = _currentFilter + '|' + q;
   if (window._ordersKey !== _key) { window._ordersKey = _key; window._ordersShown = 50; }
@@ -1129,11 +1032,12 @@ function filterOrders() {
   }
   if(q) {
     filtered = filtered.filter(o =>
-      (o.orderId||'').toLowerCase().includes(q) ||
+      String(o.orderId || '').toLowerCase().includes(q.replace(/^#/, '')) ||
       (o.serviceName||'').toLowerCase().includes(q) ||
       (o.link||'').toLowerCase().includes(q)
     );
   }
+  document.querySelector('.pill .clear').hidden = !q;
   renderOrders(filtered);
 }
 
@@ -1156,11 +1060,42 @@ function getStatusDot(status) {
   return '#c9a227';
 }
 
+function orderText(value) {
+  return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function orderIcon(service) {
+  const platform = String(service).match(/instagram|youtube|tiktok|facebook/i);
+  return platform
+    ? `<img alt="" width="25" height="25" src="/assets/portal/${platform[0].toLowerCase()}.svg">`
+    : '<span class="material-symbols-outlined" aria-hidden="true">package_2</span>';
+}
+
+// Use reported counts only. Unknown or inconsistent counts have no progress bar.
+function refreshOrderDetails(card) {
+  const dialog = card.querySelector('dialog');
+  const badge = card.querySelector('[id^="statusBadge-"]');
+  const copy = dialog.querySelector('.detail-status');
+  copy.className = 'detail-status ' + badge.className;
+  copy.textContent = badge.textContent.trim();
+  const value = dialog.querySelector('[id^="remains-"]').textContent.trim();
+  const total = Number(dialog.dataset.total);
+  const left = Number(value.replace(/,/g, ''));
+  const meter = dialog.querySelector('progress');
+  meter.parentElement.hidden = !(value && Number.isFinite(total) && total > 0 && left >= 0 && left <= total);
+  if (!meter.parentElement.hidden) {
+    meter.max = total;
+    meter.value = total - left;
+    dialog.querySelector('output').textContent = (total - left).toLocaleString() + ' of ' + total.toLocaleString();
+  }
+}
+
 function renderOrders(orders) {
   const list = document.getElementById('ordersList');
   const search = document.getElementById('searchInput');
   const searching = Boolean(search.value.trim());
-  const expandedOrders = new Set(Array.from(list.querySelectorAll('details[open][data-details-id]'), detail => detail.dataset.detailsId));
+  const expanded = list.querySelector('dialog[open]')?.dataset.detailsId;
   if(!orders || orders.length === 0) {
     list.innerHTML = `
       <div class="flex flex-col items-center justify-center py-16 text-gray-500 empty-fade-in">
@@ -1178,135 +1113,114 @@ function renderOrders(orders) {
   const shownCount = window._ordersShown || 50;
   const hiddenCount = Math.max(0, orders.length - shownCount);
   list.innerHTML = orders.slice(0, shownCount).map((o, idx) => {
-    const eid = o.docId || o.orderId || Math.random().toString(36).slice(2);
+    const eid = orderText(o.docId || o.orderId || Math.random().toString(36).slice(2));
+    const title = `<span class="platform">${orderIcon(o.serviceName)}</span>
+      <div class="service"><h3>${orderText(o.serviceName || '—')}</h3>
+      <p class="ident">#${orderText(o.orderId || '—')}</p></div>`;
+    const link = orderText(o.link || '—');
+    const quantity = orderText((o.quantity || 0).toLocaleString());
+    const total = o.isDrip ? o.totalQuantity : o.quantity;
+    const price = '₹' + Number(o.price || 0).toFixed(2);
+    const date = orderText(o.createdAtReadable || '—');
     return `
-    <div class="order-card motion-card-stagger rounded-2xl mb-3 overflow-hidden"
-         style="--i: ${idx}; background:#121c33; border:1px solid rgba(255,255,255,0.06);"
-         data-order-id="${o.apiOrderId || ''}"
-         data-eid="${eid}"
-         data-doc-id="${o.docId || ''}"
-         data-provider="${o.provider || ''}"
-         data-start-count="${o.start_count || ''}"
-         data-quantity="${o.quantity || o.totalQuantity || 0}"
-         data-link="${o.link || ''}"
-         data-status="${o.status || 'Pending'}">
-
-      <!-- Order Header -->
-      <div class="flex items-center justify-between gap-3 px-4 py-3"
-           style="border-bottom:1px solid rgba(255,255,255,0.06);">
-        <div class="min-w-0 flex-1">
-          <h3 class="text-sm font-semibold text-white break-words">${String(o.serviceName || '—').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</h3>
-          <p class="mt-1 text-xs text-slate-400">Order #${o.orderId || '—'}</p>
-        </div>
-        <span id="statusBadge-${eid}" class="px-2.5 py-1 rounded-md text-xs font-semibold status-badge-transition ${getStatusClass(o.status)}"
-              style="display:flex;align-items:center;gap:4px;letter-spacing:.01em;">
-          <span id="statusDot-${eid}" style="width:5px;height:5px;border-radius:50%;background:${getStatusDot(o.status)};display:inline-block;flex-shrink:0"></span>
-          <span id="statusText-${eid}">${o.status || 'Pending'}</span>
+    <article class="order-card motion-card-stagger" style="--i:${idx}"
+         data-order-id="${orderText(o.apiOrderId)}" data-eid="${eid}"
+         data-doc-id="${orderText(o.docId)}" data-provider="${orderText(o.provider)}"
+         data-start-count="${orderText(o.start_count || '')}"
+         data-quantity="${orderText(o.quantity || o.totalQuantity || 0)}"
+         data-link="${orderText(o.link)}" data-status="${orderText(o.status || 'Pending')}">
+      <div class="cardhead">${title}<span class="price">${price}</span></div>
+      <div class="data">
+        <span>Qty <b>${quantity}${o.isDrip ? ' / run (' + orderText(o.runs) + ' runs)' : ''}</b></span>
+        <span class="date"><svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#calendar-days"/></svg>  ${date}</span>
+      </div>
+      <div class="tools">
+        <span id="statusBadge-${eid}" class="status-badge-transition ${getStatusClass(o.status)}">
+          <span id="statusDot-${eid}"></span><span id="statusText-${eid}">${orderText(o.status || 'Pending')}</span>
         </span>
+        <button type="button" class="detail" aria-haspopup="dialog" aria-label="View details for order ${orderText(o.orderId)}">View details <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#chevron-right"/></svg> </button>
       </div>
-
-      <div class="px-4 py-3 space-y-3">
-        <div class="order-summary">
-          <div class="flex items-center justify-between"
-             style="border-bottom:1px solid rgba(255,255,255,0.04);padding-bottom:8px;">
-          <span class="text-gray-400 text-xs">Price:</span>
-          <span class="font-black text-sm" style="color:#2196f3">₹${(o.price||0).toFixed(2)}</span>
+      <dialog class="order-disclosure" aria-label="Order details" data-details-id="${eid}" data-total="${orderText(total)}">
+        <div class="between"><h2>Order details</h2><button type="button" class="dismiss" aria-label="Close order details"><svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#x"/></svg> </button></div>
+        <div class="sheetTitle">${title}<span class="detail-status"></span></div>
+        <div class="stats">
+          <div><span>Total quantity</span><b>${orderText(total?.toLocaleString() ?? '—')}</b></div>
+          <div><span>Price</span><b>${price}</b></div>
         </div>
-
-        <div class="flex items-center justify-between"
-             style="border-bottom:1px solid rgba(255,255,255,0.04);padding-bottom:8px;">
-          <span class="text-gray-400 text-xs">Quantity:</span>
-          <span class="text-white text-xs font-semibold">${o.isDrip ? `${(o.quantity||0).toLocaleString()} / run (${o.runs} runs)` : (o.quantity||0).toLocaleString()}</span>
+        <div hidden>
+          <div class="progressLabel">Delivered <output></output></div>
+          <progress id="progressBar-${eid}" aria-label="Delivered"></progress>
         </div>
-        
-        </div>
-        <details class="order-disclosure" data-details-id="${eid}" ${expandedOrders.has(eid) ? 'open' : ''}>
-          <summary><span class="order-details-open">View details</span><span class="order-details-close">Show less</span></summary>
-          <div class="space-y-2 pt-3">
-          <div class="flex items-center justify-between"
-             style="border-bottom:1px solid rgba(255,255,255,0.04);padding-bottom:8px;">
-          <span class="text-gray-400 text-xs">Link:</span>
-          <a href="${o.link}" target="_blank" rel="noopener noreferrer"
-             class="text-xs font-semibold break-all text-right"
-             style="color:#2196f3">${o.link || '—'}</a>
-        </div>
-
-        
-          ${o.isDrip ? `
-        <div class="flex items-center justify-between"
-             style="border-bottom:1px solid rgba(255,255,255,0.04);padding-bottom:8px;">
-          <span class="text-gray-400 text-xs">Total Quantity:</span>
-          <span class="text-white text-xs font-semibold">${(o.totalQuantity||0).toLocaleString()}</span>
-        </div>
-        <div class="flex items-center justify-between"
-             style="border-bottom:1px solid rgba(255,255,255,0.04);padding-bottom:8px;">
-          <span class="text-gray-400 text-xs">Interval:</span>
-          <span class="text-white text-xs font-semibold">${o.interval} min</span>
-        </div>
-        ` : ''}
-
-        <div class="flex items-center justify-between"
-             style="border-bottom:1px solid rgba(255,255,255,0.04);padding-bottom:8px;">
-          <span class="text-gray-400 text-xs flex items-center gap-1.5">
-            <span style="width:6px;height:6px;border-radius:50%;background:#f59e0b;display:inline-block"></span>
-            Start Count:
-          </span>
-          <span id="startCount-${eid}" class="text-xs font-bold text-amber-400">${(o.start_count !== undefined && o.start_count !== null && o.start_count !== '') ? o.start_count : '—'}</span>
-        </div>
-
-        <div class="flex items-center justify-between"
-             style="border-bottom:1px solid rgba(255,255,255,0.04);padding-bottom:8px;">
-          <span class="text-gray-400 text-xs flex items-center gap-1.5">
-            <span style="width:6px;height:6px;border-radius:50%;background:#34d399;display:inline-block"></span>
-            Remaining:
-          </span>
-          <span id="remains-${eid}" class="text-xs font-bold text-emerald-400">${(o.remains !== undefined && o.remains !== null && o.remains !== '' && !isNaN(o.remains)) ? Number(o.remains).toLocaleString() : '—'}</span>
-        </div>
-
-        
+        <dl class="kv">
+          <div><dt>Ordered</dt><dd>${date}</dd></div>
+          <div><dt>Link</dt><dd>${/^https?:\/\//i.test(o.link) ? `<a class="url" href="${link}" target="_blank" rel="noopener noreferrer">${link}</a>` : link}</dd></div>
+          ${o.isDrip ? `<div><dt>Per run</dt><dd>${quantity} × ${orderText(o.runs)}</dd></div>
+          <div><dt>Interval</dt><dd>${orderText(o.interval)} min</dd></div>` : ''}
+          <div><dt>Start count</dt><dd id="startCount-${eid}">${orderText(o.start_count ?? '') || '—'}</dd></div>
+          <div><dt>Remaining</dt><dd id="remains-${eid}">${o.remains != null && o.remains !== '' && !isNaN(o.remains) ? Number(o.remains).toLocaleString() : '—'}</dd></div>
+        </dl>
+        <div id="actionWrap-${eid}" class="order-actions">
+          <div id="refillWrap-${eid}" style="display:none">
+            <button id="refillBtn-${eid}" type="button" class="cta">Request refill</button>
           </div>
-        </details>
-        <!-- Bottom row: date + actions -->
-        <div class="flex items-center justify-between pt-1" style="margin-top:4px;">
-          <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-gray-500" style="font-size:14px">calendar_today</span>
-            <span class="text-gray-400 text-xs">${o.createdAtReadable || '—'}</span>
-          </div>
-
-          <!-- Direct Live Action Buttons (Refill & Cancel) — Controlled dynamically by live API status -->
-          <div id="actionWrap-${eid}" style="display:flex;align-items:center;gap:6px;">
-            <div id="refillWrap-${eid}" style="display:none;">
-              <button id="refillBtn-${eid}" onclick="refillOrder('${o.apiOrderId}','${eid}')"
-                      style="display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:8px;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#38bdf8;font-size:11px;font-weight:700;cursor:pointer;transition:all 0.15s ease;"
-                      onmouseover="this.style.background='rgba(56,189,248,0.2)'"
-                      onmouseout="this.style.background='rgba(56,189,248,0.12)'">
-                <span class="material-symbols-outlined" style="font-size:14px;color:#38bdf8">replay</span>
-                Refill
-              </button>
-            </div>
-            <div id="cancelWrap-${eid}" style="display:none;">
-              <button id="cancelBtn-${eid}" onclick="cancelOrder('${o.apiOrderId}','${o.docId}','${eid}')"
-                      style="display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:8px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);color:#f87171;font-size:11px;font-weight:700;cursor:pointer;transition:all 0.15s ease;"
-                      onmouseover="this.style.background='rgba(239,68,68,0.2)'"
-                      onmouseout="this.style.background='rgba(239,68,68,0.12)'">
-                <span class="material-symbols-outlined" style="font-size:14px;color:#f87171">cancel</span>
-                Cancel
-              </button>
-            </div>
+          <div id="cancelWrap-${eid}" style="display:none">
+            <button id="cancelBtn-${eid}" type="button" class="cta">Request cancellation</button>
           </div>
         </div>
-
-      </div>
-
-      <!-- Progress bar -->
-      <div id="progressBar-${eid}" style="height:2px;background:${
-        (o.status||'').toLowerCase()==='completed' ? 'rgba(34,197,94,0.5)' :
-        (o.status||'').toLowerCase()==='processing' ? 'rgba(59,130,246,0.4)' : 'transparent'
-      };"></div>
-    </div>
+        <div class="confirm-action" hidden>
+          <p></p>
+          <button type="button" class="confirm cta">Confirm request</button>
+          <button type="button" class="back">Go back</button>
+        </div>
+        <a class="ask" href="/support/#order=${encodeURIComponent(o.orderId || '')}"><svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#headset"/></svg>  Get help with this order <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#chevron-right"/></svg> </a>
+      </dialog>
+    </article>
 `}).join('') + (hiddenCount > 0
-    ? `<button type="button" onclick="showMoreOrders()" class="w-full py-3 rounded-xl text-sm font-bold text-white mb-3" style="background:#1a1a1d;border:1px solid #2a2a2f;">Show more orders (${hiddenCount} more)</button>`
+    ? `<button type="button" onclick="showMoreOrders()" class="load-more">Show more orders (${hiddenCount} more)</button>`
     : '');
+
+  list.querySelectorAll('.order-card').forEach(card => {
+    const { eid, orderId, docId } = card.dataset;
+    const dialog = card.querySelector('dialog');
+    const trigger = card.querySelector('.detail');
+    const actions = card.querySelector('.order-actions');
+    const confirmation = card.querySelector('.confirm-action');
+    trigger.onclick = () => {
+      actions.hidden = false;
+      confirmation.hidden = true;
+      refreshOrderDetails(card);
+      dialog.showModal();
+    };
+    dialog.querySelector('.dismiss').onclick = () => dialog.close();
+    dialog.onclose = () => { if (trigger.isConnected) trigger.focus({ preventScroll: true }); };
+    if (expanded === eid) trigger.click();
+    function reviewAction(kind, question, send) {
+      const button = document.getElementById(kind + 'Btn-' + eid);
+      button.onclick = () => {
+        actions.hidden = true;
+        confirmation.hidden = false;
+        confirmation.querySelector('p').textContent = question;
+        const back = confirmation.querySelector('.back');
+        back.onclick = () => {
+          confirmation.hidden = true;
+          actions.hidden = false;
+          button.focus();
+        };
+        back.focus();
+        confirmation.querySelector('.confirm').onclick = () => {
+          // The provider can withdraw an action while the sheet is open.
+          if (!window._actionFlags[eid]?.[kind] || button.disabled || button.parentElement.style.display === 'none') {
+            back.click();
+            return;
+          }
+          dialog.close();
+          send();
+        };
+      };
+    }
+    reviewAction('refill', 'Request a refill for this order?', () => refillOrder(orderId, eid));
+    reviewAction('cancel', 'Request cancellation? Your order stays active until the provider confirms.', () => cancelOrder(orderId, docId, eid));
+  });
 
   // Re-show Refill / Cancel buttons the API already allowed (re-render starts them hidden)
   orders.forEach(o => { if (o.docId) applyActionFlags(o.docId); });
