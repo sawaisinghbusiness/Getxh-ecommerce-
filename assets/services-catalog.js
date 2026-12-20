@@ -111,39 +111,6 @@ var CATS=[
 var SVCS={
  "welcome-offer": [
   {
-   "id": 4599,
-   "name": "Instagram Views - All Links",
-   "price": 0.38,
-   "min": 100,
-   "max": 2147483647,
-   "d": [
-    "⏱ Start time: Instant",
-    "🚄 Speed: 300K/Day",
-    "👑 Quality: Worldwide",
-    "📉 Drop: Non Drop",
-    "♻ Refill: No Refill ⚠",
-    "🔗 Works on Reels and Post links",
-    "🔓 Account must be public",
-    "❌ Private accounts not accepted & non-refundable"
-   ]
-  },
-  {
-   "id": 5830,
-   "name": "Instagram reels views (superfast)",
-   "price": 0.11,
-   "min": 100,
-   "max": 100000000,
-   "d": [
-    "⏱ Start time: 0-10 Mins",
-    "🚄 Speed: 20K-50K/Day",
-    "👑 Quality: HQ Real Accounts",
-    "📉 Drop: Non drop",
-    "♻ Refill: No Refill ♻",
-    "🔗 Link Type Example: Profile or Post link",
-    "🔓 Make sure account is PUBLIC"
-   ]
-  },
-  {
    "id": 6194,
    "name": "Cheapest instagram followers",
    "price": 275.64,
