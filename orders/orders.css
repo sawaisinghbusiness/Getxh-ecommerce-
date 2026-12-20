@@ -47,7 +47,7 @@ progress::-webkit-progress-bar{background:#edeae5}progress::-webkit-progress-val
 #ordersList .order-card{position:relative;min-width:0;overflow-wrap:anywhere}
 .order-card .status-badge-transition{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;font-size:11px;font-weight:700;border-radius:20px;background:#f0eee9!important;color:#343539!important;line-height:1.55;max-width:50%;border:0!important}
 .order-card :is(.status-processing,.status-pending,.status-partial){color:#00639f!important;outline:1px solid #289bdd;outline-offset:-1px;background:transparent!important}
-.order-card [id^=statusDot],.detail-status:before{content:"";display:block;flex:none;width:6px;height:6px;background:currentColor!important;border-radius:50%}
+.order-card [id^=statusDot],.detail-status:before{content:"";display:block;flex:none;width:6px;height:6px;background:var(--status-dot,currentColor)!important;border-radius:50%}
 .order-card :is(.status-failed,.status-cancelled){color:#94302a!important}
 .order-card .ask{display:flex;min-height:44px;justify-content:center;align-items:center;font-weight:700;gap:8px;margin-top:14px}
 .order-card .sheetTitle{margin-top:16px}
@@ -68,3 +68,22 @@ progress::-webkit-progress-bar{background:#edeae5}progress::-webkit-progress-val
 .confirm-action p{border-radius:12px;background:var(--wash);padding:14px;margin-top:8px}
 .confirm-action .back{font-weight:700}
 .order-actions .material-symbols-outlined{color:white!important}
+
+.orders-page .pill input:focus{outline:none!important;box-shadow:none!important}
+.orders-page .pill:focus-within{outline:2px solid #0075b5;outline-offset:2px}
+#filter{padding:0 9px;min-height:44px;border:1px solid transparent}
+#filter[aria-expanded=true]{position:relative;z-index:1;border-color:#c7daea;border-bottom-color:white;background:white;border-radius:14px 14px 0 0}
+#filterDropdown{top:calc(100% - 1px);border-radius:16px 0 16px 16px;border-color:#c7daea;transform-origin:top right}
+#filterDropdown button{min-height:44px}
+@media(prefers-reduced-motion:no-preference){
+ #filterDropdown:not(.hidden){animation:expandFilters .21s ease-out}
+ @keyframes expandFilters{from{clip-path:inset(0 0 100% 65% round 12px)}to{clip-path:inset(0)}}
+}
+.status-completed{--status-dot:#109752}
+.status-processing{--status-dot:#eab308}
+.status-pending{--status-dot:#e43c40}
+.status-cancelled{--status-dot:#d22c39}
+.status-partial{--status-dot:#8a60c9}
+.status-failed{--status-dot:#b01d60}
+#ordersList .loading-order{background:#fafafa;border:1px solid #e1e7ed}
+#ordersList .loading-order .skeleton-shimmer-box{background:#e3ebf2!important}
