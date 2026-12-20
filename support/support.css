@@ -1,0 +1,76 @@
+.section{margin-top:27px}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tile{display:flex;flex-direction:column;text-align:left;align-items:flex-start;padding:15px 15px 16px;position:relative;border-radius:19px;background:linear-gradient(115deg,#f8f6f2,#f2efe9);border:1px solid #e5e0da}
+.tile.pay{background:linear-gradient(115deg,#f8f6f2,#f2efe9);border-color:#e5e0da}.tile img{width:40px;height:40px;margin:-2px 0 9px -2px;filter:drop-shadow(0 4px 3px #442d1017)}.tile.pay img{transform:rotate(-7deg)}
+.tile strong{font-size:17px;font-weight:800;letter-spacing:-.03em}.tile small{font-size:12px;line-height:1.5;color:#53565c;margin-top:2px}
+.circle{justify-content:center;border-radius:50%;width:32px;height:32px;background:#ffffffbc;position:absolute;right:13px;top:13px}.circle svg{width:17px;stroke-width:2.2}
+.more{color:var(--action);gap:4px;font-weight:700;font-size:13px}.more svg{width:16px;stroke-width:2.2}
+.tickets{margin-top:17px}.ticket-row{display:flex;align-items:center;width:100%;text-align:left;gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.ticket-row .copy{flex:1;min-width:0}.ticket-row strong,.ticket-row small{display:block;overflow-wrap:anywhere}.ticket-row strong{font-size:14px;font-weight:750;letter-spacing:-.018em}.ticket-row small{color:var(--muted);margin-top:3px;font-size:12px}
+.icon{width:42px;height:42px;background:#f8f6f2;color:#34383e;border-radius:50%;display:grid;place-items:center;flex:none}.icon.money{background:#f8f6f2;color:#34383e}.ticket-row>svg{width:17px;color:#7b7d82;margin-left:-5px}
+.status{color:#993305;font-size:11px;border-radius:20px;background:transparent;padding:4px 9px;gap:5px;font-weight:700}.status.open{outline:1px solid #e7651c;outline-offset:-1px}.status.open:before{content:"";width:6px;height:6px;border-radius:50%;background:#e7651c}
+.closed{background:#f2f1ef;color:#5d6065}
+.faq h2{margin-bottom:6px}summary{display:flex;align-items:center;justify-content:space-between;list-style:none;gap:10px;min-height:54px;padding:14px 0;font-size:14px;font-weight:650;letter-spacing:-.015em}summary::-webkit-details-marker{display:none}summary svg{width:18px;color:var(--muted)}
+details{border-bottom:1px solid var(--rule)}details[open] svg{transform:rotate(180deg)}details p{font-size:13px;line-height:1.65;color:var(--muted);padding-bottom:16px}
+.section:not(.faq){margin-top:19px}
+.tiles{margin-top:11px}
+.more{min-width:68px;justify-content:flex-end}
+.more:after{content:'›';font-size:18px}
+#newTicketBtn{font-size:13px}
+#ticketList .ticket-row{margin:0;border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:0;box-shadow:none;transform:none}
+#ticketList .ticket-row:hover{background:var(--wash)}
+#ticketList>p,#helpEmpty{padding:24px 0;color:var(--muted)}
+.status{display:inline-flex;flex:none;align-items:center;text-transform:capitalize}
+.faq{margin-top:22px}
+.faq a{color:var(--action);font-weight:700;text-decoration:underline}
+.faq details p{max-width:65ch}
+#pageNotice:not(.hidden){margin-top:18px}
+#pageNotice,.field-error,.field-help{border-radius:12px}
+.field-error{font-size:13px;color:#9b301c;padding-top:6px}
+.field-help,#messageLength,#subCategoryHint{color:var(--muted);font-size:12px;margin-top:6px}
+.support-field-label{display:block;color:var(--ink);font-size:14px;font-weight:700;margin-bottom:8px}
+#createPanel :is(.field,.select-btn,textarea),#messageInput{
+  color:var(--ink);font-size:16px;font-weight:500;border-radius:12px;background:#faf9f7;
+  border:1px solid #ddd9d3;line-height:1.5;box-shadow:none;min-height:48px;
+}
+#createPanel :is(.field,.select-btn,textarea)[aria-invalid=true]{border-color:#a62611}
+#createPanel :is(.field,textarea)::placeholder,#messageInput::placeholder{color:#656568}
+#createPanel .select-btn span{color:var(--ink)}
+#createPanel .dropdown-list{background:#fff;box-shadow:0 6px 24px #25160221;border-color:var(--rule);padding:6px}
+#createPanel .dropdown-item{width:100%;background:white;border-radius:9px;color:var(--ink);border:0}
+#createPanel .dropdown-item:is(.selected,:hover){color:var(--action);background:var(--wash)}
+#createPanel .radio-circle{border-color:#837c74}
+#createPanel .selected .radio-circle{border-color:var(--action)}
+#createPanel .radio-dot{background:var(--action)}
+#submitTicketBtn{height:50px;border-radius:12px;font-size:15px}
+#ticketModal{margin:auto;width:min(100%,570px);height:min(90dvh,810px);padding:0;overflow:hidden}
+#ticketModal .ticket-modal-shell{background:#fff;height:100%;color:var(--ink)}
+.ticket-modal-shell>div:first-child{border-bottom:1px solid var(--rule)}
+.ticket-modal-shell>div:last-child{background:#fff;border-top:1px solid var(--rule);padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#ticketModal button[aria-label="Close conversation"]{width:44px;background:var(--wash);color:var(--ink)}
+#modalTitle{color:var(--ink);font-size:17px;font-weight:800}
+#modalOrderId,#ticketMessages .text-slate-400,#ticketMessages .text-slate-300{color:var(--muted)}
+#ticketMessages{background:#f7f4ef;min-height:0;overscroll-behavior:contain;overflow-wrap:anywhere}
+#ticketMessages>div:first-child{background:white;color:var(--muted);border:1px solid var(--rule)}
+#ticketMessages .text-sky-400{color:var(--ink)}
+#ticketMessages .bubble-admin{background:white;border:1px solid var(--rule);color:var(--ink);border-radius:4px 18px 18px}
+#ticketMessages .bubble-user{background:#202226;color:white;border-radius:18px 4px 18px 18px}
+#ticketMessages .bubble-user p:last-child{color:#e3e3e3}
+#ticketMessages .bubble-admin p:last-child{color:var(--muted)}
+#messageComposeArea{margin-bottom:0}
+#messageComposeArea button{background:var(--flame);color:white;border-radius:50%;display:grid;place-items:center}
+#messageInput{min-width:0}
+.chat-end{text-align:center;color:var(--muted)}
+#closeTicketAction{color:#a4341c;font-size:13px;font-weight:650}
+#ticketModal #closedNote{padding:10px 0;display:block}
+@media(max-width:649px){#ticketModal{height:100dvh;max-height:100dvh;border-radius:0}}
+@media(min-width:800px){
+ .portal-main{width:min(100%,1020px)}
+ .help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5%;align-items:start}
+ .tickets{grid-column:2;grid-row:1/3}
+ .faq{grid-column:1}
+ .section{grid-column:1}
+}
+@media(max-width:360px){.ticket-row{gap:6px}.icon{width:32px;height:32px}.tile{padding:12px}.circle{top:9px;right:9px}}
+.faq summary{display:flex;cursor:pointer}
+#createPanel #ticketMessageInput{min-height:94px;padding:12px 14px;resize:vertical}
+#ticketList .ticket-row small{font-size:12px;line-height:1.5}
