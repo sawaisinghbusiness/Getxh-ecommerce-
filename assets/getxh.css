@@ -100,12 +100,38 @@ body :is(.home-drawer,.nav-drawer).open {
   max-height: calc(100dvh - 72px);
   overflow-y: auto;
 }
-body :is(.home-drawer,.nav-drawer).open a { color: var(--gx-paper); }
-body :is(.home-drawer,.nav-drawer).open a:is(:focus-visible,:hover,.active) {
+/* Public drawers share the Home layout, including CTA links on articles. */
+body :is(.home-drawer,.nav-drawer).open {
+  padding: 8px 16px 16px;
+  gap: 0;
+}
+body #navDrawer.open > a {
+  font-variant-emoji: text;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  width: 100%;
+  margin: 0;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent !important;
+  box-shadow: none;
   color: var(--gx-paper);
-  background: var(--gx-rail-active);
-  box-shadow: inset 3px 0 var(--gx-accent);
-  outline-color: var(--gx-accent) !important;
+  font: 700 14px/1.5 var(--gx-font);
+  text-decoration: none;
+  transform: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body #navDrawer.open > a:is(:hover,:active,.active,[aria-current="page"],:focus-visible) {
+  outline: 1px solid var(--gx-accent);
+  outline-offset: -1px;
+}
+body #navDrawer.open > a:focus-visible {
+  outline: 2px solid var(--gx-accent) !important;
+  outline-offset: -2px;
 }
 
 body[data-view] .gx-back, body[data-view] #gx-rewards .gx-back {
