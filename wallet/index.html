@@ -474,6 +474,7 @@
 <link rel="stylesheet" href="/assets/getxh.css">
 <link rel="stylesheet" href="/assets/workspace.css">
 <script defer src="/assets/back-gesture.js"></script>
+<link rel="stylesheet" href="/wallet/feedback.css">
 </head>
 
 <body data-view="wallet" class="text-white min-h-screen">
@@ -983,6 +984,18 @@ let paying = false;
 
 // One click creates one payment. A sleeping server is waited for (and said so), a dropped connection is
 // retried once on its own, and the button stays locked until the payment page has opened.
+function resetPayButton() {
+  const btn = document.getElementById("payBtn");
+  btn.classList.remove("busy", "slow");
+  btn.removeAttribute("aria-label");
+  btn.textContent = "Pay";
+  paying = false;
+  checkPayBtn();
+}
+window.addEventListener("pageshow", event => {
+  if (event.persisted && document.getElementById("payBtn").getAttribute("aria-label") === "Opening…") resetPayButton();
+});
+
 window.startPayment = async function() {
   if (!currentUser || paying) return;
   const policyCb = document.getElementById("policyAcceptCb");
@@ -998,8 +1011,11 @@ window.startPayment = async function() {
 
   paying = true;
   const btn = document.getElementById("payBtn");
-  btn.disabled = true; btn.textContent = "Creating QR…";
-  const slow = setTimeout(() => { btn.textContent = "Starting the server… please wait"; }, 6000);
+  btn.disabled = true;
+  btn.classList.add("busy");
+  btn.setAttribute("aria-label", "Creating QR…");
+  btn.innerHTML = '<span class="paylabel">Pay</span><span class="orbit" aria-hidden="true"><img src="/wallet/gpay.svg" alt=""><img src="/wallet/phone.svg" alt=""></span>';
+  const slow = setTimeout(() => { btn.setAttribute("aria-label", "Starting the server… please wait"); btn.querySelector(".paylabel").textContent = "Starting the server… please wait"; btn.classList.add("slow"); }, 6000);
   let opened = false;
   try {
     let result = null;
@@ -1021,13 +1037,13 @@ window.startPayment = async function() {
     // The QR has its own page: /wallet/pay/?id=… (this tab keeps the link so the QR shows at once)
     try { sessionStorage.setItem("gx_qr_" + data.id, JSON.stringify({ amount: data.amount, upi: data.upi, expiresAt: data.expiresAt })); } catch (_) {}
     opened = true;
-    btn.textContent = "Opening…";
+    btn.setAttribute("aria-label", "Opening…");
     location.href = "/wallet/pay/?id=" + encodeURIComponent(data.id);
   } catch {
     showNotice("Could not connect to the server. Please try again.");
   } finally {
     clearTimeout(slow);
-    if (!opened) { paying = false; btn.textContent = "Pay"; checkPayBtn(); }
+    if (!opened) resetPayButton();
   }
 };
 

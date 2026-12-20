@@ -101,6 +101,7 @@ body {
 .ma-logout:hover { background: rgba(239,68,68,0.06); border-color: rgba(239,68,68,0.35); }
 #maPassMsg { font-size: 13px; margin: -4px 0 12px; }
 </style>
+<link rel="stylesheet" href="/account/account.css">
 </head>
 <body class="text-white min-h-screen">
 
@@ -109,18 +110,23 @@ body {
   <button onclick="window.location.href='/dashboard'" class="ma-back" aria-label="Back">
     <span class="material-symbols-outlined" style="font-size:18px">arrow_back</span>
   </button>
-  <p class="ma-title">My Account</p>
+  <img src="/assets/getxh-logo-nav.webp" alt="GETXH" width="100">
 </div>
 
 <!-- CONTENT -->
 <div class="ma-wrap">
+  <h1 class="ma-title">My Account</h1>
 
   <!-- Profile -->
   <div class="ma-card">
     <div class="ma-profile">
       <div id="maAvatar" class="ma-avatar">U</div>
       <div class="min-w-0">
+        <small>Account name</small>
         <p id="maUsername" class="ma-name">-</p>
+      </div>
+      <div class="ma-address">
+        <small>Registered email</small>
         <p id="maEmailDetail" class="ma-email">-</p>
       </div>
     </div>

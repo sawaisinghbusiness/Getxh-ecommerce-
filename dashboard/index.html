@@ -853,6 +853,9 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
 <script>
 document.getElementById('balanceToggle').addEventListener('click', function () {
   const hidden = this.closest('.welcome-card').classList.toggle('masked');
+  const balance = document.getElementById('userBalance');
+  if (hidden) balance.setAttribute('aria-label', 'Wallet, balance hidden');
+  else balance.removeAttribute('aria-label');
   this.setAttribute('aria-label', hidden ? 'Show balance' : 'Hide balance');
   this.firstElementChild.textContent = hidden ? 'visibility_off' : 'visibility';
   const sound = document.getElementById('balanceSound');
@@ -1329,14 +1332,15 @@ document.getElementById('balanceToggle').addEventListener('click', function () {
 
   <!-- LOGO -->
   <div style="padding:14px 20px 14px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(255,255,255,0.05);">
-    <img src="/GETXH WEB NEW LOGO.png" alt="GETXH" style="height:70px;width:auto;object-fit:contain;"/>
+    <img src="/assets/getxh-logo-nav.webp" alt="GETXH" width="104"/>
+    <button type="button" class="drawer-close" aria-label="Close menu" onclick="closeMenu()">×</button>
   </div>
 
   <!-- MENU ITEMS -->
   <div class="flex-1 overflow-y-auto py-3 px-3">
 
     <!-- New Order -->
-    <button onclick="scrollToNewOrder();closeMenu()"
+    <button aria-current="page" onclick="scrollToNewOrder();closeMenu()"
       class="menu-item w-full flex items-center gap-3 px-4 py-3.5 rounded-xl mb-2 text-left transition-all active:scale-[0.98]"
       style="display:flex;align-items:center;gap:12px;padding:16px;border-radius:12px;margin-bottom:2px;width:100%;text-align:left;background:linear-gradient(135deg,rgba(33,150,243,0.15),rgba(0,188,212,0.1));border:1px solid rgba(33,150,243,0.25);">
       <div style="width:25px;height:25px;min-width:25px;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:linear-gradient(135deg,#2196f3,#00bcd4);">
@@ -2878,13 +2882,15 @@ async function placeFreeOrder() {
     document.getElementById('smService').textContent = (data.serviceName || 'Service') + ' (FREE)';
     document.getElementById('smQty').textContent = Number(data.quantity).toLocaleString();
     document.getElementById('smAmount').textContent = 'FREE';
-    const modal = document.getElementById('successModal');
-    modal.classList.remove('hidden');
-    modal.style.display = 'flex';
-    const box = document.getElementById('successModalBox');
-    box.style.transform = ''; box.style.opacity = '';
-    box.classList.remove('sheet-spring-exit');
-    box.classList.add('sheet-spring-enter');
+    if (!window.printOrderReceipt?.()) {
+      const modal = document.getElementById('successModal');
+      modal.classList.remove('hidden');
+      modal.style.display = 'flex';
+      const box = document.getElementById('successModalBox');
+      box.style.transform = ''; box.style.opacity = '';
+      box.classList.remove('sheet-spring-exit');
+      box.classList.add('sheet-spring-enter');
+    }
 
     document.getElementById('quantityInput').value = '';
     document.getElementById('linkInput').value = '';
@@ -3037,14 +3043,16 @@ async function placeOrder(serviceId) {
       document.getElementById('smService').textContent  = _selSvc ? _selSvc.name.replace(/\|.*/, '').trim() : '—';
       document.getElementById('smQty').textContent      = isDrip ? `${totalQty.toLocaleString()} (${quantity} x ${runs} runs)` : parseInt(quantity).toLocaleString();
       document.getElementById('smAmount').textContent   = '₹' + chargedPrice.toFixed(2);
-      const modal = document.getElementById('successModal');
-      modal.classList.remove('hidden');
-      modal.style.display = 'flex';
-      const box = document.getElementById('successModalBox');
-      box.style.transform = '';
-      box.style.opacity = '';
-      box.classList.remove('sheet-spring-exit');
-      box.classList.add('sheet-spring-enter');
+      if (!window.printOrderReceipt?.()) {
+        const modal = document.getElementById('successModal');
+        modal.classList.remove('hidden');
+        modal.style.display = 'flex';
+        const box = document.getElementById('successModalBox');
+        box.style.transform = '';
+        box.style.opacity = '';
+        box.classList.remove('sheet-spring-exit');
+        box.classList.add('sheet-spring-enter');
+      }
 
       if (orderId) {
         localStorage.setItem('lastOrderId', orderId);
@@ -4449,5 +4457,8 @@ main { padding:20px 12px 110px !important; }
 </style>
 <link rel="stylesheet" href="/dashboard/order-motion.css">
 <link rel="stylesheet" href="/dashboard/dashboard.css">
+<link rel="stylesheet" href="/dashboard/receipt.css">
+<script src="/dashboard/receipt.js"></script>
+<link rel="stylesheet" href="/assets/portal/drawer.css">
 </body>
 </html>

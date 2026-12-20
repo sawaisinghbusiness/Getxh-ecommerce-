@@ -1,0 +1,18 @@
+@font-face{font-family:"Plus Jakarta Sans";src:url(/assets/portal/jakarta.ttf);font-display:swap}
+html,html body{background:#f4f8fc!important;color:#142435;font-family:"Plus Jakarta Sans",sans-serif!important}
+.ma-head{max-width:560px;margin:auto;background:#f4f8fc;justify-content:space-between;border:0;padding-block:4px}
+.ma-back,.ma-card,.ma-input,.ma-logout{background:white;border-color:#d5e1eb;color:#162333}
+.ma-back{width:44px;height:44px;border-radius:12px}
+.ma-title{font-size:27px;color:#142435;margin-bottom:16px}
+.ma-profile{display:grid;grid-template-columns:50px minmax(0,1fr);background:linear-gradient(123deg,#142435,#124976);padding:21px}
+.ma-profile small{font-size:12px;color:#c3dff5}
+.ma-avatar{background:#e7f5ff;color:#105482;border:0;border-radius:17px}
+.ma-name{font-size:21px;overflow-wrap:anywhere}
+.ma-address{grid-column:1/-1;border-top:1px solid #ffffff36;padding-top:13px}
+.ma-email{color:white;font-size:15px;word-break:normal;overflow-wrap:anywhere}
+.ma-h{color:#142435}
+.ma-sub,.ma-label{color:#475569}
+.ma-input{font-size:16px}
+.ma-btn,.ma-btn:hover{color:white;background:linear-gradient(110deg,#0078b7,#0054aa)}
+.ma-logout{color:#ae2734}
+.ma-profile{border-radius:16px}

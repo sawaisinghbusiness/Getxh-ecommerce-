@@ -1,0 +1,24 @@
+#payBtn{transition:height .35s,border-radius .35s,background .35s;height:50px}
+#addFundsSection #payBtn.busy{height:148px!important;min-height:148px!important;background:#edf7ff;border-radius:19px;color:var(--ink);perspective:none}
+#payBtn.busy .paylabel{animation:paymentRoll .29s ease-in both}
+@keyframes paymentRoll{to{transform:rotate(140deg) scale(.1);opacity:0}}
+#payBtn .orbit{inset:0;margin:auto;width:86px;height:86px;border-radius:50%;border:1px solid #93c9ef;transform:none}
+#payBtn.busy .orbit{animation:paymentOrbit 2.25s linear infinite}
+#payBtn .orbit img{width:32px;height:32px;left:26px;top:-16px;padding:5px;background:white;border:1px solid #d5e6f5;animation:paymentOrbit 2.25s linear infinite reverse}
+#payBtn .orbit img+img{top:auto;bottom:-16px;animation-delay:0s}
+#payBtn.busy:before{content:"₹";display:grid;place-items:center;position:absolute;width:45px;height:45px;color:white;font-weight:800;font-size:21px;border-radius:50%;background:var(--gx-action-bg)}
+#payBtn .orbit:before,#payBtn .orbit:after{content:"";position:absolute;top:39px;left:-3px;width:6px;height:6px;border-radius:50%;background:#108bd7}
+#payBtn .orbit:after{left:auto;right:-3px}
+@keyframes paymentOrbit{to{transform:rotate(1turn)}}
+body[data-view=wallet] #addFundsSection .pm-opt[aria-checked]{background:transparent!important;border:1px solid #61aada!important}
+body[data-view=wallet] #addFundsSection .pm-opt[aria-checked=true]{border-color:#006daa!important;outline:1px solid #006daa}
+body[data-view=wallet] #manualVerify #verifyBtn:disabled{background:#dceefa!important;color:#365d77!important;opacity:1}
+body[data-view=wallet] #addFundsSection #payBtn.busy{display:grid;place-items:center;position:relative;background:#edf7ff!important;color:#142435!important;opacity:1}
+#payBtn .orbit,#payBtn .orbit img{position:absolute;border-radius:50%}
+#addFundsSection #payBtn.busy.slow{height:182px!important}
+#payBtn.slow .orbit,#payBtn.slow:before{translate:0 -12px}
+#payBtn.busy.slow .paylabel{position:absolute;bottom:7px;font-size:12px;animation:none}
+@media(prefers-reduced-motion:reduce){
+ #payBtn,#payBtn.busy *{animation:none!important;transition:none}
+ #payBtn.busy:not(.slow) .paylabel{visibility:hidden}
+}
