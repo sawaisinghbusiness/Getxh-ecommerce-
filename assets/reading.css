@@ -7,6 +7,15 @@ a:hover { color: var(--gx-action); }
 .gx-doc summary, .gx-doc aside a { padding: 10px 0; font-size: .9rem; font-weight: 700; }
 .gx-doc aside a { display: block; color: var(--gx-body); text-decoration: none; }
 .gx-doc aside a:hover, .gx-doc h2:target { color: var(--gx-action); }
+@media screen and (forced-colors: none) {
+  @supports (background-clip: text) {
+    .gx-doc h2:target {
+      background-image: var(--gx-heading-gradient);
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
 .wrap, .gx-bio, .gx-status {
   padding: clamp(20px, 4vw, 58px);
   border-radius: 16px;

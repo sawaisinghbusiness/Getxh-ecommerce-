@@ -11,14 +11,14 @@
 [data-view] .nav-link { color: var(--gx-body); font-weight: 700; }
 [data-view] .nav-link.active, [data-view] .nav-link:hover { color: var(--gx-action); background: var(--gx-warm); }
 [data-view] :is(.nav-btn,.order-btn) {
-  background: var(--gx-action) !important;
+  background: var(--gx-action-bg) !important;
   color: var(--gx-paper) !important;
   border-radius: 8px;
   padding: 12px 18px;
   box-shadow: none;
   font-weight: 700;
 }
-[data-view] :is(.nav-btn,.order-btn):hover { background: var(--gx-hover) !important; transform: none; opacity: 1; }
+[data-view] :is(.nav-btn,.order-btn):hover { background: var(--gx-action-bg-hover) !important; transform: none; opacity: 1; }
 [data-view] :is(button,input,.nav-link,.nav-btn,.pg-title,.blog-card,.post-body,.post-title,h1,h2,h3) { font-family: var(--gx-font); }
 [data-view=catalogue] .page, [data-view=guides] .page {
   margin: 30px auto;

@@ -1,14 +1,12 @@
 /* Shared Home palette, including the guide, FAQ and signup panel. */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --action-hover: #943606;
   --paper: #fff;
   --canvas: var(--gx-bg);
   --ink: #1e293b;
   --secondary: #475569;
   --line: #e2e8f0;
   --soft: #e9eff8;
-  --action: #b94308;
   --on-action: var(--paper);
   --link: #2563eb;
   --wave: var(--gx-accent);
@@ -214,7 +212,7 @@ body {
 .login-fields .btn-google:hover { background: var(--canvas); }
 .login-fields #loginBtn {
   color: var(--on-action);
-  background: var(--action);
+  background: var(--gx-action-bg);
   margin-top: 20px;
 }
 #loginBtn:not(:disabled)::after {
@@ -224,7 +222,7 @@ body {
   background: currentColor;
   clip-path: polygon(8% 45%, 73% 45%, 46% 18%, 53% 11%, 92% 50%, 53% 89%, 46% 82%, 73% 55%, 8% 55%);
 }
-#loginBtn:not(:disabled):hover { box-shadow: 0 3px 0 var(--ink); }
+.login-fields #loginBtn:not(:disabled):hover { background: var(--gx-action-bg-hover); box-shadow: 0 3px 0 var(--ink); }
 #loginBtn:disabled { cursor: wait; }
 .login-fields .divider-or {
   display: flex;
@@ -307,7 +305,7 @@ body {
   font-weight: 700;
   letter-spacing: .09em;
   text-transform: uppercase;
-  color: var(--action);
+  color: var(--gx-action);
 }
 .section-title, .cta-title {
   margin: 8px 0;
@@ -327,7 +325,7 @@ body {
   border-radius: 50%;
   width: 40px;
   height: 40px;
-  color: var(--action);
+  color: var(--gx-action);
   background: var(--paper);
 }
 .timeline-icon svg { width: 20px; height: 20px; }
@@ -338,12 +336,12 @@ body {
   line-height: 1.7;
 }
 .timeline-desc a, .footer-bottom a {
-  color: var(--action);
+  color: var(--gx-action);
   font-weight: 700;
   text-underline-offset: 3px;
   transition: color .18s;
 }
-.timeline-desc a:hover, .footer-bottom a:hover { color: var(--action-hover); }
+.timeline-desc a:hover, .footer-bottom a:hover { color: var(--gx-hover); }
 #guide .timeline-item, .review-card, .faq-item, .cta-inner {
   background: var(--paper);
   border: 1px solid var(--line);
@@ -364,7 +362,7 @@ body {
 .verif-badge br { display: none; }
 .verif-icon { width: 16px; height: 16px; }
 .review-stars { gap: 4px; margin: 16px 0 10px; }
-.review-stars svg { width: 15px; height: 15px; fill: var(--action); }
+.review-stars svg { width: 15px; height: 15px; fill: var(--gx-action); }
 
 .faq-list { gap: 12px; }
 .faq-q {
@@ -385,7 +383,7 @@ body {
   cursor: pointer;
   transition: color .18s;
 }
-.faq-q:hover, .faq-icon { color: var(--action); }
+.faq-q:hover, .faq-icon { color: var(--gx-action); }
 .faq-icon { transition: transform .18s; }
 .faq-item.open .faq-icon { transform: rotate(180deg); }
 .faq-a { display: none; padding: 0 20px 20px; }
@@ -408,8 +406,8 @@ body {
   text-decoration: none;
   transition: background-color .18s;
 }
-.cta-btn-primary { background: var(--action); color: var(--paper); }
-.cta-btn-primary:hover { background: var(--action-hover); }
+.cta-btn-primary { background: var(--gx-action-bg); color: var(--paper); }
+.cta-btn-primary:hover { background: var(--gx-action-bg-hover); }
 .cta-btn-secondary { color: var(--ink); border: 1px solid var(--secondary); }
 .cta-btn-secondary:hover { background: var(--canvas); }
 .site-footer { padding-block: 28px calc(28px + env(safe-area-inset-bottom)); }

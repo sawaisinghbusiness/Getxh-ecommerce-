@@ -46,7 +46,7 @@ body[data-view] :is(aside.desktop-sidebar,#sideMenu) > div:nth-child(2) .materia
 body[data-view] .bnav { background: var(--gx-paper); border-color: var(--gx-line); box-shadow: 0 -4px 24px #1e293b0a; }
 body[data-view] .bnav-item { color: var(--gx-body); }
 body[data-view] .bnav-item:is(:hover,.active) { color: var(--gx-action); }
-body[data-view] .bnav-fab { background: var(--gx-action); color: var(--gx-paper); border-color: var(--gx-paper); box-shadow: none; }
+body[data-view] .bnav-fab { background: var(--gx-action-bg); color: var(--gx-paper); border-color: var(--gx-paper); box-shadow: none; }
 .gx-heading { padding: 4px 0 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
 .gx-heading h1, .gx-heading-title { font-size: clamp(25px, 3vw, 34px); line-height: 1.2; font-weight: 700; letter-spacing: -.035em; }
 .gx-heading p { margin: 6px 0 0; color: var(--gx-body); font-size: .9rem; }
@@ -63,8 +63,8 @@ body[data-view] .bnav-fab { background: var(--gx-action); color: var(--gx-paper)
 }
 [data-view] :is(#searchInput,#createPanel input,#createPanel textarea)::placeholder { color: var(--gx-body) !important; }
 [data-view] #ticketList > div { border: 1px solid var(--gx-line); padding: 24px; border-radius: 16px; background: var(--gx-paper); }
-[data-view] :is(#newTicketBtn,#submitTicketBtn) { background: var(--gx-action) !important; color: var(--gx-paper) !important; padding: 12px 18px !important; min-height: 46px; }
-[data-view] :is(#newTicketBtn,#submitTicketBtn):hover { background: var(--gx-hover) !important; }
+[data-view] :is(#newTicketBtn,#submitTicketBtn) { background: var(--gx-action-bg) !important; color: var(--gx-paper) !important; padding: 12px 18px !important; min-height: 46px; }
+[data-view] :is(#newTicketBtn,#submitTicketBtn):hover { background: var(--gx-action-bg-hover) !important; }
 [data-view=orders] .gx-orders-page { max-width: 1100px; margin-inline: auto; }
 [data-view=support] #createPanel :is(label,.field-help,.support-field-label,.text-slate-400,p.text-sm) { color: var(--gx-body) !important; }
 [data-view=support] #createPanel .dropdown-list { color: var(--gx-ink); }
@@ -82,7 +82,8 @@ body[data-view=wallet] #addFundsSection { border-radius: 16px !important; box-sh
 body[data-view=wallet] #addFundsSection .pm-opt[aria-checked=true], body[data-view=wallet] #quickAmounts button.qa-on { background: var(--gx-warm) !important; color: var(--gx-action) !important; border-color: var(--gx-action) !important; }
 body[data-view=wallet] .pm-opt[aria-checked=true] .pm-radio { border-color: var(--gx-action); }
 body[data-view=wallet] .pm-opt[aria-checked=true] .pm-radio::after { background: var(--gx-action); }
-body[data-view=wallet] #addFundsSection .pay-btn:not(:disabled), body[data-view=wallet] #manualVerify .pay-btn:not(:disabled) { background: var(--gx-action) !important; color: var(--gx-paper) !important; border-radius: 8px !important; }
+body[data-view=wallet] :is(#addFundsSection, #manualVerify) .pay-btn:not(:disabled) { background: var(--gx-action-bg) !important; color: var(--gx-paper) !important; border-radius: 8px !important; }
+body[data-view=wallet] :is(#addFundsSection, #manualVerify) .pay-btn:not(:disabled):hover { background: var(--gx-action-bg-hover) !important; }
 body[data-view=wallet] #addFundsSection .pay-btn:disabled { color: var(--gx-body) !important; background: var(--gx-soft) !important; }
 body[data-view=wallet] #addFundsSection :is(.dark-field, #quickAmounts button) { border-color: var(--gx-body) !important; }
 body[data-view=wallet] #addFundsSection input::placeholder { color: var(--gx-body) !important; }
@@ -96,8 +97,8 @@ body[data-view=wallet] #addFundsSection input::placeholder { color: var(--gx-bod
 }
 [data-view=account] :is(.ma-back,.ma-title,.ma-name,.ma-h) { color: var(--gx-ink); }
 [data-view=account] :is(.ma-email,.ma-label,.ma-sub,.ma-input::placeholder) { color: var(--gx-body); }
-[data-view=account] .ma-btn { color: var(--gx-paper); background: var(--gx-action); min-height: 48px; }
-[data-view=account] .ma-btn:hover { background: var(--gx-hover); }
+[data-view=account] .ma-btn { color: var(--gx-paper); background: var(--gx-action-bg); min-height: 48px; }
+[data-view=account] .ma-btn:hover { background: var(--gx-action-bg-hover); }
 [data-view=account] .ma-input { border: 1px solid var(--gx-body); min-height: 48px; box-shadow: none; }
 [data-view=account] .ma-logout { background: var(--gx-paper); color: var(--gx-danger); border-color: var(--gx-line); }
 [data-view=notifications] main { margin: 32px auto; width: min(720px, 100% - 32px); border-radius: 16px; padding: 24px; }
@@ -107,7 +108,8 @@ body[data-view] #gx-rewards :is(header,nav,.steps,.step>span,.top-action,.back-b
 body[data-view] #gx-rewards :is(.page-title,.number,h1,h2,summary,nav button,.muted,.status,label,.step p,.section-heading) { color: var(--gx-body); }
 body[data-view] #gx-rewards :is(h1,h2) { color: var(--gx-ink); }
 body[data-view] #gx-rewards nav [aria-pressed=true] { color: var(--gx-action); border-color: var(--gx-action); }
-body[data-view] #gx-rewards .primary { background: var(--gx-action); color: var(--gx-paper); }
+body[data-view] #gx-rewards .primary { background: var(--gx-action-bg); color: var(--gx-paper); }
+body[data-view] #gx-rewards .primary:not(:disabled):hover { background: var(--gx-action-bg-hover); }
 
 body[data-view] :is(aside.desktop-sidebar,#sideMenu) > div:nth-child(2) > :is(a,button) > div:first-child .material-symbols-outlined {
   color: var(--gx-paper) !important;

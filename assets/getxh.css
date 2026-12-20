@@ -13,6 +13,10 @@
   --gx-line: #ddd9d3;
   --gx-action: #b94308;
   --gx-hover: #943606;
+  /* Keep solid tokens for text, borders, SVG fills and native controls. */
+  --gx-action-bg: var(--gx-action) linear-gradient(115deg, #ef5b00, #d04300 min(24%, 24px), #ae2e02 88%, #982800);
+  --gx-action-bg-hover: var(--gx-hover) linear-gradient(115deg, #d04700, #922500);
+  --gx-heading-gradient: linear-gradient(110deg, #ab3000, #dc4200 46%, #ed5800 97%);
   --gx-link: #1d4ed8;
   --gx-danger: #b91c1c;
   --gx-success: #166534;
@@ -72,13 +76,13 @@ a.gx-logo { font-size: 21px; font-weight: 800; letter-spacing: -.045em; margin-r
   min-height: 48px;
   border: 0;
   border-radius: 8px;
-  background: var(--gx-action);
+  background: var(--gx-action-bg);
   color: var(--gx-paper);
   text-decoration: none;
   font: 700 15px/1.5 var(--gx-font);
   transition: background .18s;
 }
-[data-view] .gx-btn:hover { background: var(--gx-hover); }
+[data-view] .gx-btn:hover { background: var(--gx-action-bg-hover); }
 [data-view] button:disabled { cursor: default; }
 @media (max-width: 720px) {
   .gx-header nav { min-height: 62px; padding: 0 16px; flex-wrap: wrap; gap: 8px; }
