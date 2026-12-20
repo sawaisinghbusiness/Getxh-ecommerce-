@@ -57,14 +57,6 @@
   45%  { transform: scale(1.22); }
   100% { transform: scale(1); }
 }
-@keyframes slidePushIn {
-  from { transform: translateX(100%); }
-  to   { transform: translateX(0); }
-}
-@keyframes slidePushOut {
-  from { transform: translateX(0); }
-  to   { transform: translateX(100%); }
-}
 @keyframes fadeIn {
   from { opacity: 0; }
   to   { opacity: 1; }
@@ -84,14 +76,6 @@
   animation: popNum var(--dur-2) var(--ease-spring) forwards !important;
   display: inline-block;
 }
-
-.ticket-push-in {
-  animation: slidePushIn 250ms var(--ease-spring) forwards !important;
-}
-.ticket-push-out {
-  animation: slidePushOut 200ms cubic-bezier(0.4, 0, 1, 1) forwards !important;
-}
-.ticket-push-in, .ticket-push-out { will-change: transform; }
 
 #submitTicketBtn, #newTicketBtn {
   transition: transform var(--dur-1) var(--ease-out) !important;
@@ -455,6 +439,7 @@ body { font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; }
 <link rel="stylesheet" href="/assets/portal/customer.css">
 <link rel="stylesheet" href="/support/support.css">
 <script defer src="/assets/portal/customer.js"></script>
+<script src="/assets/portal/panels.js"></script>
 </head>
 <body class="customer support-page text-white pb-24 lg:pb-0">
 
@@ -1135,7 +1120,7 @@ function openCreatePanel(category) {
     selectCategory(category || 'Orders');
     if (currentCategory === 'Orders') selectSubCategory('Refill');
   }
-  if (!panel.open) panel.showModal();
+  openPortalPanel(panel, closeCreatePanel, () => openCreatePanel());
   panel.scrollTop = 0;
   updateMessageLength();
 }
@@ -1143,8 +1128,7 @@ function openCreatePanel(category) {
 function closeCreatePanel() {
   const panel = document.getElementById('createPanel');
   panel.querySelectorAll('.open').forEach(node => node.classList.remove('open'));
-  panel.close();
-  panel.classList.add('hidden');
+  closePortalPanel(panel);
 }
 
 function updateMessageLength() {
@@ -1277,16 +1261,9 @@ function openTicketModal(ticketId) {
   renderTicketModal(ticket);
   if (typeof unsubscribeActiveTicket === 'function') unsubscribeActiveTicket();
   const modal = document.getElementById('ticketModal');
-  const shell = modal.querySelector('.ticket-modal-shell');
   modal.classList.remove('hidden');
-  if (!modal.open) modal.showModal();
   document.getElementById('ticketMessages').textContent = 'Loading messages…';
-  if (shell) {
-    shell.classList.remove('ticket-push-out');
-    shell.classList.add('ticket-push-in');
-  }
-  document.body.style.overflow = 'hidden';
-  document.body.classList.add('ticket-open');
+  openPortalPanel(modal, closeTicketModal, () => openTicketModal(ticketId));
   if (window.startActiveTicketListener) {
     window.startActiveTicketListener(ticketId);
   }
@@ -1299,12 +1276,10 @@ function closeTicketModal() {
     unsubscribeActiveTicket = null;
   }
   const modal = document.getElementById('ticketModal');
-  document.body.style.overflow = '';
-  document.body.classList.remove('ticket-open');
-  modal.close();
-  modal.classList.add('hidden');
-  const row = document.getElementById('ticketList').querySelector('[data-last-opened]');
-  if (row && !row.hidden) row.focus({preventScroll:true});
+  closePortalPanel(modal, () => {
+    const row = document.getElementById('ticketList').querySelector('[data-last-opened]');
+    if (row && !row.hidden) row.focus({preventScroll:true});
+  });
 }
 
 document.getElementById('ticketModal').addEventListener('cancel', event => {
@@ -1735,7 +1710,7 @@ body { background-image: none !important; }
 .ticket-modal-messages { background-image: none !important; }
 .desktop-sidebar, .desktop-sidebar > div:first-child { background: #0b1220 !important; box-shadow: none !important; }
 /* While a conversation is open the bottom tabs would cover the reply box */
-body.ticket-open .bnav { display: none !important; }
+
 </style>
 </body>
 </html>
