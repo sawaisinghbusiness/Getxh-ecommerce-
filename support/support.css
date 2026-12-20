@@ -7,7 +7,7 @@
 .tickets{margin-top:17px}.ticket-row{display:flex;align-items:center;width:100%;text-align:left;gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
 .ticket-row .copy{flex:1;min-width:0}.ticket-row strong,.ticket-row small{display:block;overflow-wrap:anywhere}.ticket-row strong{font-size:14px;font-weight:750;letter-spacing:-.018em}.ticket-row small{color:var(--muted);margin-top:3px;font-size:12px}
 .icon{width:42px;height:42px;background:#f8f6f2;color:#34383e;border-radius:50%;display:grid;place-items:center;flex:none}.icon.money{background:#f8f6f2;color:#34383e}.ticket-row>svg{width:17px;color:#7b7d82;margin-left:-5px}
-.status{color:#993305;font-size:11px;border-radius:20px;background:transparent;padding:4px 9px;gap:5px;font-weight:700}.status.open{outline:1px solid #e7651c;outline-offset:-1px}.status.open:before{content:"";width:6px;height:6px;border-radius:50%;background:#e7651c}
+.status{color:#00639f;font-size:11px;border-radius:20px;background:transparent;padding:4px 9px;gap:5px;font-weight:700}.status.open{outline:1px solid #289bdd;outline-offset:-1px}.status.open:before{content:"";width:6px;height:6px;border-radius:50%;background:#289bdd}
 .closed{background:#f2f1ef;color:#5d6065}
 .faq h2{margin-bottom:6px}summary{display:flex;align-items:center;justify-content:space-between;list-style:none;gap:10px;min-height:54px;padding:14px 0;font-size:14px;font-weight:650;letter-spacing:-.015em}summary::-webkit-details-marker{display:none}summary svg{width:18px;color:var(--muted)}
 details{border-bottom:1px solid var(--rule)}details[open] svg{transform:rotate(180deg)}details p{font-size:13px;line-height:1.65;color:var(--muted);padding-bottom:16px}
@@ -57,7 +57,7 @@ details{border-bottom:1px solid var(--rule)}details[open] svg{transform:rotate(1
 #ticketMessages .bubble-user p:last-child{color:#e3e3e3}
 #ticketMessages .bubble-admin p:last-child{color:var(--muted)}
 #messageComposeArea{margin-bottom:0}
-#messageComposeArea button{background:var(--flame);color:white;border-radius:50%;display:grid;place-items:center}
+#messageComposeArea button{background:var(--action-gradient);color:white;border-radius:50%;display:grid;place-items:center}
 #messageInput{min-width:0}
 .chat-end{text-align:center;color:var(--muted)}
 #closeTicketAction{color:#a4341c;font-size:13px;font-weight:650}

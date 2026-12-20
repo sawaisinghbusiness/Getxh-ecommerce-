@@ -1,0 +1,17 @@
+.order-track{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:100px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.order-track svg{width:20px;height:20px;flex:none;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.order-track:after{content:"";display:none;position:absolute;width:21px;height:21px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent}
+button[aria-busy=true] .order-track:after{display:block;animation:order-spin .72s linear infinite}
+button[aria-busy=true] .order-track>*{visibility:hidden}
+@keyframes order-spin{to{transform:rotate(360deg)}}
+@keyframes order-sweep{from{transform:translateX(0);clip-path:inset(-4px -4px)}to{transform:translateX(calc(100% + 18px));clip-path:inset(-4px 100% -4px 0)}}
+@keyframes order-arrow{0%,68%{transform:none;opacity:1}100%{transform:translateX(10px);opacity:0}}
+@keyframes order-reveal{to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ button[aria-busy=true] .order-track>*{visibility:visible;animation:order-sweep 850ms cubic-bezier(.35,0,.2,1) forwards}
+ button[aria-busy=true] .order-track svg{animation-name:order-arrow}
+ button[aria-busy=true] .order-track:after{opacity:0;animation:order-reveal 90ms 850ms forwards,order-spin .72s 850ms linear infinite}
+}
+@media(prefers-reduced-motion:reduce){
+ button[aria-busy=true] .order-track:after{animation:none;content:"Sending…";border:0;width:auto;height:auto}
+}

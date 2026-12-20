@@ -206,3 +206,10 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Brand artwork (trademarks of their respective owners), sourced via Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Instagram_logo_2022.svg
+https://commons.wikimedia.org/wiki/File:YouTube_full-color_icon_(2017).svg
+https://commons.wikimedia.org/wiki/File:2023_Facebook_icon.svg
+https://commons.wikimedia.org/wiki/File:WhatsApp.svg
+https://commons.wikimedia.org/wiki/File:Telegram_logo.svg

@@ -698,6 +698,7 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
 #serviceDetails .service-metric { min-width: 0; overflow-wrap: anywhere; }
 #serviceDetails .service-metric-label { color: #aebbd0; font-size: 11px; margin-bottom: 4px; }
 </style>
+<script src="/dashboard/order-motion.js"></script>
 </head>
 
 <body class="bg-[#0b1220] text-white">
@@ -812,48 +813,10 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
 <!-- MAIN CONTENT -->
 <div class="dashboard-scroll-area">
 <header class="dashboard-header">
-  <a href="/dashboard" class="dashboard-logo" aria-label="GETXH dashboard"><img src="/logo.png" alt="GETXH" width="1069" height="425" style="display:block;width:96px;height:auto"></a>
+  <a href="/dashboard" class="dashboard-logo" aria-label="GETXH dashboard"><i aria-hidden="true"></i>GETXH</a>
   <div class="dashboard-header-actions">
     <a href="/notifications/" aria-label="Notifications"><span class="material-symbols-outlined">notifications</span></a>
-    <button type="button" onclick="openAccountPopup()" aria-label="Account"><span class="material-symbols-outlined">account_circle</span></button>
-  </div>
-</header>
-<main class="w-full px-4 pt-5 pb-[120px] lg:px-8 lg:py-8 lg:pb-10">
-<div class="lg:mx-auto lg:max-w-6xl">
-<!-- WELCOME CARD — Solid Slate #1A2436 -->
-<style>
-.welcome-card {
-  position: relative;
-  border-radius: 16px;
-  padding: 16px 20px;
-  margin-bottom: 16px;
-  background: #1A2436;
-  border: none;
-  box-shadow: none;
-}
-.wc-stat {
-  flex: 1;
-  background: #141B29;
-  border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 10px;
-  padding: 12px 14px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: none;
-  transition: transform 0.15s ease, opacity 0.15s ease;
-}
-.wc-stat:hover { opacity: 0.95; }
-.wc-stat:active { transform: scale(0.98); }
-</style>
-
-<div class="welcome-card">
-  <!-- Top row: avatar + username + Add Funds btn -->
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;position:relative;z-index:1;">
-    <div style="display:flex;align-items:center;gap:13px;">
-      <div id="userAvatarContainer"
+    <button type="button" onclick="openAccountPopup()" aria-label="Account"><span id="userAvatarContainer" aria-hidden="true"
            style="width:50px;height:50px;border-radius:50%;border:2px solid rgba(255,255,255,0.25);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#243447;">
         <svg viewBox="0 0 100 100" width="100%" height="100%" style="display:block;">
           <circle cx="50" cy="50" r="50" fill="#243447"/>
@@ -869,45 +832,30 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
           <!-- Hair -->
           <path d="M32 38 C32 23, 40 18, 50 18 C60 18, 68 23, 68 38 C68 32, 63 24, 50 24 C37 24, 32 32, 32 38 Z" fill="#231B15"/>
         </svg>
-      </div>
-      <div>
-        <p style="margin:0;font-size:14px;color:#9AA9BD;">Welcome,</p>
-        <p id="userName" style="color:#FFFFFF;font-weight:700;text-transform:uppercase;font-size:16px;display:block;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0;">User</p>
-      </div>
-    </div>
-    <button onclick="window.location.href='/wallet'"
-      style="display:inline-flex;align-items:center;justify-content:center;gap:4px;height:44px;padding:0 16px;border-radius:9999px;cursor:pointer;background:#38a820;border:none;color:#ffffff;font-size:14px;font-weight:700;white-space:nowrap;flex-shrink:0;transition:all 0.2s ease;"
-      onmousedown="this.style.transform='scale(0.95)'" onmouseup="this.style.transform='scale(1)'"
-      ontouchstart="this.style.transform='scale(0.95)'" ontouchend="this.style.transform='scale(1)'">
-      Add Funds
-    </button>
+      </span>
+<span class="sr-only" id="userName">Account</span></button>
   </div>
-
-  <!-- Stats row -->
-  <div style="display:flex;gap:10px;position:relative;z-index:1;">
-
-    <div class="wc-stat" onclick="window.location.href='/wallet'">
-      <span class="material-symbols-outlined" style="font-size:20px;color:#94A3B8;flex-shrink:0;">account_balance_wallet</span>
-      <div>
-        <p style="margin:0;font-weight:600;color:#9AA9BD;margin-bottom:5px;font-size:12px;">Balance</p>
-        <p id="userBalance" style="font-weight:700;font-size:16px;color:#FFFFFF;margin:0;"><span class="gx-skeleton" style="width:60px;height:16px;display:inline-block;">&nbsp;</span></p>
-      </div>
-    </div>
-
-    <div class="wc-stat" onclick="window.location.href='/orders'">
-      <span class="material-symbols-outlined" style="font-size:20px;color:#94A3B8;flex-shrink:0;">shopping_bag</span>
-      <div>
-        <p style="margin:0;font-weight:600;color:#9AA9BD;margin-bottom:5px;font-size:12px;">Your Orders</p>
-        <p id="userOrders" style="font-weight:700;font-size:16px;color:#FFFFFF;margin:0;"><span class="gx-skeleton" style="width:40px;height:16px;display:inline-block;">&nbsp;</span></p>
-      </div>
-    </div>
-
+</header>
+<main class="w-full px-4 pt-5 pb-[120px] lg:px-8 lg:py-8 lg:pb-10">
+<div class="dashboard-grid lg:mx-auto lg:max-w-6xl">
+<section class="welcome-card" aria-label="Wallet overview">
+  <div class="balance-label"><span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span>
+    Wallet balance
+    <button type="button" id="balanceToggle" aria-label="Hide balance"><span class="material-symbols-outlined">visibility</span></button>
   </div>
-</div>
-
-<!-- ================= NEW ORDER SECTION ================= -->
-<div style="height:14px;"></div>
-
+  <a href="/wallet" id="userBalance"><span class="gx-skeleton">&nbsp;</span></a>
+  <a class="funds" href="/wallet">Add funds <span class="material-symbols-outlined">north_east</span></a>
+  <a class="order-count" href="/orders"><span class="material-symbols-outlined" aria-hidden="true">receipt_long</span>
+    <span id="userOrders"><span class="gx-skeleton">&nbsp;</span></span> orders <span class="material-symbols-outlined">chevron_right</span>
+  </a>
+</section>
+<script>
+document.getElementById('balanceToggle').addEventListener('click', function () {
+  const hidden = this.closest('.welcome-card').classList.toggle('masked');
+  this.setAttribute('aria-label', hidden ? 'Show balance' : 'Hide balance');
+  this.firstElementChild.textContent = hidden ? 'visibility_off' : 'visibility';
+});
+</script>
 <div id="newOrderSection" class="w-full"
   style="background:#0b1422;border-radius:8px;padding:16px;
          border:1px solid rgba(255,255,255,0.06);
@@ -918,12 +866,12 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
     <button id="tabNewOrder" onclick="switchOrderTab('new')"
       style="height:42px;font-size:14px;"
       class="flex-1 text-sm font-bold tab-new-order-badge transition-all flex items-center justify-center">
-      New Order
+      <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span> New Order
     </button>
     <button id="tabMassOrder" onclick="switchOrderTab('mass')"
       style="height:42px;font-size:14px;"
       class="flex-1 text-sm font-bold transition-all flex items-center justify-center bg-[#0e1629] text-gray-400">
-      Mass Order
+      <span class="material-symbols-outlined" aria-hidden="true">layers</span> Mass Order
     </button>
   </div>
 
@@ -931,7 +879,7 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
   <!-- Search -->
   <div class="relative mb-3">
     <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2" style="z-index:1;color:#c2cadd;font-size:26px;">search</span>
-    <input type="text" id="searchService" placeholder="Search"
+    <input type="text" id="searchService" placeholder="Search services or ID"
       autocomplete="new-password" readonly
       onfocus="this.removeAttribute('readonly')"
       style="width:100%;height:42px;padding:0 36px 0 40px;background:#0e1629;border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#fff;font-size:13px;outline:none;transition:all 0.2s;box-sizing:border-box;"/>
@@ -947,6 +895,7 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
   <div style="background:#0e1629;border:1px solid rgba(255,255,255,0.06);border-radius:8px;margin-bottom:16px;">
     <div style="padding:10px;">
 
+      <div class="networks" id="networks" role="group" aria-label="Filter categories by platform"></div>
       <!-- CATEGORY -->
       <div style="margin-bottom:15px;">
         <p style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#94a3b8;margin-bottom:10px;white-space:nowrap;display:block;">Category</p>
@@ -954,7 +903,7 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
           <button type="button" id="catBtn" onclick="toggleCategoryDropdown()"
             style="width:100%;height:42px;display:flex;align-items:center;justify-content:space-between;background:#152234;border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:0 14px;font-size:14px;text-align:left;cursor:pointer;transition:all 0.2s;box-sizing:border-box;">
             <div class="flex items-center gap-3">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png"
+              <img src="/assets/portal/instagram.svg"
                    id="catIcon" class="w-5 h-5 rounded hidden" alt=""/>
               <div id="catIconWelcome" style="display:none;width:22px;height:22px;border-radius:4px;background:linear-gradient(135deg,#f97316,#ec4899);flex-shrink:0;align-items:center;justify-content:center;">
                 <span class="material-symbols-outlined" style="font-size:14px;color:#fff;line-height:22px;text-align:center;display:block;">redeem</span>
@@ -1133,8 +1082,10 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
           <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;opacity:0.85;flex-shrink:0;text-align:left;">TOTAL AMOUNT</span>
           <div style="display:flex;align-items:center;gap:6px;margin-left:auto;">
             <span id="totalPrice" style="font-size:16px;font-weight:900;"></span>
-            <span class="font-black text-sm tracking-wide order-label">ORDER</span>
-            <span class="material-symbols-outlined" style="font-size:18px">chevron_right</span>
+            <span class="order-track">
+              <span class="font-black text-sm tracking-wide order-label">Order</span>
+              <svg aria-hidden="true"><use href="/wallet/pay/icons.svg#arrow-right"/></svg>
+            </span>
           </div>
           <div id="rippleEl"
             class="absolute rounded-full bg-white/20 pointer-events-none scale-0 transition-all duration-500"
@@ -1324,7 +1275,10 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
 
 <!-- ================= END NEW ORDER ================= -->
 <!-- RECENT ORDERS -->
-<div id="recentOrdersContainer" class="mt-4" style="display:none"></div>
+<section class="latest">
+  <header><h2>Recent orders</h2><a href="/orders">View all <span class="material-symbols-outlined">chevron_right</span></a></header>
+  <div id="recentOrdersContainer"></div>
+</section>
 <!--
 
 
@@ -2011,6 +1965,7 @@ window.applyDynamicServicesCatalog = function(newCategories, newServices) {
 };
 
 // ── STATE ──
+let activeNetwork = '';
 let _selCat=null,_selSvc=null,_catOpen=false,_svcOpen=false;
 
 // ── MENU / ACCOUNT ──
@@ -2150,24 +2105,54 @@ function filterPlatform(el) {
 }
 
   // ── CATEGORY DROPDOWN ──
+const networks = { instagram:'Instagram', youtube:'YouTube', telegram:'Telegram', facebook:'Facebook', whatsapp:'WhatsApp' };
+function networkOf(category) {
+  const prefix = String(category.id).toLowerCase().split(/[-_]/)[0];
+  const aliases = { yt:'youtube', tg:'telegram', fb:'facebook', wa:'whatsapp', ig:'instagram' };
+  return aliases[prefix] || Object.keys(networks).find(key => key === prefix || (category.label || '').toLowerCase().includes(key));
+}
+function networkLogo(category) {
+  const key = networkOf(category);
+  return key ? '/assets/portal/' + key + '.svg' : '';
+}
+function matchesNetwork(category) {
+  return !activeNetwork || networkOf(category) === activeNetwork;
+}
+function renderNetworks() {
+  const root = document.getElementById('networks');
+  const available = CATEGORIES.filter(c => (SERVICES[c.id] || []).some(service => service.status !== 'inactive'));
+  const keys = Object.keys(networks).filter(key => available.some(c => networkOf(c) === key));
+  if (!keys.includes(activeNetwork)) activeNetwork = '';
+  if (root.dataset.keys !== keys.join()) {
+    root.dataset.keys = keys.join();
+    root.innerHTML = keys.map(key => `<button type="button" title="${networks[key]}" aria-label="${networks[key]}" data-platform="${key}"><img src="/assets/portal/${key}.svg" alt=""></button>`).join('');
+    root.onclick = event => {
+      const button = event.target.closest('[data-platform]');
+      if (!button) return;
+      const key = button.dataset.platform;
+      activeNetwork = activeNetwork === key ? '' : key;
+      clearGlobalSearch(false);
+      closeSvcDrop();
+      const first = CATEGORIES.find(c => matchesNetwork(c) && (SERVICES[c.id] || []).some(service => service.status !== 'inactive'));
+      if (activeNetwork && first) selectCategory(first);
+      else closeCatDrop();
+      buildCategoryDropdown();
+    };
+  }
+  for (const button of root.children) button.setAttribute('aria-pressed', String(button.dataset.platform === activeNetwork));
+}
+
 function buildCategoryDropdown() {
+  renderNetworks();
   const dd=document.getElementById('categoryDropdown'); dd.innerHTML='';
-  CATEGORIES.forEach(c=>{
+  CATEGORIES.filter(matchesNetwork).forEach(c=>{
     const d=document.createElement('div'); d.className='cat-item'+(c.id===_selCat?' selected':'');
-    const iconHTML = c.id==='welcome-offer'
+    const iconHTML = networkLogo(c) ? `<img src="${networkLogo(c)}" width="22" height="22" alt="">` : c.id==='welcome-offer'
       ? `<div style="width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#f97316,#ec4899);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-outlined" style="font-size:14px;color:#fff;">redeem</span></div>`
-      : c.id.startsWith('yt-')
-      ? `<img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" class="w-5 h-5 rounded flex-shrink-0"/>`
-      : c.id.startsWith('fb-')
-      ? `<img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png" class="w-5 h-5 rounded flex-shrink-0"/>`
-      : c.id.startsWith('tg-')
-      ? `<img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" class="w-5 h-5 rounded flex-shrink-0"/>`
-      : c.id.startsWith('wa-')
-      ? `<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" class="w-5 h-5 rounded flex-shrink-0"/>`
-      : `<img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" class="w-5 h-5 rounded flex-shrink-0"/>`;
+      : '';
     const labelHTML = c.subtitle
-      ? `<div style="display:flex;flex-direction:column;gap:1px"><span>${c.label}</span><span style="font-size:10px;font-weight:600;color:#94a3b8;line-height:1.2">${c.subtitle}</span></div>`
-      : `<span>${c.label}</span>`;
+      ? `<div style="display:flex;flex-direction:column;gap:1px"><span>${escapeHtml(c.label)}</span><span style="font-size:10px;font-weight:600;color:#94a3b8;line-height:1.2">${escapeHtml(c.subtitle)}</span></div>`
+      : `<span>${escapeHtml(c.label)}</span>`;
     d.innerHTML=`${iconHTML}${labelHTML}`;
     d.onclick=()=>selectCategory(c); dd.appendChild(d);
   });
@@ -2180,21 +2165,15 @@ function toggleCategoryDropdown() {
 }
 function closeCatDrop(){document.getElementById('categoryDropdown').classList.add('hidden');document.getElementById('catArrow').style.transform='rotate(0deg)';_catOpen=false;}
 function selectCategory(cat) {
+  if (!matchesNetwork(cat)) activeNetwork = '';
+  renderNetworks();
   _selCat=cat.id;_selSvc=null;
   window._dripWarningDismissedFor = null;
   dbClearErr("catBtn", "err-category");
   dbClearErr("dripToggleLabel", "err-dripGeneral");
   const isWelcome = cat.id==='welcome-offer';
-  const platformIcons = {
-    'instagram': 'https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png',
-    'fb':        'https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg',
-    'yt':        'https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg',
-    'tg':        'https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg',
-    'wa':        'https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg',
-  };
-  const prefix = cat.id.startsWith('fb-') ? 'fb' : cat.id.startsWith('yt-') ? 'yt' : cat.id.startsWith('tg-') ? 'tg' : cat.id.startsWith('wa-') ? 'wa' : 'instagram';
   const iconEl = document.getElementById('catIcon');
-  if (!isWelcome) { iconEl.src = platformIcons[prefix]; iconEl.classList.remove('hidden'); }
+  if (!isWelcome && networkLogo(cat)) { iconEl.src = networkLogo(cat); iconEl.classList.remove('hidden'); }
   else { iconEl.classList.add('hidden'); }
   document.getElementById('catIconWelcome').style.display = isWelcome?'flex':'none';
   document.getElementById('catLabel').textContent=cat.label;
@@ -2218,34 +2197,9 @@ function selectCategory(cat) {
 
 // ── SERVICE DROPDOWN ──
 function getPlatformBadgeHTML(catId, svc) {
-  const cid = String(catId || '').toLowerCase();
-  const sName = String((svc && svc.name) || '').toLowerCase();
-
-  let platform = 'instagram';
-  if (cid.startsWith('yt-') || sName.includes('youtube')) {
-    platform = 'youtube';
-  } else if (cid.startsWith('fb-') || sName.includes('facebook')) {
-    platform = 'facebook';
-  } else if (cid.startsWith('tg-') || sName.includes('telegram')) {
-    platform = 'telegram';
-  } else if (cid.startsWith('wa-') || sName.includes('whatsapp')) {
-    platform = 'whatsapp';
-  } else {
-    platform = 'instagram';
-  }
-
-  if (platform === 'youtube') {
-    return `<svg width="22" height="22" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`;
-  } else if (platform === 'telegram') {
-    return `<svg width="22" height="22" viewBox="0 0 24 24" fill="#24A1DE"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18.872-1.785 7.49-2.597 11.233-.343 1.583-.928 1.83-1.492 1.849-.808.028-1.423-.535-2.208-1.049-1.228-.804-1.921-1.305-3.111-2.09-1.375-.907-.484-1.406.3-2.222.206-.214 3.778-3.463 3.847-3.757.009-.037.017-.174-.065-.246-.082-.072-.203-.048-.29-.028-.124.028-2.102 1.336-5.932 3.924-.561.386-1.069.574-1.523.564-.5-.011-1.463-.283-2.179-.516-.879-.285-1.577-.436-1.517-.92.031-.252.38-.51 1.045-.776 4.098-1.785 6.833-2.962 8.205-3.533 3.908-1.626 4.72-1.908 5.25-1.918.116-.002.376.027.545.165.143.116.183.272.202.382.02.112.016.233.007.36z"/></svg>`;
-  } else if (platform === 'facebook') {
-    return `<svg width="22" height="22" viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>`;
-  } else if (platform === 'whatsapp') {
-    return `<svg width="22" height="22" viewBox="0 0 24 24" fill="#25D366"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2z"/></svg>`;
-  } else {
-    // Instagram gradient logo
-    return `<img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" width="22" height="22" style="width:22px;height:22px;object-fit:contain;display:block;" alt="Instagram"/>`;
-  }
+  const key = networkOf(CATEGORIES.find(c => c.id === catId) || {id:catId})
+    || networkOf({id:catId, label:svc.name});
+  return key ? `<img src="/assets/portal/${key}.svg" width="22" height="22" alt="">` : '';
 }
 
 function buildServiceDropdown() {
@@ -2345,7 +2299,7 @@ function selectService(svc) {
   if(qErr) qErr.classList.add('hidden');
 
   const pBtn = document.getElementById('placeOrderBtn');
-  if(pBtn) pBtn.disabled=false;
+  if(pBtn && !pBtn.hasAttribute('aria-busy')) pBtn.disabled=false;
 
   // Reset and show/hide drip feed container based on service ID / checkbox
   const isDripSvc = checkIsDripSvc(svc);
@@ -2403,12 +2357,12 @@ function selectService(svc) {
 }
 
 // ── GLOBAL SEARCH ──
-function clearGlobalSearch() {
+function clearGlobalSearch(focus = true) {
   const inp = document.getElementById('searchService');
   inp.value = '';
   document.getElementById('globalSearchDrop').classList.add('hidden');
   document.getElementById('searchClearBtn').classList.add('hidden');
-  inp.focus();
+  if (focus) inp.focus();
 }
 
 function buildGlobalSearch(q) {
@@ -2423,7 +2377,7 @@ function buildGlobalSearch(q) {
   const results = [];
   const seenKeys = new Set();
 
-  CATEGORIES.forEach(cat => {
+  CATEGORIES.filter(matchesNetwork).forEach(cat => {
     (SERVICES[cat.id] || []).forEach(svc => {
       const idStr = String(svc.id);
       const nameLower = (svc.name || '').toLowerCase();
@@ -2882,11 +2836,8 @@ async function placeFreeOrder() {
   if (!offer || !link || !quantity) { showToast('warn', 'Missing Fields', 'Please enter a link and quantity.'); return; }
 
   const btn = document.getElementById('placeOrderBtn');
-  const labelSpan = btn.querySelector('.order-label');
-  const chevron = btn.querySelector('.material-symbols-outlined');
-  btn.disabled = true;
-  if (labelSpan) labelSpan.textContent = 'Processing...';
-  if (chevron) chevron.style.display = 'none';
+  if (btn.disabled) return;
+  setOrderBusy(btn, true);
 
   try {
     if (!window.auth || !window.auth.currentUser) { showToast('error', 'Session Expired', 'Please refresh the page and try again.'); return; }
@@ -2937,9 +2888,7 @@ async function placeFreeOrder() {
     console.error('Free order error:', err && (err.message || err));
     showToast('error', 'Unable to Place Order', 'Server error. Please try again.');
   } finally {
-    if (labelSpan) labelSpan.textContent = 'ORDER';
-    if (chevron) chevron.style.display = '';
-    btn.disabled = false;
+    setOrderBusy(btn, false);
     updateTotalPrice();
   }
 }
@@ -2984,13 +2933,8 @@ async function placeOrder(serviceId) {
   }
 
   const btn       = document.getElementById('placeOrderBtn');
-  const labelSpan = btn.querySelector('.order-label');
-  const chevron   = btn.querySelector('.material-symbols-outlined');
-
-  // ── Loading state ──
-  btn.disabled = true;
-  if (labelSpan) labelSpan.textContent = 'Processing...';
-  if (chevron)   chevron.style.display = 'none';
+  if (btn.disabled) return;
+  setOrderBusy(btn, true);
 
   try {
     if (!window.auth || !window.auth.currentUser) {
@@ -3113,9 +3057,7 @@ async function placeOrder(serviceId) {
     console.error('Order error:', err && (err.message || err));
     showToast('error', 'Unable to Place Order', 'Server error. Please try again.');
   } finally {
-    // ── Restore button ──
-    if (labelSpan) labelSpan.textContent = 'ORDER';
-    if (chevron)   chevron.style.display = '';
+    setOrderBusy(btn, false);
     updateTotalPrice();
   }
 }
@@ -3146,18 +3088,11 @@ function isPolicyAccepted() {
   });
 })();
 
-document.getElementById('placeOrderBtn').addEventListener('click', function(e) {
+const orderControl = document.getElementById('placeOrderBtn');
+bindOrderSwipe(orderControl);
+orderControl.addEventListener('click', function(e) {
   e.preventDefault();
-  if (!validateOrderForm()) return;
-
-  // Ripple
-  const rip = document.getElementById('rippleEl'), r = this.getBoundingClientRect();
-  if (rip && r) {
-    rip.style.left = (e.clientX - r.left) + 'px';
-    rip.style.top  = (e.clientY - r.top)  + 'px';
-    rip.style.transform = 'scale(4)'; rip.style.opacity = '1';
-    setTimeout(() => { rip.style.transform = 'scale(0)'; rip.style.opacity = '0'; }, 500);
-  }
+  if (this.disabled || !validateOrderForm()) return;
   placeOrder(_selSvc ? _selSvc.id : null);
 });
 
@@ -3464,6 +3399,7 @@ function restoreFormState(uid) {
 
 // Helper to auto-select default category and first service instantly
 function initDefaultSelection() {
+  renderNetworks();
   if (typeof CATEGORIES !== 'undefined' && CATEGORIES.length > 0) {
     if (!_selCat) {
       selectCategory(CATEGORIES[0]);
@@ -4108,7 +4044,7 @@ onAuthStateChanged(auth, async (user) => {
     container.innerHTML = `
       <div class="space-y-3">
         ${[1,2].map(()=>`
-        <div class="p-4 bg-[#0e1629] border border-white/10 rounded-xl flex gap-3 animate-pulse">
+        <div class="p-4 border border-white/10 rounded-xl flex gap-3 animate-pulse">
           <div class="flex-1 space-y-2">
             <div class="h-3 bg-white/8 rounded w-2/3"></div>
             <div class="h-3 bg-white/5 rounded w-1/3"></div>
@@ -4136,28 +4072,37 @@ onAuthStateChanged(auth, async (user) => {
       container.innerHTML = "";
       snap.forEach(d => {
         const o   = d.data();
-        const box = document.createElement("div");
-        box.className = "p-4 rounded-xl mb-3 flex items-start justify-between gap-3";
-        box.style.cssText = "background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08)";
-        const st = (o.status || '').toLowerCase();
-        const statusColor = st === "completed" ? "#4ade80" : st === "failed" ? "#f87171" : "#facc15";
-        box.innerHTML = `
-          <div class="flex-1 min-w-0">
-            <p class="text-sm font-bold text-white truncate mb-1">${o.serviceName || o.service || "—"}</p>
-            <div class="flex flex-wrap gap-3 text-xs text-gray-400">
-              <span>Qty: <b class="text-white">${(o.quantity||0).toLocaleString()}</b></span>
-              <span>₹<b class="text-blue-400">${(o.price||0).toFixed(2)}</b></span>
-              <span>${o.createdAtReadable || ""}</span>
-            </div>
-          </div>
-          <span class="text-xs font-black px-2 py-1 rounded-lg flex-shrink-0"
-                style="background:${statusColor}18;border:1px solid ${statusColor}40;color:${statusColor}">
-            ${o.status || "Pending"}
-          </span>`;
+        const box = document.createElement('a');
+        box.href = '/orders';
+        box.className = 'recent-order';
+        const name = String(o.serviceName || o.service || '—');
+        const platform = name.match(/instagram|youtube|facebook|telegram|whatsapp/i);
+        const icon = document.createElement('span');
+        icon.className = 'platform';
+        if (platform) {
+          const logo = new Image(24, 24);
+          logo.src = '/assets/portal/' + platform[0].toLowerCase() + '.svg';
+          logo.alt = '';
+          icon.append(logo);
+        } else {
+          icon.classList.add('material-symbols-outlined');
+          icon.textContent = 'receipt_long';
+        }
+        const details = document.createElement('div');
+        const title = document.createElement('strong');
+        title.textContent = name;
+        const summary = document.createElement('small');
+        summary.textContent = [o.orderId ? '#' + o.orderId : '', 'Qty ' + (o.quantity || 0).toLocaleString(), '₹' + Number(o.price || 0).toFixed(2)].filter(Boolean).join(' · ');
+        details.append(title, summary);
+        const status = document.createElement('span');
+        status.className = 'recent-status';
+        status.textContent = o.status || 'Pending';
+        if (/^(processing|pending|in progress)$/i.test(status.textContent)) status.classList.add('pending');
+        box.append(icon, details, status);
         container.appendChild(box);
       });
     }, () => {
-      // Index not ready or permission error — silent fail, orders page still works
+      container.textContent = 'Recent orders are unavailable. Use View all to check your orders.'
     });
   }
 });
@@ -4265,17 +4210,9 @@ body { background: #0a1221 !important; }
 .dashboard-header-actions button { border-left:1px solid #455064; padding-left:14px; }
 .dashboard-header-actions .material-symbols-outlined { font-size:30px; }
 main { padding:20px 12px 110px !important; }
-.welcome-card { background:linear-gradient(120deg,#1b283a,#111c2c); border:1px solid #344052; border-radius:18px; padding:16px 18px 13px; margin-bottom:20px; }
-.welcome-card > div:first-child { margin-bottom:16px !important; gap:10px; }
-.welcome-card > div:first-child > div { min-width:0; gap:16px !important; }
 #userAvatarContainer { width:64px !important; height:64px !important; border:2px solid #326cc1 !important; }
 #userName { font-size:17px !important; max-width:155px !important; }
-.welcome-card > div:first-child button { background:linear-gradient(110deg,#378fff,#0965ee) !important; color:#061322 !important; border-radius:18px !important; padding:0 15px !important; height:42px !important; }
-.wc-stat { background:#0c1524; border:1px solid #2c394a; border-radius:14px; min-width:0; padding:12px 16px; gap:18px; min-height:61px; }
-.wc-stat .material-symbols-outlined { font-size:28px !important; color:#c2cee0 !important; }
-.wc-stat p:first-child { color:#bec9dd !important; font-size:12px !important; }
 #userBalance, #userOrders { font-size:21px !important; }
-.welcome-card + div[style="height:14px;"] { display:none; }
 .aia-card { background:linear-gradient(120deg,#162436,#101b2a); border-color:#344052; border-radius:18px; padding:20px 18px; gap:14px; min-height:96px; margin-bottom:14px; position:relative; overflow:hidden; }
 .aia-card::after { content:""; position:absolute; bottom:0; right:0; width:18px; height:18px; border-bottom:4px solid #246bca; border-radius:0 0 18px 0; pointer-events:none; }
 .aia-card-ic { width:54px; height:54px; border-radius:15px; background:#0a1423; border-color:#29394c; color:#2384ff; }
@@ -4304,19 +4241,13 @@ main { padding:20px 12px 110px !important; }
 
 @media(max-width:380px) {
   #userAvatarContainer { width:48px !important; height:48px !important; }
-  .welcome-card { padding:16px 12px; }
-  .welcome-card > div:first-child > div { gap:9px !important; }
   #userName { max-width:112px !important; font-size:14px !important; }
-  .wc-stat { padding:12px 9px; gap:9px; }
   .aia-card { padding:16px 12px; gap:10px; }
   .aia-card-ic { width:42px; height:48px; }
   .aia-card-tx span { font-size:12px; }
 }
 @media(min-width:1024px) { main { padding:24px 32px 40px !important; } .dashboard-header { padding:24px 32px 0; } }
 
-.welcome-card { font-family:Inter,sans-serif; }
-.welcome-card > div:first-child { min-height:64px; }
-.welcome-card > div:first-child > div > div:last-child { min-width:0; }
 #userAvatarContainer, #userAvatarContainer svg circle { background:#101e31 !important; fill:#101e31; }
 #userAvatarContainer svg { transform:scale(1.08) translateY(3px); }
 #newOrderSection { font-family:Inter,sans-serif; }
@@ -4331,90 +4262,6 @@ main { padding:20px 12px 110px !important; }
   #userName { max-width:145px !important; }
 }
 </style>
-<style>
-@media (prefers-reduced-motion: no-preference) {
-  .dashboard-scroll-stack .welcome-card,
-  .dashboard-scroll-stack .aia-card {
-    position: relative;
-    translate: 0 var(--dashboard-card-pin, 0px);
-    transition-property: none;
-    overflow-anchor: none;
-    opacity: var(--dashboard-card-opacity, 1);
-  }
-
-  .dashboard-scroll-stack .welcome-card { z-index: 1; }
-  .dashboard-scroll-stack .aia-card { z-index: 2; }
-  .dashboard-scroll-stack #newOrderSection { position: relative; z-index: 3; }
-
-  .dashboard-scroll-stack [data-scroll-covered] { visibility: hidden; }
-}
-</style>
-<script>
-(() => {
-  const motion = matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)');
-  const order = document.getElementById('newOrderSection');
-  const welcome = document.querySelector('.welcome-card');
-  if (!order || !welcome) return;
-
-  const container = order.parentElement;
-  const main = order.closest('main');
-  if (!main) return;
-
-  let frame = 0;
-
-  const offsets = new WeakMap();
-
-  function updateCard(card, next) {
-    const height = card.offsetHeight;
-    // Use flow positions so one card's animation cannot feed into the other.
-    const nextTop = next.getBoundingClientRect().top - (offsets.get(next) || 0);
-    const naturalTop = card.getBoundingClientRect().top - (offsets.get(card) || 0);
-    const offset = Math.max(0, -naturalTop);
-    const covered = Math.max(0, naturalTop + offset + height - nextTop);
-    const progress = height ? Math.min(1, covered / height) : 0;
-    const slide = progress * Math.min(40, height * 0.28);
-    const displacement = offset + slide;
-    offsets.set(card, displacement);
-    card.style.setProperty('--dashboard-card-pin', displacement + 'px');
-    const opacity = 1 - progress;
-    card.style.setProperty('--dashboard-card-opacity', opacity);
-    card.toggleAttribute('data-scroll-covered', opacity === 0);
-  }
-
-  function update() {
-    frame = 0;
-    main.classList.toggle('dashboard-scroll-stack', motion.matches);
-    const assistant = container.querySelector('.aia-card');
-    const assistantVisible = assistant && assistant.offsetHeight > 0 &&
-      (assistant.hasAttribute('data-scroll-covered') || getComputedStyle(assistant).visibility === 'visible');
-
-    if (!motion.matches || (assistant && !assistantVisible)) {
-      for (const card of [welcome, assistant]) {
-        if (!card || (motion.matches && card === welcome)) continue;
-        offsets.delete(card);
-        card.style.removeProperty('--dashboard-card-pin');
-        card.style.removeProperty('--dashboard-card-opacity');
-        card.removeAttribute('data-scroll-covered');
-      }
-    }
-    if (!motion.matches) return;
-
-    updateCard(welcome, assistantVisible ? assistant : order);
-    if (assistantVisible) updateCard(assistant, order);
-  }
-
-  function scheduleUpdate() {
-    if (!frame) frame = requestAnimationFrame(update);
-  }
-
-  addEventListener('scroll', scheduleUpdate, { passive: true, capture: true });
-  addEventListener('resize', scheduleUpdate);
-  motion.addEventListener('change', scheduleUpdate);
-  new MutationObserver(scheduleUpdate).observe(container, { childList: true });
-  new ResizeObserver(scheduleUpdate).observe(container);
-  update();
-})();
-</script>
 <script>
 (() => {
   const menu = document.getElementById('sideMenu');
@@ -4434,7 +4281,7 @@ main { padding:20px 12px 110px !important; }
   document.addEventListener('touchstart', event => {
     if (!mobile.matches || event.touches.length !== 1) return;
     const target = event.target;
-    if (target.closest('input, textarea, select, [contenteditable], [role="dialog"]')) return;
+    if (target.closest('#placeOrderBtn, input, textarea, select, [contenteditable], [role="dialog"]')) return;
     const touch = event.touches[0];
     const open = !menu.classList.contains('-translate-x-full');
     if (open ? !menu.contains(target) && target !== overlay : !target.closest('main, .dashboard-header')) return;
@@ -4549,10 +4396,6 @@ main { padding:20px 12px 110px !important; }
   color: #aebbd0;
 }
 .aia-card-ic .material-symbols-outlined { font-size: 24px; }
-.welcome-card > div:first-child button {
-  background: #2563d9 !important;
-  color: #fff !important;
-}
 /* New Order / Mass Order tabs: white card sitting inside the dark track */
 #newOrderSection > div:first-child {
   height: 48px !important;
@@ -4598,5 +4441,7 @@ main { padding:20px 12px 110px !important; }
   font-weight: 600 !important;
 }
 </style>
+<link rel="stylesheet" href="/dashboard/order-motion.css">
+<link rel="stylesheet" href="/dashboard/dashboard.css">
 </body>
 </html>

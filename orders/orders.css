@@ -46,15 +46,15 @@ progress::-webkit-progress-bar{background:#edeae5}progress::-webkit-progress-val
 #ordersList .load-more,#clearOrderSearch{color:var(--action);font-weight:700}
 #ordersList .order-card{position:relative;min-width:0;overflow-wrap:anywhere}
 .order-card .status-badge-transition{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;font-size:11px;font-weight:700;border-radius:20px;background:#f0eee9!important;color:#343539!important;line-height:1.55;max-width:50%;border:0!important}
-.order-card :is(.status-processing,.status-pending,.status-partial){color:#993305!important;outline:1px solid #e7651c;outline-offset:-1px;background:transparent!important}
+.order-card :is(.status-processing,.status-pending,.status-partial){color:#00639f!important;outline:1px solid #289bdd;outline-offset:-1px;background:transparent!important}
 .order-card [id^=statusDot],.detail-status:before{content:"";display:block;flex:none;width:6px;height:6px;background:currentColor!important;border-radius:50%}
-.order-card :is(.status-failed,.status-cancelled){color:#943606!important}
+.order-card :is(.status-failed,.status-cancelled){color:#94302a!important}
 .order-card .ask{display:flex;min-height:44px;justify-content:center;align-items:center;font-weight:700;gap:8px;margin-top:14px}
 .order-card .sheetTitle{margin-top:16px}
 .order-card .sheetTitle .detail-status{margin-left:auto}
 .order-card .stats b{font-size:clamp(16px,4.9vw,21px)}
-.order-card progress::-webkit-progress-value{background:var(--flame)}
-.order-card progress::-moz-progress-bar{background:var(--flame)}
+.order-card progress::-webkit-progress-value{background:var(--action-gradient)}
+.order-card progress::-moz-progress-bar{background:var(--action-gradient)}
 #ordersList .text-red-400{color:#a32b1c}
 #ordersList .skeleton-shimmer-box{background:#e8e6e1!important}
 @media(min-width:760px){.portal-main{width:min(100%,1100px)}#ordersList{grid-template-columns:repeat(2,minmax(0,1fr))}}

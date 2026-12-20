@@ -197,7 +197,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, select:focus-visible
   outline-offset: 2px !important;
 }
 .status-badge-transition { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
-.status-pending    { background:rgba(234,179,8,0.07);  color:#c9a227; border:1px solid rgba(234,179,8,0.18);  }
+.status-pending    { background:rgba(35,159,234,0.07);  color:#006caf; border:1px solid rgba(35,159,234,0.18);  }
 .status-processing { background:rgba(59,130,246,0.07); color:#608fe0; border:1px solid rgba(59,130,246,0.18); }
 .status-completed  { background:rgba(34,197,94,0.07);  color:#4ade80; border:1px solid rgba(34,197,94,0.18);  }
 .status-cancelled  { background:rgba(239,68,68,0.07);  color:#f87171; border:1px solid rgba(239,68,68,0.18);  }
@@ -277,6 +277,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, select:focus-visible
 <link rel="stylesheet" href="/assets/portal/customer.css">
 <link rel="stylesheet" href="/orders/orders.css">
 <script defer src="/assets/portal/customer.js"></script>
+<script src="/assets/portal/panels.js"></script>
 </head>
 
 <body class="customer orders-page bg-[#0b1220] text-white min-h-screen">
@@ -364,7 +365,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, select:focus-visible
 <span id="walletBalanceTop" class="hidden"></span>
 
 <div class="portal">
-<div class="glow" aria-hidden="true"><div class="flow"><svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 172" fill="none" stroke="#E87938" opacity=".5">
+<div class="glow" aria-hidden="true"><div class="flow"><svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 172" fill="none" stroke="#239fea" opacity=".5">
   <defs>
     <path id="curve" d="M-4 108 C130 52 168 225 410 8"/>
     <g id="band">
@@ -373,7 +374,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, select:focus-visible
   </defs>
   <use href="#band"/><use href="#band" y="20"/><use href="#band" y="40"/><use href="#band" y="60"/>
 </svg>
-<svg class="back" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 172" fill="none" stroke="#E87938" opacity=".5">
+<svg class="back" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 172" fill="none" stroke="#239fea" opacity=".5">
   <defs>
     <path id="curve2" d="M-4 108 C130 52 168 225 410 8"/>
     <g id="band2">
@@ -399,7 +400,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, select:focus-visible
         </button>
         <div id="filterDropdown" class="hidden">
         <button type="button" onclick="setFilter('all','All Orders','bg-gray-400')">All Orders</button>
-        <button type="button" onclick="setFilter('Pending','Pending','bg-orange-400')">Pending</button>
+        <button type="button" onclick="setFilter('Pending','Pending','bg-sky-400')">Pending</button>
         <button type="button" onclick="setFilter('Processing','Processing','bg-blue-400')">Processing</button>
         <button type="button" onclick="setFilter('Completed','Completed','bg-green-400')">Completed</button>
         <button type="button" onclick="setFilter('Cancelled','Cancelled','bg-red-400')">Cancelled</button>
@@ -747,7 +748,7 @@ async function fetchAndUpdateOrder(apiOrderId, eid, docId, provider) {
       firestoreStatus = isCancelled ? 'Cancelled' : 'Failed';
     } else {
       if (txtEl)   txtEl.textContent      = data.status || 'Pending';
-      if (dotEl)   dotEl.style.background  = '#c9a227';
+      if (dotEl)   dotEl.style.background  = '#006caf';
       if (badgeEl) { badgeEl.className = _bc + ' status-pending'; badgeEl.style.background=''; badgeEl.style.color=''; badgeEl.style.border=''; }
       if (barEl)   barEl.style.background  = 'transparent';
       firestoreStatus = data.status || 'Pending';
@@ -1057,7 +1058,7 @@ function getStatusDot(status) {
   if(s==='processing' || s==='in progress' || s==='inprogress') return '#608fe0';
   if(s==='cancelled' || s==='canceled' || s==='failed') return '#f87171';
   if(s==='partial') return '#c084fc';
-  return '#c9a227';
+  return '#006caf';
 }
 
 function orderText(value) {
@@ -1066,7 +1067,7 @@ function orderText(value) {
 }
 
 function orderIcon(service) {
-  const platform = String(service).match(/instagram|youtube|tiktok|facebook/i);
+  const platform = String(service).match(/instagram|youtube|tiktok|facebook|whatsapp|telegram/i);
   return platform
     ? `<img alt="" width="25" height="25" src="/assets/portal/${platform[0].toLowerCase()}.svg">`
     : '<span class="material-symbols-outlined" aria-hidden="true">package_2</span>';
@@ -1095,7 +1096,11 @@ function renderOrders(orders) {
   const list = document.getElementById('ordersList');
   const search = document.getElementById('searchInput');
   const searching = Boolean(search.value.trim());
-  const expanded = list.querySelector('dialog[open]')?.dataset.detailsId;
+  const opened = list.querySelector('dialog[open]');
+  const expanded = opened?.dataset.detailsId;
+  if (expanded && !orders?.slice(0, window._ordersShown || 50).some(o => String(o.docId || o.orderId) === expanded)) {
+    closePortalPanel(opened, null, true);
+  }
   if(!orders || orders.length === 0) {
     list.innerHTML = `
       <div class="flex flex-col items-center justify-center py-16 text-gray-500 empty-fade-in">
@@ -1189,9 +1194,14 @@ function renderOrders(orders) {
       actions.hidden = false;
       confirmation.hidden = true;
       refreshOrderDetails(card);
-      dialog.showModal();
+      openPortalPanel(dialog, dismiss, () => {
+        const current = [...list.querySelectorAll('.order-card')].find(row => row.dataset.eid === eid);
+        current?.querySelector('.detail').click();
+      });
     };
-    dialog.querySelector('.dismiss').onclick = () => dialog.close();
+    const dismiss = () => closePortalPanel(dialog);
+    dialog.querySelector('.dismiss').onclick = dismiss;
+    dialog.oncancel = event => { event.preventDefault(); dismiss(); };
     dialog.onclose = () => { if (trigger.isConnected) trigger.focus({ preventScroll: true }); };
     if (expanded === eid) trigger.click();
     function reviewAction(kind, question, send) {
@@ -1213,7 +1223,7 @@ function renderOrders(orders) {
             back.click();
             return;
           }
-          dialog.close();
+          closePortalPanel(dialog, null, true);
           send();
         };
       };
