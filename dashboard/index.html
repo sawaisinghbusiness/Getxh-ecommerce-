@@ -849,11 +849,17 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
     <span id="userOrders"><span class="gx-skeleton">&nbsp;</span></span> orders <span class="material-symbols-outlined">chevron_right</span>
   </a>
 </section>
+<audio id="balanceSound" src="/dashboard/balance-toggle.wav" preload="auto"></audio>
 <script>
 document.getElementById('balanceToggle').addEventListener('click', function () {
   const hidden = this.closest('.welcome-card').classList.toggle('masked');
   this.setAttribute('aria-label', hidden ? 'Show balance' : 'Hide balance');
   this.firstElementChild.textContent = hidden ? 'visibility_off' : 'visibility';
+  const sound = document.getElementById('balanceSound');
+  sound.currentTime = 0;
+  sound.play().catch(() => {
+    // Keep the balance toggle usable when the browser blocks audio.
+  });
 });
 </script>
 <div id="newOrderSection" class="w-full"
