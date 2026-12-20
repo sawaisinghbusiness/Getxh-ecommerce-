@@ -36,7 +36,7 @@ aside.desktop-sidebar > div:first-child p[style*="#2196f3"] { color: #a1a1aa !im
   :hover, :active, :focus-visible, [aria-current="page"],
   [style*="background:#1e2c43"], [style*="rgba(33,150,243,0.15)"]
 ) {
-  outline: 1px solid #ff8b4d !important;
+  outline: 1px solid #62ccff !important;
   outline-offset: -1px;
 }
 :is(aside.desktop-sidebar, #sideMenu) > div:nth-child(2) > :is(a, button):focus-visible {

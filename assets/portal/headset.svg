@@ -20,20 +20,20 @@
 <stop offset="1" stop-color="#16171C"/>
 </linearGradient>
 <linearGradient id="paint3_linear_378174_9040" x1="24" y1="20" x2="24" y2="32" gradientUnits="userSpaceOnUse">
-<stop stop-color="#FF9043"/>
-<stop offset="1" stop-color="#D34A06"/>
+<stop stop-color="#58d3ff"/>
+<stop offset="1" stop-color="#007dc7"/>
 </linearGradient>
 <linearGradient id="paint4_linear_378174_9040" x1="24" y1="20" x2="24" y2="32" gradientUnits="userSpaceOnUse">
-<stop stop-color="#FF9043"/>
-<stop offset="1" stop-color="#D34A06"/>
+<stop stop-color="#58d3ff"/>
+<stop offset="1" stop-color="#007dc7"/>
 </linearGradient>
 <linearGradient id="paint5_linear_378174_9040" x1="24" y1="20" x2="23.7178" y2="31.9934" gradientUnits="userSpaceOnUse">
-<stop stop-color="#DF570D"/>
-<stop offset="1" stop-color="#913304"/>
+<stop stop-color="#008be5"/>
+<stop offset="1" stop-color="#004b94"/>
 </linearGradient>
 <linearGradient id="paint6_linear_378174_9040" x1="24" y1="20" x2="23.7178" y2="31.9934" gradientUnits="userSpaceOnUse">
-<stop stop-color="#DF570D"/>
-<stop offset="1" stop-color="#913304"/>
+<stop stop-color="#008be5"/>
+<stop offset="1" stop-color="#004b94"/>
 </linearGradient>
 </defs>
 </svg>
