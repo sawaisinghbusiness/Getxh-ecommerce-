@@ -1,3 +1,6 @@
+/* Only needed on the first visit after upgrading or clearing the session cache. */
+html[data-accent-pending] { background:#f4f0eb!important }
+html[data-accent-pending] body { visibility:hidden }
 /* Authenticated views only. The default leaves each page's original sky palette intact. */
 :root, #gxWelcome {
   --pref-soft: color-mix(in srgb,var(--pref-vivid) 13%,white);
@@ -103,7 +106,7 @@ body #gxWelcome::backdrop { background:#09132099 }
 }
 #gxWelcome .gx-confirm,#gxWelcome .gx-sample b { color:var(--pref-text); background:var(--pref-fill); border-radius:24px; padding:10px 14px }
 #gxWelcome .gx-confirm { border-radius:9px; width:100%; min-height:48px; font-size:15px }
-#gxWelcome .gx-choices { display:grid; grid-template-columns:repeat(5,1fr); gap:12px 0; margin:12px 0; padding:16px 3px 12px; border-radius:12px; background:white }
+#gxWelcome .gx-choices { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px 0; margin:12px 0; padding:16px 3px 12px; border-radius:12px; background:white }
 #gxWelcome .gx-choices button { font-size:clamp(10px,2.9vw,12px); min-height:60px; background:white; border-radius:6px }
 #gxWelcome .gx-choices button::before { content:''; display:grid; place-items:center; margin:0 auto 7px; background:var(--chip); width:clamp(31px,9vw,38px); aspect-ratio:1; border-radius:50% }
 #gxWelcome .gx-choices [aria-pressed=true]::before { content:'✓'; color:var(--pref-text); background:var(--chip); outline:2px solid var(--pref-ink); outline-offset:2px; font-size:18px }

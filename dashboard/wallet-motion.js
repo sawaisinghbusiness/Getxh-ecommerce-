@@ -12,10 +12,10 @@
   const tau = 2 * Math.PI;
   let width, height, frame, previous, visible = false, elapsed = 0;
 
-  let tint = '';
-  window.addEventListener('gx-accent', event => {
-    tint = event.detail ? event.detail.slice(1).match(/../g).map(n => parseInt(n, 16)).join(',') : '';
-  });
+  const rgb = hex => hex ? hex.slice(1).match(/../g).map(n => parseInt(n, 16)).join(',') : '';
+  const root = document.documentElement;
+  let tint = root.hasAttribute('data-custom-accent') ? rgb(root.style.getPropertyValue('--pref-vivid')) : '';
+  window.addEventListener('gx-accent', event => { tint = rgb(event.detail); });
   function paint(ms) {
     const phase = tau * (ms % 8400) / 8400;
     const swell = (1 - Math.cos(phase)) / 2;
