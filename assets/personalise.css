@@ -1,0 +1,127 @@
+/* Authenticated views only. The default leaves each page's original sky palette intact. */
+:root, #gxWelcome {
+  --pref-fill: linear-gradient(112deg,var(--pref-start),var(--pref-end));
+  --pref-soft: color-mix(in srgb,var(--pref-vivid) 13%,white);
+  --pref-dark: color-mix(in srgb,var(--pref-ink) 52%,#132538);
+}
+html[data-custom-accent] {
+  --sky:var(--pref-ink); --action:var(--pref-fill); --blue:var(--pref-ink);
+  --gx-accent:var(--pref-vivid); --gx-link:var(--pref-ink); --gx-action:var(--pref-ink);
+  --gx-warm:var(--pref-soft); --gx-hover:var(--pref-dark); --on-cta:var(--pref-text);
+  --gx-action-bg:var(--pref-fill); --gx-action-bg-hover:linear-gradient(115deg,var(--pref-end),var(--pref-start));
+}
+[data-custom-accent] .customer {
+  --action:var(--pref-ink); --action-gradient:var(--pref-fill);
+  --heading-gradient:linear-gradient(105deg,var(--pref-ink),var(--pref-dark));
+}
+[data-custom-accent] .glow { background:linear-gradient(var(--pref-soft),transparent) }
+[data-custom-accent] .flow svg { stroke:var(--pref-vivid) }
+[data-custom-accent] .art:before { background:linear-gradient(140deg,white,var(--pref-soft),var(--pref-vivid)) }
+[data-custom-accent] .eq i { background:var(--pref-fill) }
+[data-custom-accent] :is(.portal .cta,.ma-btn,.welcome-card .funds,#messageComposeArea button),
+[data-custom-accent] body[data-view] #gx-rewards .primary,
+[data-custom-accent] body[data-view=wallet] :is(#addFundsSection,#manualVerify) .pay-btn:not(:disabled),
+[data-custom-accent] .wallet-switch [aria-pressed=true],
+[data-custom-accent] #newOrderSection :is(#placeOrderBtn,#moPlaceBtn) {
+  color:var(--pref-text)!important; background:var(--pref-fill)!important;
+}
+[data-custom-accent] :is(.orders-page .pill:focus-within,.networks button[aria-pressed=true],.profile-dialog :focus-visible) {
+  outline-color:var(--pref-ink)!important;
+}
+[data-custom-accent] #newOrderSection :is(#tabNewOrder,#tabMassOrder).tab-new-order-badge { border-color:var(--pref-vivid)!important }
+[data-custom-accent] #newOrderSection :is(.cat-item,.svc-item,.search-result-item):is(.selected,:hover),
+[data-custom-accent] .dashboard-grid #newOrderSection :is(.svc-num-badge,.result-category,#serviceDetails .p-3,.networks button[aria-pressed=true]),
+[data-custom-accent] body[data-view=wallet] main #addFundsSection #quickAmounts button.dark-field.qa-on {
+  color:var(--pref-ink)!important; background:var(--pref-soft)!important; border-color:var(--pref-ink)!important;
+  outline-color:var(--pref-ink); box-shadow:none!important;
+}
+[data-custom-accent] :is(.wallet-tutorial,.profile-row span:nth-child(3),.avatar-edit .camera,#profileStatus) { color:var(--pref-ink)!important }
+[data-custom-accent] #cropZoom { accent-color:var(--pref-ink) }
+[data-custom-accent] .profile-settings .ma-profile,
+[data-custom-accent] .welcome-card { background:linear-gradient(115deg,#102034 35%,var(--pref-dark))!important }
+[data-custom-accent] .welcome-card::before { background:repeating-radial-gradient(ellipse 135px 94px at 84% 124%, transparent 0 5px,var(--pref-vivid) 5.4px 6px,transparent 6.5px 8px);opacity:.32 }
+html[lang=hi] :is(h1,h2,h3,.bnav-label,.balance-caption,.ma-title,.ma-label,.hero b,.login-label) { letter-spacing:normal; line-height:1.45 }
+
+#gxSettings {
+  width:100%; min-height:56px; padding:12px; display:flex; gap:8px; align-items:center; text-align:left;
+  font:650 14px/1.5 'Plus Jakarta Sans',sans-serif; background:white; color:#152535;
+  border-radius:12px; border:1px solid #dae1e7; margin-bottom:16px; cursor:pointer;
+}
+#gxSettings strong { margin-left:auto; color:var(--pref-ink); text-align:right; font-size:13px }
+#gxSettings .material-symbols-outlined { font-size:20px }
+body:has(#gxWelcome[open]) { overflow:hidden }
+body #gxWelcome {
+  position:fixed; inset:0; margin:auto; width:min(100% - 24px,420px); max-width:none; max-height:92vh; max-height:92dvh;
+  border:0; padding:0 18px 18px; background:#f5f2ed; border-radius:18px; color:#142131;
+  font:500 14px/1.5 'Plus Jakarta Sans',system-ui,sans-serif; box-sizing:border-box; overscroll-behavior:contain;
+  text-align:left; box-shadow:0 16px 60px #12243533; transform:none;
+}
+body #gxWelcome::backdrop { background:#09132099 }
+#gxWelcome * { box-sizing:border-box }
+#gxWelcome :is(button,select) { cursor:pointer; min-height:44px; border:0; background:transparent; font:inherit; font-weight:700; padding:0; color:inherit }
+#gxWelcome :is(button,select):focus-visible { outline:2px solid var(--pref-ink); outline-offset:2px }
+#gxWelcome .gx-top,#gxWelcome .gx-sample { display:flex; align-items:center; justify-content:space-between; gap:8px }
+#gxWelcome .gx-top { height:72px; border-bottom:1px solid #d6d5d1; margin-bottom:18px }
+#gxWelcome img { width:106px; height:auto }
+#gxWelcome .gx-steps { display:flex; gap:6px; margin:-8px 0 20px }
+#gxWelcome i { height:4px; border-radius:4px; flex:1; background:var(--pref-ink) }
+#gxWelcome[data-step=language] i:last-child { background:#d7dade }
+#gxWelcome h2 { margin:0; font:800 clamp(21px,6vw,26px)/1.4 'Plus Jakarta Sans',system-ui,sans-serif; color:#142131; outline:none }
+#gxWelcome p { font-size:14px; color:#485668; margin:6px 0 16px }
+#gxWelcome p:last-child,#gxWelcome p[role=status] { margin:14px 0 4px; font-size:13px }
+#gxWelcome p[role=alert] { color:#a0132a }
+#gxWelcome label { font-weight:700 }
+#gxWelcome select,#gxWelcome .gx-lang { width:100%; display:flex; align-items:center; gap:16px; padding:14px; background:white; border-radius:10px; border:1px solid #d2dbe3; margin:6px 0 12px; font-size:16px }
+#gxWelcome .gx-lang span { display:grid; place-items:center; width:44px; height:44px; border-radius:9px; background:var(--pref-soft); color:var(--pref-ink); font-size:22px }
+#gxWelcome .gx-lang::after { content:'›'; margin-left:auto; font-size:22px; color:var(--pref-ink) }
+#gxWelcome .gx-sample {
+  padding:16px 12px; color:white; font-weight:700; border-radius:12px;
+  background:repeating-radial-gradient(ellipse 125px 100px at 90% 140%,transparent 0 7px,#ffffff28 7.5px 8px,transparent 8.5px 10px),linear-gradient(120deg,#102034 28%,var(--pref-dark));
+}
+#gxWelcome .gx-confirm,#gxWelcome .gx-sample b { color:var(--pref-text); background:var(--pref-fill); border-radius:24px; padding:10px 14px }
+#gxWelcome .gx-confirm { border-radius:9px; width:100%; min-height:48px; font-size:15px }
+#gxWelcome .gx-choices { display:grid; grid-template-columns:repeat(5,1fr); gap:12px 0; margin:12px 0; padding:16px 3px 12px; border-radius:12px; background:white }
+#gxWelcome .gx-choices button { font-size:clamp(10px,2.9vw,12px); min-height:60px; background:white; border-radius:6px }
+#gxWelcome .gx-choices button::before { content:''; display:grid; place-items:center; margin:0 auto 7px; background:var(--chip); width:clamp(31px,9vw,38px); aspect-ratio:1; border-radius:50% }
+#gxWelcome .gx-choices [aria-pressed=true]::before { content:'✓'; color:var(--pref-text); background:var(--pref-start); outline:2px solid var(--pref-ink); outline-offset:2px; font-size:18px }
+@media(prefers-reduced-motion:no-preference) {
+  #gxWelcome[open] { animation:gx-arrive .18s ease-out }
+  @keyframes gx-arrive { from { opacity:0; translate:0 8px } }
+}
+[data-custom-accent] body #sideMenu .flex-1>.menu-item>div:first-child,
+[data-custom-accent] body #sideMenu>.flex-1>.menu-item>div:first-child .material-symbols-outlined,
+[data-custom-accent] body[data-view=wallet] #manualVerify summary,
+[data-custom-accent] body[data-view=wallet] #addFundsSection #policyAcceptLabel a,
+[data-custom-accent] .ma-avatar { color:var(--pref-ink)!important }
+[data-custom-accent] aside.desktop-sidebar>div:nth-child(2)>:is(a,button) { outline-color:var(--pref-vivid)!important }
+[data-custom-accent] .support-page :is(.tile img,.hero .set img) { filter:hue-rotate(var(--pref-turn)) }
+[data-custom-accent] .support-page .status.open,
+[data-custom-accent] .orders-page .order-card :is(.status-processing,.status-pending,.status-partial) {
+  color:var(--pref-ink)!important; outline-color:var(--pref-ink)!important; border-color:var(--pref-ink)!important;
+}
+[data-custom-accent] body[data-view=wallet] main .balance-card {
+  background:linear-gradient(110deg,#142333 30%,var(--pref-dark))!important;
+  position:relative; overflow:hidden;
+}
+[data-custom-accent] body[data-view=wallet] main .balance-card::before {
+  content:""; position:absolute; inset:0; pointer-events:none; background:var(--pref-vivid);
+  mask:url('/assets/waves.svg') right bottom -44px / 62% auto no-repeat; opacity:.6;
+}
+[data-custom-accent] body[data-view=wallet] #addFundsSection .pm-opt[aria-checked] {
+  border-color:color-mix(in srgb,var(--pref-ink) 50%,white)!important;
+}
+[data-custom-accent] body[data-view=wallet] #addFundsSection .pm-opt[aria-checked=true] {
+  border-color:var(--pref-ink)!important; outline-color:var(--pref-ink);
+}
+[data-custom-accent] .local-note,[data-custom-accent] .ma-avatar,
+[data-custom-accent] body[data-view=wallet] #addFundsSection #payBtn:is(.busy,:disabled),
+[data-custom-accent] body[data-view=wallet] #manualVerify #verifyBtn:disabled {
+  background:var(--pref-soft)!important; color:var(--pref-dark)!important;
+}
+[data-custom-accent] #payBtn.busy:before { color:var(--pref-text) }
+[data-custom-accent] #payBtn .orbit { border-color:var(--pref-vivid) }
+[data-custom-accent] #payBtn .orbit:before,[data-custom-accent] #payBtn .orbit:after { background:var(--pref-ink) }
+[data-custom-accent] #gx-rewards nav button[aria-pressed=true]::before { background:var(--pref-vivid) }
+[data-custom-accent] body[data-view] #gx-rewards .top-action[aria-pressed=true] {
+  background:var(--pref-fill); border-color:var(--pref-ink); color:var(--pref-text);
+}

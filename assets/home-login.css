@@ -169,7 +169,7 @@ body {
 }
 .login-label a { padding-block: 8px; margin-block: -8px; }
 .login-fields .iwrap { position: relative; }
-.login-fields input {
+.login-fields input, .login-fields select[name="country"] {
   display: block;
   width: 100%;
   min-height: 48px;
@@ -183,7 +183,7 @@ body {
   transition: border-color .18s;
 }
 .login-fields input::placeholder { color: var(--secondary); opacity: 1; }
-.login-fields input:focus { border-color: var(--link); }
+.login-fields input:focus, .login-fields select[name="country"]:focus { border-color: var(--link); }
 .login-fields #password { padding-right: 48px; }
 .login-fields .toggle-pwd {
   position: absolute;

@@ -338,9 +338,14 @@ async function start() {
 onAuthStateChanged(auth, (u) => {
   if (!u) { location.replace("/"); return; }
   if (user) return;
+  window.gxPersonalise?.start(u.uid);
   user = u;
   start();
 });
 </script>
+<script src="/assets/local-profile.js"></script>
+<link rel="stylesheet" href="/assets/personalise.css">
+<script src="/assets/hindi.js"></script>
+<script src="/assets/personalise.js"></script>
 </body>
 </html>

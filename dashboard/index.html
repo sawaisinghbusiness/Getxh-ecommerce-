@@ -3796,16 +3796,22 @@ onAuthStateChanged(auth, async (user) => {
       }
     }).catch(() => {});
 
-    getDoc(doc(db, "userData", currentUid)).then((snap) => {
+    const profileRef = doc(db, "userData", user.uid);
+    getDoc(profileRef).then((snap) => {
+      if (auth.currentUser?.uid !== user.uid) return;
       if (!snap.exists()) {
-        setDoc(doc(db, "userData", currentUid), {
-          username: username,
-          email: currentEmail,
-          uid: currentUid,
-          createdAt: serverTimestamp()
+        setDoc(profileRef, {
+          username, email: currentEmail, uid: user.uid, createdAt: serverTimestamp()
         }, { merge: true }).catch(() => {});
       }
-    }).catch(() => {});
+      return snap.data();
+    }).catch(() => null).then(profile => {
+      if (auth.currentUser?.uid !== user.uid) return;
+      window.gxPersonalise?.start(user.uid, {
+        profile,
+        saveCountry: countryCode => setDoc(profileRef, { countryCode, countryPending: false }, { merge: true })
+      });
+    });
 
     getDoc(doc(db, "users", currentUid)).then((snap) => {
       if (!snap.exists()) {
@@ -4415,5 +4421,9 @@ main { padding:20px 12px 110px !important; }
 <link rel="stylesheet" href="/assets/portal/session.css">
 <script src="/assets/portal/tab-sound.js"></script>
 <script src="/assets/portal/order-badge.js"></script>
+<script src="/assets/countries.js"></script>
+<link rel="stylesheet" href="/assets/personalise.css">
+<script src="/assets/hindi.js"></script>
+<script src="/assets/personalise.js"></script>
 </body>
 </html>

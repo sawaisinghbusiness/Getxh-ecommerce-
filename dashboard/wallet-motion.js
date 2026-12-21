@@ -12,6 +12,10 @@
   const tau = 2 * Math.PI;
   let width, height, frame, previous, visible = false, elapsed = 0;
 
+  let tint = '';
+  window.addEventListener('gx-accent', event => {
+    tint = event.detail ? event.detail.slice(1).match(/../g).map(n => parseInt(n, 16)).join(',') : '';
+  });
   function paint(ms) {
     const phase = tau * (ms % 8400) / 8400;
     const swell = (1 - Math.cos(phase)) / 2;
@@ -25,9 +29,9 @@
       const sweep = .26 + depth * .77 + .045 * Math.cos(angle);
       const band = Math.pow(Math.max(0, Math.cos(angle + 1.15)), 5);
       const ink = ctx.createLinearGradient(0, 0, 0, height);
-      ink.addColorStop(0, 'rgba(40,152,255,.28)');
-      ink.addColorStop(crest, 'rgba(100,211,255,' + (.49 + .48 * band) + ')');
-      ink.addColorStop(1, 'rgba(28,137,244,.38)');
+      ink.addColorStop(0, 'rgba(' + (tint || '40,152,255') + ',.28)');
+      ink.addColorStop(crest, 'rgba(' + (tint || '100,211,255') + ',' + (.49 + .48 * band) + ')');
+      ink.addColorStop(1, 'rgba(' + (tint || '28,137,244') + ',.38)');
       ctx.strokeStyle = ink;
       ctx.lineWidth = .72 + .58 * band;
       ctx.beginPath();

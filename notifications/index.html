@@ -73,6 +73,7 @@ onAuthStateChanged(auth, async user => {
     location.replace('/login.html');
     return;
   }
+  window.gxPersonalise?.start(user.uid);
   const feeds = await Promise.allSettled([
     getDoc(doc(db, 'app_config', 'live_updates')),
     getDoc(doc(db, 'Users', user.uid))
@@ -90,7 +91,7 @@ onAuthStateChanged(auth, async user => {
   renderNotifications(items);
   status.textContent = feeds.some(feed => feed.status === 'rejected')
     ? 'Some notifications could not be loaded. Refresh to try again.'
-    : items.length ? '' : 'No notifications yet';
+    : items.length ? '' : gxLabel('No notifications yet');
   status.hidden = !status.textContent;
 }, () => {
   status.textContent = 'Could not load notifications. Refresh to try again.';
@@ -149,5 +150,9 @@ function renderNotifications(items) {
   }
 }
 </script>
+<script src="/assets/local-profile.js"></script>
+<link rel="stylesheet" href="/assets/personalise.css">
+<script src="/assets/hindi.js"></script>
+<script src="/assets/personalise.js"></script>
 </body>
 </html>

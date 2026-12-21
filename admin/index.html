@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+  <script src="/assets/countries.js"></script>
   <meta charset="UTF-8">
   <link rel="icon" href="/GETXH WEB NEW LOGO.png" type="image/png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -1166,7 +1167,7 @@
           <div class="relative min-w-0 flex-1">
             <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"
               style="font-size:18px">search</span>
-            <input id="userSearch" oninput="searchUsers()" type="text" placeholder="Search by email, username, or UID…"
+            <input id="userSearch" oninput="searchUsers()" type="text" placeholder="Search users or country…"
               class="adm-field w-full pl-10" style="height:44px;" />
           </div>
           <button onclick="loadAllUsers()" title="Refresh users" aria-label="Refresh users"
@@ -1182,6 +1183,10 @@
             showing</p>
           <p id="subTabDesc" class="m-0 text-slate-400 font-normal">App Registered Users (with login details)</p>
         </div>
+        <details class="mb-3 text-xs">
+          <summary class="cursor-pointer py-3 font-bold">Users by country</summary>
+          <div id="countryCounts" class="flex flex-wrap gap-2 pb-3"></div>
+        </details>
         <div id="usersList" class="space-y-2">
           <div
             style="background:#18181b;border:1px solid #27272a;border-radius:12px;padding:32px;text-align:center;color:#71717a;">
@@ -3024,6 +3029,25 @@
       searchUsers();
     }
 
+    const countriesByUid = new Map();
+    function countryFor(user) {
+      return gxCountries.label(countriesByUid.get(user.uid));
+    }
+    function showCountryCounts(users) {
+      const counts = new Map();
+      for (const user of users) {
+        const name = countryFor(user);
+        counts.set(name, (counts.get(name) || 0) + 1);
+      }
+      const labels = Array.from(counts).sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      document.getElementById('countryCounts').replaceChildren(...labels.map(([name, count]) => {
+        const item = document.createElement('span');
+        item.className = 'rounded-lg border border-white/10 px-3 py-2';
+        item.textContent = name + ' · ' + count;
+        return item;
+      }));
+    }
+
     function loadAllUsers() {
       if (!window._db || !window._collection || !window._onSnapshot) {
         console.warn("Firestore not ready for loadAllUsers yet");
@@ -3084,9 +3108,11 @@
       var qApp = window._collection(window._db, 'userData');
       _unsubAppUsers = window._onSnapshot(qApp, function(snap) {
         var appUsers = [];
+        countriesByUid.clear();
         snap.forEach(function(d) {
           var data = d.data();
           var uid = data.uid || d.id;
+          countriesByUid.set(d.id, data.countryCode);
           var uObj = Object.assign({ uid: uid }, data);
           registerUserInfo(uid, data);
           appUsers.push(uObj);
@@ -3122,13 +3148,14 @@
           var name  = (u.username || info.username || '').toLowerCase();
           var mob   = (u.mobile || info.mobile || '').toLowerCase();
           var uid   = (u.uid || '').toLowerCase();
-          return email.includes(q) || name.includes(q) || mob.includes(q) || uid.includes(q);
+          return email.includes(q) || name.includes(q) || mob.includes(q) || uid.includes(q) || countryFor(u).toLowerCase().includes(q);
         });
         renderUsersList(filtered);
       }, 150);
     }
 
     function renderUsersList(users) {
+      showCountryCounts(users);
       var countEl = document.getElementById('userCountLabel');
       if (countEl) countEl.textContent = users.length;
       var el = document.getElementById('usersList');
@@ -3192,6 +3219,7 @@
               + '</div>'
             + '</div>'
 
+            + '<div class="user-country" style="font-size:13px;overflow-wrap:anywhere"><span class="user-bal-label">Country</span> <strong>' + escHtml(countryFor(u)) + '</strong></div>'
             /* Right: Balance + Action Buttons */
             + '<div class="user-card-actions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">'
               + '<div class="user-bal-chip">'
