@@ -22,7 +22,7 @@ body .bnav-fab { background:black!important; color:white!important; }
 html,body{background:var(--canvas)!important}
 .dashboard-scroll-area,body .bnav{color:var(--ink);font:500 14px/1.5 "Plus Jakarta Sans",sans-serif}
 .dashboard-scroll-area .dashboard-header{position:static;animation:none;padding:16px 18px;max-width:1190px}
-.dashboard-header .dashboard-logo{display:flex;align-items:center;height:48px;width:132px}
+.dashboard-header .dashboard-logo{position:relative;display:flex;align-items:center;height:48px;width:132px}
 .dashboard-logo img{width:100%;height:auto;pointer-events:none}
 .dashboard-header .dashboard-header-actions{gap:5px;color:var(--ink)}
 .dashboard-header-actions :is(button,a){min-width:44px;min-height:44px;align-items:center;justify-content:center;border:0;padding:0}
