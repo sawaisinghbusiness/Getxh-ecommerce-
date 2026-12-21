@@ -57,10 +57,11 @@
             <b id="timer"></b>
           </span>
         </div>
-        <p class="msg">Use any UPI app to pay the exact amount shown. Return here after paying.</p>
+        <p class="msg">Pay the exact amount with your UPI app. Then verify the payment using its UTR.</p>
         <div id="qrBox" class="qr" role="img" aria-label="UPI payment QR code"></div>
-        <p id="progress" class="feedback" role="status">Waiting for payment. We’ll update this page.</p>
+        <p id="progress" class="feedback" role="status">Already paid? Verify with the UTR from your UPI app.</p>
         <div class="actions">
+          <a class="primary" href="/wallet/?utr=1">Verify with UTR</a>
           <button id="checkBtn" class="primary" type="button">Check payment status</button>
           <button id="cancelBtn" type="button">Cancel payment</button>
         </div>
@@ -249,28 +250,19 @@ function tick() {
     $("progress").textContent = "Time is up. Checking the final payment status…";
     $("cancelBtn").hidden = true;
   }
-  if (left === 0) poll(); // the server decides; asking once at zero shows the right message at once
-}
 
-function alertAdmin(amount, utr) {
-  try {
-    fetch("https://backend-for-email-verification-code-vwip.onrender.com/api/telegram-alert", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ type: "payment", data: { amount: Number(amount), utr, method: "BharatPe UPI / QR", username: user.displayName || (user.email || "").split("@")[0] || "User", email: user.email || "" } })
-    }).catch(() => {});
-  } catch (_) {}
 }
 
 async function poll(manual = false) {
   if (done || polling || !user) return;
   polling = true;
+  delete $("progress").dataset.unavailable;
   $("confirmCancelBtn").setAttribute("aria-disabled", "true");
   try {
     const { res, data } = await api("/wallet/qr/" + encodeURIComponent(id));
     if (done) return;
     if (res.status === 404) return showResult("missing");
     if (data.status === "paid") {
-      alertAdmin(data.amount || checkout.amount, data.utr || "");
       return showResult("paid", data);
     }
     if (["expired", "cancelled", "failed"].includes(data.status)) return showResult(data.status, data);
@@ -278,10 +270,11 @@ async function poll(manual = false) {
     if (!$("vLoading").hidden) show("vQr");
     if (!$("qrBox").hidden) {
       $("progress").textContent = manual
-        ? "Still waiting for payment. If you’ve paid, don’t pay again."
-        : "Waiting for payment. We’ll update this page.";
+        ? "If you’ve paid, verify with the UTR from your UPI app. Don’t pay again."
+        : "Already paid? Verify with the UTR from your UPI app.";
     }
   } catch (_) {
+    $("progress").dataset.unavailable = "true";
     if (!$("vLoading").hidden) return showResult("unknown");
     $("progress").textContent = "Can’t check the status right now. We’ll retry automatically. Don’t pay again.";
   } finally {
@@ -315,9 +308,20 @@ $("confirmCancelBtn").onclick = async () => {
   // it may have been paid while the question was open: look once more before cancelling
   await poll();
   if (done) return;
-  done = true; stopTimers();
-  try { await api("/wallet/qr/" + encodeURIComponent(id) + "/cancel", { method: "POST" }); } catch (_) {}
-  location.href = "/wallet/";
+  if ($("progress").dataset.unavailable === "true") {
+    $("confirmHint").textContent = "Couldn’t confirm the payment status. If you paid, close this dialog and verify with the UTR.";
+  } else {
+    try {
+      const { res, data } = await api("/wallet/qr/" + encodeURIComponent(id) + "/cancel", { method: "POST" });
+      if (!res.ok || !["paid", "expired", "cancelled", "failed"].includes(data.status)) throw new Error("Unknown status");
+      return showResult(data.status, data);
+    } catch {
+      $("confirmHint").textContent = "Cancellation could not be confirmed. Check your connection or verify with the UTR if you paid.";
+    }
+  }
+  $("keepBtn").disabled = false;
+  $("confirmCancelBtn").disabled = false;
+  $("confirmCancelBtn").textContent = "Yes, cancel payment";
 };
 
 // Back from the UPI app on the same phone: look right away instead of waiting for the next tick.

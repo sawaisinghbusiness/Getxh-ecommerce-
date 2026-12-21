@@ -2,6 +2,23 @@
 (() => {
   const button = document.querySelector('.login-fields .btn-google');
   if (!button) return;
+  let transition;
+  window.gxGoogleTransition = active => {
+    if (!active) {
+      transition?.close();
+      return;
+    }
+    if (!transition) {
+      transition = document.createElement('dialog');
+      transition.className = 'gx-google-transition';
+      transition.setAttribute('aria-label', 'Signing in to GETXH');
+      transition.innerHTML = '<div role="status"><span aria-hidden="true"></span><p>Getting your account ready…</p></div>';
+      transition.addEventListener('cancel', event => event.preventDefault());
+      document.body.append(transition);
+    }
+    if (!transition.open) transition.showModal();
+  };
+  window.addEventListener('pageshow', event => { if (event.persisted) window.gxGoogleTransition(false); });
   const logo = button.querySelector('svg');
   const label = button.querySelector('.google-label');
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
@@ -19,7 +36,7 @@
 
   // On mobile, Back can restore the page before Firebase settles the popup.
   function resume() {
-    if (current?.opened && !document.hidden) reset(current);
+    if (current?.opened && !document.hidden && !transition?.open) reset(current);
   }
   window.addEventListener('focus', resume);
   document.addEventListener('visibilitychange', resume);

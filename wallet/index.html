@@ -287,7 +287,7 @@
       .skeleton { animation: none !important; }
     }
   </style>
-  <script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(r=>{r.forEach(reg=>reg.unregister())})}</script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"/>
@@ -834,26 +834,6 @@ function showPopupState(state, msg) {
   }
 }
 
-// Instant Telegram alert to the admin
-function notifyAdminPayment(amount, utr) {
-  try {
-    fetch("https://backend-for-email-verification-code-vwip.onrender.com/api/telegram-alert", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        type: "payment",
-        data: {
-          amount: Number(amount),
-          utr,
-          method: "BharatPe UPI / QR",
-          username: currentUser.displayName || currentUser.email?.split("@")[0] || "User",
-          email: currentUser.email || ""
-        }
-      })
-    }).catch(() => {});
-  } catch (_) {}
-}
-
 window.closeVerifyPopup = function() {
   document.getElementById("verifyPopup").classList.remove("active");
   showPopupState("loading");
@@ -905,8 +885,6 @@ window.verifyPayment = async function() {
 
     if (data.status === "success") {
       const creditedUtr = data.utr || String(utr).trim();
-
-      notifyAdminPayment(Number(data.amount || amount), creditedUtr);
 
       // Populate success popup
       const popupAmt = document.getElementById("popupAmount");

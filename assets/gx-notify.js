@@ -103,10 +103,14 @@
     if (typeof u !== 'string') return '';
     u = u.trim();
     if (!u || u.length > 500) return '';
-    if (u.charAt(0) === '/' && u.charAt(1) !== '/') return u;
     try {
-      var x = new URL(u);
-      return x.protocol === 'https:' && !x.username && !x.password ? x.toString() : '';
+      const x = new URL(u, location.origin);
+      if (x.username || x.password) return '';
+      if (x.origin === location.origin) {
+        const path = x.pathname + x.search + x.hash;
+        return path.startsWith('//') ? x.href : path;
+      }
+      return /^https:\/\//i.test(u) && x.protocol === 'https:' ? x.href : '';
     } catch (e) { return ''; }
   }
   function node(tag, cls, text) {
@@ -218,7 +222,7 @@
   }
 
   function pump() {
-    if (current || !queue.length) return;
+    if (current || !queue.length || document.documentElement.matches("[data-setup-pending],[data-celebrating]")) return;
     if (!document.body) { document.addEventListener('DOMContentLoaded', pump, { once: true }); return; }
     injectCss();
     show(queue.shift());
@@ -320,6 +324,7 @@
   }
   // A non-animated card for previews (the admin "Updates" page).
   gxNotify.createCard = function (opts) { injectCss(); return build(normalize(opts), true).card; };
+  gxNotify.resume = pump;
   gxNotify.readHistory = readHistory;
   gxNotify.closeAll = function () { queue.length = 0; if (current) current.close('closeAll'); };
   gxNotify.kinds = Object.keys(KINDS);

@@ -16,4 +16,5 @@ jobs:
             if curl -fsS -X POST --max-time 120 https://backend-for-api-connect-g8ta.onrender.com/public/blogs/publish-due; then exit 0; fi
             sleep 20
           done
-          echo "::warning::Backend did not answer; the next run will try again."
+          echo "::error::Backend did not answer; the next run will retry."
+          exit 1

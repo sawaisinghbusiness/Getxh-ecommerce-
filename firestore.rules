@@ -7,8 +7,8 @@ service cloud.firestore {
     }
 
     function isAdmin() {
-      return isSignedIn() &&
-        (request.auth.uid == "XVQ4WNIRyKbJz7HCDUmU0Lv9squ2" || request.auth.token.email == "agency@getxh.in");
+      return isSignedIn() && request.auth.token.email_verified == true &&
+        (request.auth.token.get('admin', false) == true || request.auth.uid == "XVQ4WNIRyKbJz7HCDUmU0Lv9squ2");
     }
 
     function isOwner(userId) {
@@ -16,7 +16,7 @@ service cloud.firestore {
     }
 
     function onlyChanged(keys) {
-      return request.resource.data.diff(resource.data).changedKeys().hasOnly(keys);
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
     }
 
     // ── 1. Users Wallet & Balance ──
@@ -42,30 +42,41 @@ service cloud.firestore {
         (!('balance' in request.resource.data) || (request.resource.data.balance >= 0 && request.resource.data.balance <= 500));
       allow update: if isOwner(userId) &&
         !('password' in request.resource.data) &&
-        onlyChanged(['username', 'mobile', 'email', 'uid', 'createdAt', 'authProvider']);
+        onlyChanged(['username', 'mobile', 'email', 'uid', 'createdAt', 'authProvider']) &&
+        request.resource.data.uid == request.auth.uid;
       allow delete: if isAdmin();
     }
 
     // ── 3. Orders ──
     // SECURITY: Orders are created by the server (/order) with the server-side price.
-    //           Users can only update status-related fields on their own orders.
+    //           Order status is written by the trusted backend.
     match /orders/{orderId} {
       allow read: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
       allow create: if isAdmin();
-      allow update: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid &&
-        onlyChanged(['status', 'apiStatus', 'updatedAt', 'remains', 'start_count', 'end_count', 'completedAt']));
+      allow update: if isAdmin();
       allow delete: if isAdmin();
     }
 
     // ── 4. Tickets & Support ──
     match /tickets/{ticketId} {
       allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
-      allow read, update, delete: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow read: if isAdmin() || isOwner(resource.data.userId);
+      allow update: if isAdmin() || (isOwner(resource.data.userId) &&
+        onlyChanged(['status']) && resource.data.status == 'open' && request.resource.data.status == 'closed');
+      allow delete: if isAdmin();
     }
 
     // ── 5. Messages ──
     match /messages/{messageId} {
-      allow create: if isSignedIn() && request.resource.data.senderId == request.auth.uid;
+      allow create: if isAdmin() || (isSignedIn() && request.resource.data.senderId == request.auth.uid &&
+        request.resource.data.sender == 'user' &&
+        request.resource.data.keys().hasOnly(['ticketId','senderId','sender','text','message','createdAt']) &&
+        request.resource.data.text is string && request.resource.data.text.size() > 0 &&
+        request.resource.data.text.size() <= 300 &&
+        request.resource.data.get('message', request.resource.data.text) == request.resource.data.text &&
+        request.resource.data.createdAt is int &&
+        getAfter(/databases/$(database)/documents/tickets/$(request.resource.data.ticketId)).data.userId == request.auth.uid &&
+        getAfter(/databases/$(database)/documents/tickets/$(request.resource.data.ticketId)).data.status == 'open');
       allow read: if isAdmin() || (isSignedIn() && exists(/databases/$(database)/documents/tickets/$(resource.data.ticketId)) && get(/databases/$(database)/documents/tickets/$(resource.data.ticketId)).data.userId == request.auth.uid);
     }
 
@@ -96,9 +107,9 @@ service cloud.firestore {
     match /walletTxns/{txnId} {
       allow list: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
       allow get: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid);
-      allow create: if isSignedIn() && request.resource.data.uid == request.auth.uid;
+      allow create: if isAdmin();
       allow update: if isAdmin() || (isSignedIn() && resource.data.uid == request.auth.uid &&
-        request.resource.data.diff(resource.data).changedKeys().hasOnly(['notified']));
+        onlyChanged(['notified']) && request.resource.data.notified == true);
       allow delete: if isAdmin();
     }
 
@@ -113,7 +124,7 @@ service cloud.firestore {
     // ── 11. App Config & Dynamic Services Catalog ──
     // SECURITY: Only admin can write. Was previously writable by any signed-in user.
     match /app_config/{configId} {
-      allow read: if true;
+      allow read: if isAdmin() || configId in ['services_catalog', 'live_updates', 'ai_assistant'];
       allow write: if isAdmin();
     }
 
@@ -124,7 +135,9 @@ service cloud.firestore {
       // SECURITY: Non-admin can ONLY update click/conversion counters, nothing else.
       // Changed hasAny → hasOnly to prevent piggybacking other field changes.
       allow update: if isAdmin() || (
-        request.resource.data.diff(resource.data).changedKeys().hasOnly(['clicks', 'lastClickedAt', 'conversions', 'lastReferralAt'])
+        onlyChanged(['clicks', 'lastClickedAt']) &&
+        request.resource.data.clicks == resource.data.get('clicks', 0) + 1 &&
+        request.resource.data.lastClickedAt is int
       );
 
       // SECURITY: Click tracking — require minimum data validation.

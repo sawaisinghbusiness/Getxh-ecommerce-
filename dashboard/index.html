@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.setAttribute('data-setup-pending','');</script>
+<link rel="stylesheet" href="/assets/setup-transition.css">
+<style>
+#gxSetupLoading { display:none; }
+html[data-setup-pending] body > :not(#gxSetupLoading,#gxWelcome) { visibility:hidden!important; }
+html[data-setup-pending] body:not(:has(#gxWelcome[open])) #gxSetupLoading { display:grid; }
+html[data-setup-pending] #gxWelcome[open] { visibility:visible; }
+</style>
 <meta charset="UTF-8">
 <script src="/assets/local-profile.js"></script>
 <script src="/assets/appearance.js"></script>
@@ -29,7 +37,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&family=Lexend:wght@100..900&display=swap" rel="stylesheet">
 <script src="/assets/default-services.js"></script>
 <link rel="stylesheet" href="/assets/portal/alerts.css?v=2">
-<script src="/assets/gx-notify.js?v=5" data-customer></script>
+<script src="/assets/gx-notify.js?v=6" data-customer></script>
 <script defer src="/assets/portal/inbox.js"></script>
 
 <style>
@@ -603,7 +611,7 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
 #newOrderSection #rippleEl { background: rgba(0,0,0,0.08) !important; }
 
 </style>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(r=>{r.forEach(reg=>reg.unregister())})}</script>
+
   <style>body{opacity:0;transition:opacity .18s ease}</style>
 
 <!-- Brand Loader CSS -->
@@ -1112,6 +1120,7 @@ main { padding:20px 12px 110px !important; }
 </head>
 
 <body class="bg-[#0b1220] text-white">
+<div id="gxSetupLoading" role="status"><span aria-hidden="true"></span>Getting your account ready…</div>
 
 <!-- Brand Loader -->
 <div id="gx-loader" role="status" aria-label="Loading dashboard">
@@ -3127,16 +3136,6 @@ async function placeFreeOrder() {
       return;
     }
 
-    // Telegram alert to the admin (price 0)
-    try {
-      fetch('https://backend-for-email-verification-code-vwip.onrender.com/api/telegram-alert', {
-        method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type: 'order', data: {
-          id: data.order || data.orderDocId, userEmail: window.currentEmail || '',
-          service: (data.serviceName || 'Service') + ' (FREE offer)', price: 0, quantity: data.quantity, link
-        } })
-      }).catch(() => {});
-    } catch (_) {}
 
 
     document.getElementById('smOrderId').textContent = data.order ? '#' + data.order : 'Confirmed';
@@ -3275,24 +3274,6 @@ async function placeOrder(serviceId) {
 
       // The start count is read from Instagram by the server right after the order is saved
 
-      // Trigger instant Telegram alert to admin
-      try {
-        fetch('https://backend-for-email-verification-code-vwip.onrender.com/api/telegram-alert', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            type: 'order',
-            data: {
-              id: orderId || orderDocId,
-              userEmail: (window.auth && window.auth.currentUser) ? window.auth.currentUser.email : (window.currentEmail || ''),
-              service: data.serviceName || (_selSvc ? _selSvc.name.replace(/\|.*/, '').trim() : '—'),
-              price: chargedPrice,
-              quantity: data.quantity || parseInt(quantity),
-              link: link
-            }
-          })
-        }).catch(() => {});
-      } catch (_) {}
 
       // Show the new balance right away (the Users snapshot listener will confirm it)
       const oldBal = (window._currentBalance !== null) ? window._currentBalance : 0;
@@ -3494,10 +3475,6 @@ orderControl.addEventListener('click', function(e) {
               window._currentBalance = data.balance;
               if (typeof window.animateDashboardBalance === 'function') window.animateDashboardBalance(old, data.balance, false);
             }
-            fetch('https://backend-for-email-verification-code-vwip.onrender.com/api/telegram-alert', {
-              method: 'POST', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ type: 'order', data: { id: orderId || data.orderDocId, userEmail: window.auth.currentUser.email || window.currentEmail || '', service: data.serviceName || out[i].name, price: typeof data.price === 'number' ? data.price : r.price, quantity: data.quantity || r.qty, link: r.link } })
-            }).catch(() => {});
           } else {
             out[i].ok = false; out[i].msg = String(data.error || data.message || 'Failed (' + res.status + ')').slice(0, 60);
           }
@@ -3680,7 +3657,9 @@ function initDefaultSelection() {
   renderNetworks();
   if (typeof CATEGORIES !== 'undefined' && CATEGORIES.length > 0) {
     if (!_selCat) {
-      selectCategory(CATEGORIES[0]);
+      const available = category => (SERVICES[category.id] || []).some(service => service.status !== 'inactive');
+      const category = CATEGORIES.find(c => c.id === 'welcome-offer' && available(c)) || CATEGORIES.find(available);
+      if (category) selectCategory(category);
     } else if (!_selSvc && SERVICES[_selCat] && SERVICES[_selCat].length > 0) {
       selectService(SERVICES[_selCat].find(s => s.status !== 'inactive'));
     }
@@ -3715,7 +3694,11 @@ window.logout = function() {
 // ── ORDER TRACKING ──
 async function checkStatus(orderId) {
   try {
-    const res  = await fetch('https://backend-for-api-connect-g8ta.onrender.com/status/' + orderId);
+    const token = await window.auth.currentUser.getIdToken();
+    const res = await fetch('https://backend-for-api-connect-g8ta.onrender.com/status/' + encodeURIComponent(orderId), {
+      headers: { Authorization: 'Bearer ' + token }
+    });
+    if (!res.ok) return;
     const data = await res.json();
 
 
@@ -4044,11 +4027,6 @@ onAuthStateChanged(auth, async (user) => {
   window.currentEmail = currentEmail;
   window._formUid = user.uid;
   window.gxInbox?.bind(user.uid);
-  startUpdatesFeed(user.uid);
-  // Free views from an admin link: claimed here in the background, then selected for the user.
-  claimPendingFreeLink(user)
-    .then(() => claimSignupOffer(user))
-    .finally(() => { try { window.refreshFreeOffers(true); } catch (_) {} });
   if (typeof window._restoreFormForUser === 'function') window._restoreFormForUser(user.uid);
 
   // Fail-safe: Ensure user document exists in Firestore for Admin Panel visibility
@@ -4080,10 +4058,18 @@ onAuthStateChanged(auth, async (user) => {
       return snap.data();
     }).catch(() => null).then(profile => {
       if (auth.currentUser?.uid !== user.uid) return;
-      window.gxPersonalise?.start(user.uid, {
+      return window.gxPersonalise?.start(user.uid, {
         profile,
         saveCountry: countryCode => setDoc(profileRef, { countryCode, countryPending: false }, { merge: true })
       });
+    }).finally(() => {
+      if (auth.currentUser?.uid !== user.uid) return;
+      document.documentElement.removeAttribute('data-setup-pending');
+      window.gxNotify?.resume();
+      startUpdatesFeed(user.uid);
+      claimPendingFreeLink(user)
+        .then(() => claimSignupOffer(user))
+        .finally(() => window.refreshFreeOffers?.(true));
     });
 
     getDoc(doc(db, "users", currentUid)).then((snap) => {
@@ -4529,7 +4515,7 @@ const _OTP  = "https://backend-for-email-verification-code-vwip.onrender.com";
 <script src="/assets/countries.js"></script>
 
 <script src="/assets/hindi.js"></script>
-<script src="/dashboard/celebration.js?v=2"></script>
+<script src="/dashboard/celebration.js?v=3"></script>
 <script src="/assets/personalise.js?v=paint-1"></script>
 </body>
 </html>

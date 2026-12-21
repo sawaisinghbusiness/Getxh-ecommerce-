@@ -24,6 +24,7 @@ export function connectGoogleSignIn(auth, db) {
     if (errBox) errBox.style.display = "none";
     try {
       const result = await signInWithPopup(auth, googleProvider);
+      window.gxGoogleTransition?.(true);
       const user = result.user;
       const email = normalizeEmail(user.email);
       const username = user.displayName || (email ? email.split("@")[0] : "User");
@@ -32,6 +33,7 @@ export function connectGoogleSignIn(auth, db) {
       try {
         const uSnap = await getDoc(doc(db, "users", user.uid));
         if (uSnap.exists() && uSnap.data().disabled === true) {
+          window.gxGoogleTransition?.(false);
           await signOut(auth);
           sessionStorage.removeItem("getxh_user_logged_in");
           localStorage.removeItem("getxh_user_logged_in");
@@ -51,17 +53,17 @@ export function connectGoogleSignIn(auth, db) {
       saveSession(user, email);
 
       // Save user to MongoDB in background
-      fetch("https://backend-for-email-verification-code-vwip.onrender.com/save-user", {
+      user.getIdToken().then(token => fetch("https://backend-for-email-verification-code-vwip.onrender.com/save-user", {
         method: "POST",
         keepalive: true,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
         body: JSON.stringify({
           uid: user.uid,
           email: email,
           mobile: "",
           username: username
         })
-      }).catch(() => {});
+      })).catch(() => {});
 
       // Ensure Firestore records exist for Admin Panel & Dashboard
       try {
@@ -125,17 +127,6 @@ export function connectGoogleSignIn(auth, db) {
         }
         await Promise.allSettled(writes);
 
-        // Instant Telegram alert to admin for a brand-new Google signup
-        if (isNewUser) {
-          try {
-            window.__gxAlertP = fetch("https://backend-for-email-verification-code-vwip.onrender.com/api/telegram-alert", {
-              method: "POST",
-              keepalive: true,
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ type: "user", data: { email: email, name: username, phone: "" } })
-            }).catch(() => {});
-          } catch (_) {}
-        }
 
         // Welcome bonus is granted server-side after the referral is verified
         try {
@@ -159,10 +150,9 @@ export function connectGoogleSignIn(auth, db) {
         console.warn("Firestore user sync warning:", e);
       }
 
-      // Give the admin alert a moment to leave before the page changes (keepalive covers the rest)
-      await Promise.race([window.__gxAlertP || Promise.resolve(), new Promise(r => setTimeout(r, 2500))]);
       window.location.replace("/dashboard");
     } catch (err) {
+      window.gxGoogleTransition?.(false);
       window._gxGoogleSignIn = false;
       console.error("Google sign in error:", err);
       // Already signed in (only the later steps failed): don't strand the user on the login page

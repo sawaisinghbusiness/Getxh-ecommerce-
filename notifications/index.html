@@ -68,6 +68,7 @@ let items = [];
 let failed = false;
 let filter = 'all';
 let request = 0;
+let loaded = false;
 
 function showState(title, detail = '', canRetry = false) {
   state.hidden = !title;
@@ -99,10 +100,14 @@ async function load(user) {
     inbox: inbox.value?.data()?.inbox
   });
   failed = broadcasts.status === 'rejected' || inbox.status === 'rejected';
+  loaded = true;
   render();
   gxInbox.markOpened(user.uid, items);
 }
 retry.onclick = () => load(auth.currentUser);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && loaded && auth.currentUser) load(auth.currentUser);
+});
 onAuthStateChanged(auth, load, () => showState('Could not load notifications.', 'Check your connection and try again.', true));
 
 filters.addEventListener('click', event => {

@@ -16,7 +16,7 @@
 
 
 
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(r=>{r.forEach(reg=>reg.unregister())})}</script>
+
 <link rel="stylesheet" href="/assets/home-login.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
 <link rel="stylesheet" href="/assets/getxh.css">
@@ -201,14 +201,14 @@ async function verifyOTP() {
 
     const data = await res.json().catch(() => ({}));
 
-    if (res.ok && (data.success || data.status === "success" || data.valid || data.message === "OTP verified")) {
+    if (res.ok && data.success && typeof data.proof === "string") {
       showInfo("OTP verified successfully! Redirecting…");
       try {
         sessionStorage.setItem("gx_reset_email", email);
-        sessionStorage.setItem("gx_reset_otp", otp);
+        sessionStorage.setItem("gx_reset_proof", data.proof);
       } catch(e){}
       setTimeout(() => {
-        window.location.href = `/reset-password?email=${encodeURIComponent(email)}&otp=${encodeURIComponent(otp)}`;
+        window.location.href = "/reset-password/";
       }, 600);
     } else {
       const msg = data.error || data.message || "Incorrect OTP. Please check and try again.";

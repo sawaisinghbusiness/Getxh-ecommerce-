@@ -66,7 +66,7 @@
     ctx.restore();
   }
 
-  function launch(canvas, audio) {
+  function launch(canvas, audio, finished) {
     const ctx = canvas.getContext('2d');
     const w = innerWidth, h = innerHeight, scale = Math.min(devicePixelRatio || 1, 2);
     canvas.width = w * scale;
@@ -84,6 +84,7 @@
     function cleanup() {
       cancelAnimationFrame(frame);
       canvas.remove();
+      finished();
       audio?.close().catch(() => {});
       window.removeEventListener('pagehide', cleanup);
       document.removeEventListener('visibilitychange', cleanup);
@@ -99,11 +100,11 @@
             source.buffer = pop(audio, side);
             source.playbackRate.value = .84;
             source.connect(audio.destination);
-            source.start(base + delay(side) * 1.3);
+            source.start(base + delay(side) * 2.05);
           }
         }
       }
-      const elapsed = (now-start)/1300;
+      const elapsed = (now-start)/2050;
       ctx.clearRect(0, 0, w, h);
       for (const side of sides) {
         const local = elapsed - delay(side);
@@ -169,7 +170,7 @@
       canvas.id = 'gxCelebration';
       canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:100000';
       document.body.append(canvas);
-      launch(canvas, audio);
+      return new Promise(resolve => launch(canvas, audio, resolve));
     };
   };
 })();
