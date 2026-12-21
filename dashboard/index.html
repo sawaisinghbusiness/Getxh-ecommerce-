@@ -867,6 +867,13 @@ document.getElementById('balanceToggle').addEventListener('click', function () {
   });
 });
 </script>
+<div class="order-column">
+  <div id="platformCard" class="platform-card" role="group" aria-label="Filter categories by platform">
+    <button type="button" id="allNetworks" data-platform="" aria-pressed="true">
+      <span class="material-symbols-outlined" aria-hidden="true">apps</span>All
+    </button>
+    <div class="networks" id="networks"></div>
+  </div>
 <div id="newOrderSection" class="w-full"
   style="background:#0b1422;border-radius:8px;padding:16px;
          border:1px solid rgba(255,255,255,0.06);
@@ -906,7 +913,6 @@ document.getElementById('balanceToggle').addEventListener('click', function () {
   <div style="background:#0e1629;border:1px solid rgba(255,255,255,0.06);border-radius:8px;margin-bottom:16px;">
     <div style="padding:10px;">
 
-      <div class="networks" id="networks" role="group" aria-label="Filter categories by platform"></div>
       <!-- CATEGORY -->
       <div class="category-field" style="margin-bottom:15px;">
         <p class="picker-heading" style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#94a3b8;margin-bottom:10px;white-space:nowrap;display:block;">Category</p>
@@ -1135,6 +1141,7 @@ document.getElementById('balanceToggle').addEventListener('click', function () {
     </div>
   </div>
   </div><!-- /newOrderSection -->
+</div><!-- /order-column -->
 
 <!-- ORDER TRACKING CARD -->
 <style>
@@ -2035,7 +2042,7 @@ function closeAccountPopup() {
     document.body.style.touchAction = '';
   }, 200);
 }
-function scrollToNewOrder() { document.getElementById('newOrderSection').scrollIntoView({behavior:'smooth'}); closeMenu(); }
+function scrollToNewOrder() { document.querySelector('.order-column').scrollIntoView({behavior:'smooth'}); closeMenu(); }
 function logout() {
   const p = document.getElementById('logoutConfirmPopup');
   clearTimeout(p._logoutTimer);
@@ -2106,6 +2113,7 @@ function switchOrderTab(t) {
   if (tabNew) tabNew.className = isNew ? on : off;
   if (tabMass) tabMass.className = isNew ? off : on;
   const sw = document.getElementById('singleOrderWrap'), mw = document.getElementById('massOrderWrap');
+  document.getElementById('platformCard').hidden = !isNew;
   if (sw) sw.style.display = isNew ? '' : 'none';
   if (mw) mw.style.display = isNew ? 'none' : 'block';
 }
@@ -2136,22 +2144,31 @@ function renderNetworks() {
   if (!keys.includes(activeNetwork)) activeNetwork = '';
   if (root.dataset.keys !== keys.join()) {
     root.dataset.keys = keys.join();
-    root.innerHTML = keys.map(key => `<button type="button" title="${networks[key]}" aria-label="${networks[key]}" data-platform="${key}"><img src="/assets/portal/${key}.svg" alt=""></button>`).join('');
-    root.onclick = event => {
-      const button = event.target.closest('[data-platform]');
-      if (!button) return;
-      const key = button.dataset.platform;
-      activeNetwork = activeNetwork === key ? '' : key;
-      clearGlobalSearch(false);
-      closeSvcDrop();
-      const first = CATEGORIES.find(c => matchesNetwork(c) && (SERVICES[c.id] || []).some(service => service.status !== 'inactive'));
-      if (activeNetwork && first) selectCategory(first);
-      else closeCatDrop();
-      buildCategoryDropdown();
-    };
+    root.innerHTML = keys.map(key => `
+      <button type="button" data-platform="${key}">
+        <img src="/assets/portal/${key}.svg" alt="">${networks[key]}
+      </button>`).join('');
   }
+  document.getElementById('allNetworks').setAttribute('aria-pressed', String(!activeNetwork));
   for (const button of root.children) button.setAttribute('aria-pressed', String(button.dataset.platform === activeNetwork));
 }
+
+document.getElementById('platformCard').addEventListener('click', event => {
+  const button = event.target.closest('button[data-platform]');
+  if (!button) return;
+  activeNetwork = button.dataset.platform;
+  clearGlobalSearch(false);
+  closeSvcDrop();
+  closeCatDrop();
+  const first = CATEGORIES.find(c => matchesNetwork(c) && (SERVICES[c.id] || []).some(service => service.status !== 'inactive'));
+  if (first && first.id !== _selCat) selectCategory(first);
+  buildCategoryDropdown();
+  const rail = document.getElementById('networks');
+  rail.scrollTo({
+    left: activeNetwork ? button.offsetLeft : 0,
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+  });
+});
 
 function buildCategoryDropdown() {
   renderNetworks();
@@ -4410,7 +4427,7 @@ main { padding:20px 12px 110px !important; }
 }
 </style>
 <link rel="stylesheet" href="/dashboard/order-motion.css">
-<link rel="stylesheet" href="/dashboard/dashboard.css?v=compact-1">
+<link rel="stylesheet" href="/dashboard/dashboard.css?v=platform-2">
 <link rel="stylesheet" href="/dashboard/receipt.css">
 <script src="/dashboard/receipt.js"></script>
 <script src="/assets/local-profile.js"></script>
@@ -4423,6 +4440,7 @@ main { padding:20px 12px 110px !important; }
 <script src="/assets/portal/order-badge.js"></script>
 <script src="/assets/countries.js"></script>
 <link rel="stylesheet" href="/assets/personalise.css">
+<link rel="stylesheet" href="/dashboard/onboarding.css">
 <script src="/assets/hindi.js"></script>
 <script src="/assets/personalise.js"></script>
 </body>

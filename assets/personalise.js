@@ -1,9 +1,9 @@
 // English, Hindi, gradient stops, readable ink, swatch, button ink.
 (() => {
 const palettes = [
- ['Sky blue','आसमानी','#0078bb','#064ea9','#005c9b','#37baff','#fff'],
- ['Yellow','पीला','#ffda35','#ffbd0d','#765100','#ffd42b','#241900'],
- ['Orange','नारंगी','#ff9b41','#ff792f','#983600','#ff8930','#281200'],
+ ['Sky blue','आसमानी','#0077bc','#055bb5','#005c9b','#35c6ff','#fff'],
+ ['Yellow','पीला','#ffe257','#ffb400','#765100','#fff38a','#241900'],
+ ['Orange','नारंगी','#ffae50','#ff7729','#983600','#ffcf86','#281200'],
  ['Cherry','लाल','#d02845','#a3102e','#ad1932','#e52c4f','#fff'],
  ['Pink','गुलाबी','#c11f72','#921256','#991152','#da2685','#fff'],
  ['Purple','बैंगनी','#8050cc','#5129ab','#6731aa','#9063ec','#fff'],
@@ -27,7 +27,15 @@ const defaults = { language: 'en', colour: 0 };
 let currentUid, dialog, saved, draft, editing;
 const t = (english, hindi) => draft.language === 'hi' ? hindi : english;
 
+// Mirror the sky blue button's bright leading edge, midtones and deeper finish.
+function gradient(index) {
+  const [, , start, end, , vivid] = palettes[index];
+  const finish = index ? `color-mix(in srgb,${end} 88%,black)` : '#0648a0';
+  return `linear-gradient(112deg,${vivid},${start} min(17%,18px),${end} 88%,${finish})`;
+}
+
 function paint(element, index) {
+  element.style.setProperty('--pref-fill', gradient(index));
   const [, , start, end, ink, vivid, text] = palettes[index];
   // Recolour only the blue support illustrations, leaving platform logos alone.
   element.style.setProperty("--pref-turn", [0,-157,-177,145,123,62,36,-27,-68,-114][index] + "deg");
@@ -69,12 +77,33 @@ function close() {
   editing = false;
 }
 
+let tapSound;
+function playTap() {
+  tapSound ??= document.getElementById('balanceSound') || new Audio('/dashboard/balance-toggle.wav');
+  tapSound.currentTime = 0;
+  tapSound.play().catch(() => {}); // A blocked sound must never delay a choice.
+}
+
+function icon(name) {
+  return `<span class="material-symbols-outlined" aria-hidden="true">${name}</span>`;
+}
+
 function panel(content, step) {
   if (!dialog) {
     dialog = document.createElement('dialog');
     dialog.id = 'gxWelcome';
     dialog.setAttribute('aria-labelledby', 'gxWelcomeTitle');
     document.body.append(dialog);
+    // Capture before a choice replaces the current step. Keyboard clicks work too.
+    dialog.addEventListener('click', event => {
+      if (event.target.closest('button')) playTap();
+    }, true);
+    dialog.addEventListener('pointerdown', event => {
+      if (event.target.matches('select') && event.isPrimary && event.button === 0) playTap();
+    });
+    dialog.addEventListener('change', event => {
+      if (event.target.matches('select')) playTap();
+    });
     dialog.addEventListener('cancel', event => {
       event.preventDefault();
       if (dialog.dataset.step !== 'country' && !dialog.hasAttribute('aria-busy')) close();
@@ -84,12 +113,13 @@ function panel(content, step) {
   dialog.toggleAttribute('data-editing', editing);
   dialog.lang = draft.language;
   paint(dialog, draft.colour);
+  dialog.classList.toggle('gx-intro', !editing && step !== 'country');
+  const back = !editing && step === 'colour'
+    ? `<button class="gx-prev">${icon('arrow_back')}${t('Language','भाषा')}</button>` : '';
+  const dismiss = editing ? `<button class="gx-cancel">${t('Cancel', 'रद्द करें')}</button>`
+    : `<button class="gx-skip">${t('Skip', 'छोड़ें')} ${icon('east')}</button>`;
   dialog.innerHTML = `
-    <div class="gx-top">
-      <img src="/assets/getxh-logo-nav.webp" alt="GETXH">
-      ${editing ? '<button class="gx-cancel">' + t('Cancel', 'रद्द करें') + '</button>'
-        : step === 'country' ? '' : '<button class="gx-skip">' + t('Skip', 'छोड़ें') + ' →</button>'}
-    </div>
+    ${step === 'country' ? '' : `<div class="gx-top">${back}${dismiss}</div>`}
     ${editing || step === 'country' ? '' : '<div class="gx-steps" aria-hidden="true"><i></i><i></i></div>'}
     ${content}`;
   if (editing) dialog.querySelector('.gx-cancel').onclick = close;
@@ -133,11 +163,24 @@ function country(uid, save, next) {
 }
 
 function language() {
-  panel(`<h2 tabindex="-1" id="gxWelcomeTitle">Choose your language</h2>
+  panel(editing ? `<h2 tabindex="-1" id="gxWelcomeTitle">Choose your language</h2>
     <p lang="hi">अपनी भाषा चुनें</p>
     <button class="gx-lang" lang="hi"><span>अ</span>हिन्दी</button>
     <button class="gx-lang" lang="en"><span>A</span>English</button>
-    <p role="status">${editing ? t('Your colour will stay the same.', 'आपका चुना हुआ रंग वही रहेगा।') : 'Change your language and colour anytime in My Account.'}</p>`, 'language');
+    <p role="status">${t('Your colour will stay the same.', 'आपका चुना हुआ रंग वही रहेगा।')}</p>` : `
+    <div class="lang-wrap">
+      <div class="langart" aria-hidden="true">
+        <div class="sphere"></div>
+        <div class="letters"><div class="latin">A</div><div class="deva" lang="hi">अ</div></div>
+      </div>
+      <div class="headline">
+        <h2 id="gxWelcomeTitle" lang="en" tabindex="-1">Choose your language</h2>
+        <p lang="hi">अपनी भाषा चुनें</p>
+      </div>
+      <button class="gx-lang" lang="en"><span aria-hidden="true">A</span>English</button>
+      <button class="gx-lang" lang="hi"><span aria-hidden="true">अ</span>हिन्दी</button>
+    </div>
+    <p class="hint" role="status">${icon('tune')}${t('You can change this in My Account.', 'आप इसे मेरे अकाउंट में बदल सकते हैं।')}</p>`, 'language');
   for (const button of dialog.querySelectorAll('.gx-lang, .gx-skip')) {
     if (button.lang) button.setAttribute('aria-pressed', String(button.lang === draft.language));
     button.onclick = () => {
@@ -149,16 +192,35 @@ function language() {
 }
 
 function colours() {
-  panel(`<h2 tabindex="-1" id="gxWelcomeTitle">${t('Pick your colour','अपना रंग चुनें')}</h2>
+  panel(editing ? `<h2 tabindex="-1" id="gxWelcomeTitle">${t('Pick your colour','अपना रंग चुनें')}</h2>
     <p>${t('Default uses GETXH sky blue.', 'डिफ़ॉल्ट में GETXH का आसमानी रंग रहेगा।')}</p>
     <div class="gx-sample" aria-hidden="true">
       <span>${t('Wallet balance','वॉलेट बैलेंस')}</span><b>${t('Add funds','पैसे जोड़ें')} ↗</b>
     </div>
-    <div class="gx-choices">${palettes.map(([en, hi, , , , vivid], i) =>
-      `<button style="--chip:${vivid}" aria-pressed="${i === draft.colour}">${i === 0 ? t('Default','डिफ़ॉल्ट') : t(en,hi)}</button>`).join('')}</div>
+    <div class="gx-choices">${palettes.map(([en, hi], i) =>
+      `<button style="--chip:${gradient(i)}" aria-pressed="${i === draft.colour}">${i === 0 ? t('Default','डिफ़ॉल्ट') : t(en,hi)}</button>`).join('')}</div>
     <button class="gx-confirm">${t('Use this colour','यही रंग रखें')} →</button>
     <p role="status">${t('Saved in this browser for this account only.', 'ये सेटिंग सिर्फ़ इस ब्राउज़र में आपके अकाउंट के लिए सेव होगी।')}</p>
-    ${editing ? '' : `<button class="gx-prev">← ${t('Language','भाषा')}</button>`}`, 'colour');
+    ` : `
+    <div class="colour-wrap">
+      <h2 id="gxWelcomeTitle" tabindex="-1">${t('Make it yours','अपना रंग चुनें')}</h2>
+      <p>${t('Pick a colour to preview your wallet.', 'रंग चुनकर देखें आपका वॉलेट कैसा लगेगा।')}</p>
+      <div class="sample" aria-hidden="true">
+        <div>
+          <small>${icon('account_balance_wallet')}${t('Wallet balance','वॉलेट बैलेंस')}</small>
+          <div class="gx-dots"><i></i><i></i><i></i></div>
+        </div>
+        <b>${t('Add funds','पैसे जोड़ें')}${icon('north_east')}</b>
+      </div>
+      <div class="gx-choices" role="group" aria-label="${t('Colour','रंग')}">
+        ${palettes.map(([en, hi], i) => `
+          <button class="swatch" style="--chip:${gradient(i)}" aria-pressed="${i === draft.colour}">
+            ${t(en, hi)}${i ? '' : `<em>${t('Default','डिफ़ॉल्ट')}</em>`}
+          </button>`).join('')}
+      </div>
+    </div>
+    <button class="gx-confirm">${t('Use this colour','यही रंग रखें')} ${icon('east')}</button>
+    <p class="hint" role="status">${icon('smartphone')}${t('Only on this browser, for this account.', 'सिर्फ़ इस ब्राउज़र में आपके अकाउंट के लिए।')}</p>`, 'colour');
   const choices = dialog.querySelectorAll('.gx-choices button');
   choices.forEach((button, index) => {
     button.onclick = () => {

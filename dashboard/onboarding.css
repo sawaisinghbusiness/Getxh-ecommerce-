@@ -1,0 +1,82 @@
+/* First sign-in only. Settings retain the compact dialog. */
+#gxWelcome.gx-intro[open] {
+  display:flex; flex-direction:column; isolation:isolate; overflow:auto; overflow-x:hidden;
+  width:100%; height:100vh; max-height:100vh; height:100dvh; max-height:100dvh;
+  padding:env(safe-area-inset-top,0) clamp(18px,5.5vw,26px) max(12px,env(safe-area-inset-bottom));
+  background:#fcfcfa; border-radius:0;
+}
+#gxWelcome.gx-intro[open][data-step=language] { background:linear-gradient(180deg,#eef7ff,#f7fbff 48%,#fbfaf8 77%) }
+#gxWelcome.gx-intro > * { flex:none }
+#gxWelcome.gx-intro .gx-top { height:60px }
+#gxWelcome.gx-intro .gx-prev { margin-right:auto }
+#gxWelcome.gx-intro :is(.gx-top button,.gx-confirm) { display:flex; align-items:center; justify-content:center; gap:8px }
+#gxWelcome.gx-intro .material-symbols-outlined { font-size:19px }
+#gxWelcome.gx-intro .gx-steps { margin:0 }
+#gxWelcome.gx-intro .gx-steps i { height:3px }
+#gxWelcome.gx-intro .gx-steps i:first-child,#gxWelcome.gx-intro[data-step=colour] .gx-steps i { background:var(--pref-start) }
+#gxWelcome.gx-intro h2 { letter-spacing:-1px; line-height:1.25 }
+#gxWelcome.gx-intro .gx-lang::after { content:'→'; color:#172e46 }
+#gxWelcome.gx-intro .gx-choices { background:none; margin:0; padding:0 }
+#gxWelcome.gx-intro .gx-choices .swatch::before {
+  margin:0; outline:none; width:32px; background:var(--chip); box-shadow:inset 0 0 0 1px #0001;
+}
+#gxWelcome.gx-intro .gx-confirm { min-height:52px; font-size:16px; border-radius:13px }
+#gxWelcome.gx-intro .lang-wrap, #gxWelcome.gx-intro .colour-wrap { margin:auto 0; width:100% }
+#gxWelcome.gx-intro .langart { height:clamp(172px,30svh,260px); position:relative; display:grid; place-items:center; isolation:isolate }
+#gxWelcome.gx-intro .sphere { position:absolute; inset:0 -70px -22px; z-index:-1; background:radial-gradient(ellipse,#c7e4ff,transparent 68%) }
+#gxWelcome.gx-intro .sphere:before, #gxWelcome.gx-intro .sphere:after { position:absolute; content:''; inset:0; background:center/cover no-repeat url('/assets/waves.svg'); opacity:.72 }
+#gxWelcome.gx-intro .sphere:after { transform:rotate(185deg); opacity:.4 }
+#gxWelcome.gx-intro .letters { position:relative; width:205px; height:142px; display:grid; align-items:center }
+#gxWelcome.gx-intro .letters>div { border-radius:25px; position:absolute; width:112px; height:103px; display:grid; place-items:center; font:800 59px/1 'Plus Jakarta Sans',system-ui,sans-serif }
+#gxWelcome.gx-intro .letters>div:after { position:absolute; bottom:-13px; content:''; height:23px; width:32px; clip-path:polygon(0 0,100% 0,0 100%); left:16px; background:inherit }
+#gxWelcome.gx-intro .letters .latin { left:7px; top:1px; transform:rotate(-12deg); color:#142941; background:linear-gradient(145deg,white 44%,#e3edf9); border:1px solid #fff; box-shadow:0 12px 25px #1f598a26,inset 2px 3px 2px #fff,inset -2px -3px 4px #c4d9ec }
+#gxWelcome.gx-intro .letters .deva { bottom:3px; right:6px; transform:rotate(10deg); padding-top:12px; color:white; background:linear-gradient(130deg,#31befb 0%,#007ecc 43%,#044697 100%); box-shadow:0 14px 27px #0068b534,inset 2px 2px 3px #ffffff45,inset -2px -4px 5px #003d8c52 }
+#gxWelcome.gx-intro .letters .deva:after { left:auto; right:19px; transform:scaleX(-1); background:#064da0 }
+#gxWelcome.gx-intro .headline { text-align:center; margin:25px 0 32px }
+#gxWelcome.gx-intro .headline h2 { font-size:clamp(23px,7vw,31px); letter-spacing:-1.2px }
+#gxWelcome.gx-intro .headline p { font-size:18px; margin:9px 0 }
+#gxWelcome.gx-intro .gx-lang { min-height:76px; box-shadow:0 4px 10px #25406305; border:1px solid #d7e1e9; padding:13px 17px; gap:16px; border-radius:16px }
+#gxWelcome.gx-intro .gx-lang span:first-child { width:46px; height:46px; border-radius:14px; background:#eaf6ff; color:#0066b4 }
+#gxWelcome.gx-intro .gx-lang:last-child span:first-child { background:#ecf0f6; color:#172e46 }
+#gxWelcome.gx-intro .gx-lang:hover { border-color:var(--pref-ink); background:#fff }
+#gxWelcome.gx-intro p.hint[role=status] { min-height:44px; display:flex; justify-content:center; align-items:center; gap:7px; font-size:12px; color:#526273; margin:4px auto 0 }
+#gxWelcome.gx-intro p.hint[role=status] .material-symbols-outlined { font-size:17px }
+#gxWelcome.gx-intro .colour-wrap { padding:23px 0 }
+#gxWelcome.gx-intro .colour-wrap h2 { font-size:30px }
+#gxWelcome.gx-intro .colour-wrap p { margin:7px 0 18px }
+#gxWelcome.gx-intro .sample { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:20px 15px; min-height:111px; position:relative; overflow:hidden; background:linear-gradient(112deg,#0e1f33 10%,#132639 55%,var(--pref-dark)); color:white; border-radius:16px; isolation:isolate; margin-bottom:20px }
+#gxWelcome.gx-intro .sample:before { content:''; position:absolute; inset:-80px -60px -22px 0; z-index:-1; background:repeating-radial-gradient(ellipse 135px 100px at 82% 120%,transparent 0 6px,var(--pref-vivid) 6.5px 7px,transparent 7.5px 9px); opacity:.55; mask-image:linear-gradient(95deg,transparent 18%,#000 82%) }
+#gxWelcome.gx-intro .sample small, #gxWelcome.gx-intro .sample b { display:flex; align-items:center; gap:6px; font-size:13px; font-weight:700 }
+#gxWelcome.gx-intro .sample .material-symbols-outlined { font-size:18px }
+#gxWelcome.gx-intro .sample b { background:var(--pref-fill); color:var(--pref-text); padding:12px 14px; border-radius:25px }
+#gxWelcome.gx-intro .gx-dots { display:flex; gap:8px; margin:13px 0 0 2px }
+#gxWelcome.gx-intro .gx-dots i { width:13px; aspect-ratio:1; border-radius:50%; background:white }
+#gxWelcome.gx-intro .gx-choices { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px }
+#gxWelcome.gx-intro .gx-choices .swatch { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; border:1px solid #dfe4e9; border-radius:14px; min-height:clamp(68px,10.5svh,91px); background:#fff; padding:8px 3px; font-size:13px; color:#223247 }
+#gxWelcome.gx-intro .gx-choices .swatch:first-child { grid-column:1/-1; flex-direction:row; min-height:58px; padding:9px 14px; gap:12px; font-size:15px }
+#gxWelcome.gx-intro .gx-choices .swatch em { font-size:12px; color:#526273; font-weight:600; margin-left:auto; font-style:normal }
+#gxWelcome.gx-intro .gx-choices .swatch[aria-pressed=true] { border-color:var(--pref-ink); box-shadow:inset 0 0 0 .5px var(--pref-ink); background:var(--pref-soft) }
+
+#gxWelcome.gx-intro .sphere { mask-image:linear-gradient(transparent,#000 23%,#000 74%,transparent) }
+#gxWelcome.gx-intro .letters .deva:after { background:linear-gradient(140deg,#0460b0,#044f9c) }
+#gxWelcome.gx-intro .letters .latin:after { background:#f3f8fe }
+@media(min-width:520px) {
+  #gxWelcome.gx-intro[open] { width:452px; height:min(840px,95dvh); border-radius:22px }
+}
+@media(max-height:780px) {
+  #gxWelcome.gx-intro .sample { min-height:88px; padding:12px; margin-bottom:12px }
+  #gxWelcome.gx-intro .colour-wrap { padding:14px 0 }
+  #gxWelcome.gx-intro .gx-choices .swatch { gap:4px }
+  #gxWelcome.gx-intro .gx-choices { gap:7px }
+  #gxWelcome.gx-intro .colour-wrap p { margin:4px 0 12px }
+  #gxWelcome.gx-intro .headline { margin:15px auto 22px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #gxWelcome.gx-intro .letters > div { animation:gx-letter .52s ease-out both }
+  #gxWelcome.gx-intro .letters .deva { animation-delay:.08s }
+  @keyframes gx-letter { from { opacity:0; translate:0 14px } }
+  #gxWelcome.gx-intro .sample:before { animation:gx-drift 7s ease-in-out alternate infinite }
+  @keyframes gx-drift { to { transform:translateX(20px) scale(1.1) } }
+  #gxWelcome.gx-intro .swatch:active { transform:scale(.96) }
+  #gxWelcome.gx-intro .swatch { transition:transform .18s,border-color .18s,background .18s }
+}

@@ -2,6 +2,7 @@
 // Never translate arbitrary messages, names, form values, service data or IDs.
 (() => {
   const labels = {
+    'All':'सभी', 'Filter categories by platform':'प्लैटफ़ॉर्म के हिसाब से कैटेगरी चुनें',
     'Loading tickets…':'टिकट लोड हो रहे हैं…','Loading your referrals…':'रेफरल लोड हो रहे हैं…','Loading your link…':'लिंक लोड हो रहा है…',
     'Your friend creates an account through your invite.':'आपका दोस्त आपके लिंक से अकाउंट बनाता है।',
     'A verified ₹500 top-up earns you ₹25.':'₹500 का टॉप-अप सत्यापित होने पर आपको ₹25 मिलते हैं।',
