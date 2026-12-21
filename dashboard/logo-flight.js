@@ -94,6 +94,12 @@
     }
   }
 
+  const flightMs = 3600;
+  const pauseMs = 60000;
+  const idleMs = 6000;
+  const cooldownKey = 'gx_dashboard_next_flight';
+  let nextFlight = 0;
+  try { nextFlight = Number(sessionStorage.getItem(cooldownKey)) || 0; } catch {}
   let timer, frame;
   function stop() {
     clearTimeout(timer);
@@ -101,13 +107,15 @@
     layer.remove();
     logo.style.visibility = '';
   }
-  function schedule(delay) {
+  function schedule() {
     stop();
     if (document.hidden || reduced.matches) return;
     timer = setTimeout(() => {
       const rect = link.getBoundingClientRect();
-      if (rect.top < 0 || rect.bottom > innerHeight || !rect.width) {
-        schedule(3000);
+      const editing = document.activeElement?.matches('input,textarea,select,[contenteditable="true"]');
+      const busy = document.querySelector('#printer[open], #logoutConfirmPopup.is-visible, #placeOrderBtn[aria-busy="true"], #gx-loader:not(.hide)');
+      if (editing || busy || rect.top < 0 || rect.bottom > innerHeight || !rect.width) {
+        schedule();
         return;
       }
       const scale = Math.min(1, rect.width * devicePixelRatio * 1.5 / 1536);
@@ -116,15 +124,17 @@
       ctx.setTransform(layer.width/1680,0,0,layer.height/1500,0,layer.height/3);
       logo.style.visibility = 'hidden';
       link.append(layer);
+      nextFlight = Date.now() + flightMs + pauseMs;
+      try { sessionStorage.setItem(cooldownKey, String(nextFlight)); } catch {}
       const start = performance.now();
       function tick(now) {
-        const t = (now-start)/1000;
-        if (t >= 5.13) return schedule(14000);
-        draw(t);
+        const progress = (now-start)/flightMs;
+        if (progress >= 1) return schedule();
+        draw(progress * path[path.length-1][0]);
         frame = requestAnimationFrame(tick);
       }
       tick(start);
-    },delay);
+    },Math.max(idleMs, nextFlight - Date.now()));
   }
   art.onload = () => {
     body.drawImage(art,0,0);
@@ -133,9 +143,9 @@
     engine.translate(-980,-240);
     engine.clip(cut);
     engine.drawImage(art,0,0);
-    document.addEventListener('visibilitychange',()=>schedule(3000));
-    reduced.addEventListener('change',()=>schedule(3000));
-    schedule(2300);
+    document.addEventListener('visibilitychange',schedule);
+    reduced.addEventListener('change',schedule);
+    schedule();
   };
   art.src='/getxh%20new%20logo.png';
 })();
