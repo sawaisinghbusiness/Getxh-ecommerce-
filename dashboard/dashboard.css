@@ -22,8 +22,8 @@ body .bnav-fab { background:black!important; color:white!important; }
 html,body{background:var(--canvas)!important}
 .dashboard-scroll-area,body .bnav{color:var(--ink);font:500 14px/1.5 "Plus Jakarta Sans",sans-serif}
 .dashboard-scroll-area .dashboard-header{position:static;animation:none;padding:16px 18px;max-width:1190px}
-.dashboard-header .dashboard-logo{display:flex;align-items:center;gap:7px;font:800 21px "Plus Jakarta Sans",sans-serif;letter-spacing:-.9px;color:var(--ink)}
-.dashboard-logo i{width:30px;height:34px;background:url('/assets/getxh-logo-nav.webp') -55px -19px/117px 78px no-repeat;clip-path:polygon(0 0,100% 0,100% 30%,70% 39%,70% 100%,0 100%)}
+.dashboard-header .dashboard-logo{position:relative;display:flex;align-items:center;height:48px;width:132px}
+.dashboard-logo img{width:100%;height:auto;pointer-events:none}
 .dashboard-header .dashboard-header-actions{gap:5px;color:var(--ink)}
 .dashboard-header-actions :is(button,a){min-width:44px;min-height:44px;align-items:center;justify-content:center;border:0;padding:0}
 .dashboard-header-actions :is(button,a):hover{color:var(--sky)}
@@ -38,14 +38,31 @@ html,body{background:var(--canvas)!important}
 .welcome-card .balance-label{font-weight:550;gap:4px}
 #balanceToggle{width:38px;justify-content:center}
 
-.welcome-card #userBalance{position:relative;font-size:clamp(25px,8vw,36px)!important;letter-spacing:-1px;line-height:1.25;overflow-wrap:anywhere;min-height:50px;font-weight:800;max-width:100%;transition:color .22s}
-.welcome-card #userBalance:after{content:"";position:absolute;left:0;top:50%;width:10px;height:10px;border-radius:50%;background:white;box-shadow:17px 0 white,34px 0 white;opacity:0;transform:translateY(0);transition:opacity .2s,transform .24s}
+.welcome-card #userBalance{position:relative;font-size:clamp(25px,8vw,36px)!important;letter-spacing:-1px;line-height:1.25;overflow-wrap:anywhere;min-height:44px;font-weight:800;max-width:100%;transition:color .22s}
+/* Three fixed circles stay on one line even while the balance counter updates. */
+.balance-caption{position:relative;white-space:nowrap}
+.balance-caption:after{
+ content:"";position:absolute;left:50%;top:calc(100% + 17px);width:69px;height:16px;pointer-events:none;
+ background:radial-gradient(circle,#fff 6.6px,transparent 7.2px) 0 50% / 23px 16px repeat-x;
+ opacity:0;transform:translate(-50%,0);transition:opacity .2s,transform .24s
+}
+.masked #userBalance{user-select:none;-webkit-text-fill-color:transparent}
+.masked #userBalance .gx-skeleton{visibility:hidden}
 .masked #userBalance{color:transparent!important}
-.masked #userBalance:after{opacity:1;transform:translateY(-50%)}
+.masked .balance-caption:after{opacity:1;transform:translate(-50%,-50%)}
 .welcome-card .funds{grid-area:1/2;justify-self:end;background:var(--action);padding:0 12px;border-radius:26px}
-.welcome-card .order-count{grid-area:2/2;justify-self:end;gap:4px}
+.welcome-card .order-count{grid-area:2/2;justify-self:stretch;width:auto;justify-content:flex-end}
+.orders-pill{
+ display:inline-flex;align-items:center;gap:8px;padding:5px 7px 5px 12px;
+ border:1px solid #a5dcff66;border-radius:24px;background:#102b46;color:#e4f4ff;
+ font-size:12px;font-weight:600;line-height:20px
+}
+.orders-pill #userOrders{font-size:14px!important;font-weight:800;color:white;font-variant-numeric:tabular-nums}
+.orders-pill .material-symbols-outlined{margin-left:-5px;font-size:16px}
+.order-count:is(:hover,:focus-visible) .orders-pill{border-color:#a5dcff}
+.welcome-card .orders-pill .gx-skeleton{min-width:16px}
 @media(max-width:365px){.welcome-card{padding-inline:10px}.welcome-card .balance-label{font-size:12px}.welcome-card .funds{padding:0 8px}}
-@media(prefers-reduced-motion:reduce){.welcome-card #userBalance,.welcome-card #userBalance:after{transition:none}}
+@media(prefers-reduced-motion:reduce){.welcome-card #userBalance,.balance-caption:after{transition:none}}
 .welcome-card .gx-skeleton{display:inline-block;min-width:50px}
 .dashboard-grid #newOrderSection{
  --o-card:white;--o-inner:#f8f7f5;--o-border:var(--line);--o-accent:var(--sky);--o-text:var(--ink);--o-muted:var(--muted);--o-ph:#5e6368;
@@ -104,9 +121,8 @@ body .bnav .bnav-label{text-transform:none;letter-spacing:0}
  .dashboard-grid{grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;gap:20px 28px}
  #newOrderSection{grid-area:1/2/5/3}
  .latest{grid-column:1}
- .welcome-card{padding:24px}
+ .welcome-card{padding:16px clamp(12px,calc(10vw - 92px),24px);align-self:start}
  .welcome-card .funds{top:24px;right:24px}
- .welcome-card .order-count{margin-top:18px}
 }
 .dashboard-grid #orderTrackingCard,.dashboard-grid #successModal,.dashboard-grid #insufficientModal{color:white}
 .dashboard-grid #orderTrackingCard{width:100%;margin-top:0}
@@ -122,6 +138,40 @@ body .bnav .bnav-label{text-transform:none;letter-spacing:0}
 
 .dashboard-grid #newOrderSection :is(.cat-item,.svc-item,.search-result-item,.svc-num-badge),
 .dashboard-grid #newOrderSection :is(.cat-item,.svc-item,.search-result-item) span{color:var(--ink)!important;overflow-wrap:anywhere}
-.dashboard-grid #newOrderSection :is(.cat-item,.svc-item,.search-result-item):is(:hover,.selected){background:#e9f5ff!important}
+#newOrderSection :is(.cat-item,.svc-item,.search-result-item):hover{background:#edf6ff!important}
+#newOrderSection :is(.cat-item,.svc-item).selected{
+ background:#dcefff!important;outline:1px solid #80b8df;outline-offset:-1px;color:#102d46!important
+}
+#newOrderSection :is(.cat-item,.svc-item).selected span{color:#102d46!important}
+#newOrderSection #serviceDropdown{background:#eef4fa!important;padding:8px}
+#newOrderSection #serviceDropdown .svc-item{
+ display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;
+ padding:12px;background:white;border:1px solid #ccdbe8;border-radius:12px
+}
+#serviceDropdown .svc-item+.svc-item{margin-top:8px}
+#serviceDropdown .svc-item>.flex-1{grid-area:1/1/2/3;font-size:14px;font-weight:700;line-height:1.45}
+#newOrderSection #serviceDropdown .svc-item>span:last-child{justify-self:end;margin:0;color:#075994!important}
+#newOrderSection .cat-item>div{min-width:0}
+#newOrderSection .cat-item img{flex:none}
 .dashboard-grid #newOrderSection :is(#categoryDropdown,#serviceDropdown,#globalSearchDrop){background:#fff!important}
 .dashboard-grid #newOrderSection .svc-num-badge{background:#e4f1ff!important}
+
+#newOrderSection :is(#categoryDropdown,#serviceDropdown,#globalSearchDrop).opens-up{
+ top:auto;bottom:100%;margin:0 0 4px;transform-origin:bottom
+}
+.dashboard-grid #newOrderSection #globalSearchDrop{
+ background:#eef4fa!important;padding:8px;overscroll-behavior:contain
+}
+#newOrderSection #globalSearchDrop .search-result-item{
+ display:block;width:100%;text-align:left;white-space:normal;
+ background:white;border:1px solid #ccdbe8;border-radius:12px;padding:12px;
+}
+#globalSearchDrop .search-result-item+.search-result-item{margin-top:8px}
+#newOrderSection #globalSearchDrop .search-result-item:is(:hover,:focus-visible){
+ background:#f7fcff;border-color:var(--sky);outline-offset:-2px
+}
+#globalSearchDrop .result-name{display:block;font-size:14px;line-height:1.45;font-weight:700}
+#globalSearchDrop .result-meta{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-top:9px;font-size:12px}
+#newOrderSection #globalSearchDrop .result-id{font-variant-numeric:tabular-nums;color:var(--muted)!important}
+#newOrderSection #globalSearchDrop .result-category{font-weight:600;background:#e9f4ff;color:#174a72!important;padding:3px 7px;border-radius:6px}
+#newOrderSection #globalSearchDrop .result-price{margin-left:auto;color:#005a99!important;font-weight:800;font-size:13px}

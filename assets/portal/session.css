@@ -1,0 +1,28 @@
+#logoutConfirmPopup{
+ background:rgba(12,29,48,.56);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+ font-family:"Plus Jakarta Sans",sans-serif
+}
+#logoutConfirmPopup .logout-confirm-card{
+ max-width:350px;border:1px solid #dce8f2;border-radius:22px;padding:24px;
+ background:linear-gradient(160deg,#e6f5ff,white 48%);box-shadow:0 12px 36px #10284024
+}
+#logoutConfirmPopup .logout-confirm-icon{
+ width:48px;height:48px;background:#fff;border:1px solid #c6e3f6;border-radius:16px;margin:0 auto 14px
+}
+#logoutConfirmPopup .logout-confirm-icon span{color:#0067aa!important;font-size:24px!important}
+#logoutConfirmPopup .logout-confirm-title{font-size:22px;font-weight:800;color:#142435;letter-spacing:-.5px}
+#logoutConfirmPopup .logout-confirm-text{color:#465b70;font-size:14px;line-height:1.55}
+#logoutConfirmPopup .logout-confirm-btn{min-height:46px;border-radius:12px;font-size:14px;font-weight:700;opacity:1}
+#logoutConfirmPopup .logout-confirm-stay{background:white;border:1px solid #b6cadb;color:#173047}
+#logoutConfirmPopup .logout-confirm-leave{background:linear-gradient(115deg,#0079b9,#0052a6);color:white;border:0}
+#logoutConfirmPopup .logout-confirm-btn:focus-visible{outline:2px solid #0065aa;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+ #logoutConfirmPopup,#logoutConfirmPopup .logout-confirm-card{transition:none}
+}
+.bnav a[href="/orders"]{position:relative}
+.bnav .order-unread:not([hidden]){
+ position:absolute;top:-3px;left:calc(50% + 3px);pointer-events:none;
+ display:grid;place-items:center;min-width:20px;height:20px;padding:0 3px;
+ border-radius:20px;border:2px solid white;box-sizing:border-box;
+ background:#d51437;color:white;font:800 10px/1 "Plus Jakarta Sans",sans-serif
+}
