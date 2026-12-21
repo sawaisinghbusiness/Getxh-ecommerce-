@@ -16,3 +16,56 @@ html,html body{background:#f4f8fc!important;color:#142435;font-family:"Plus Jaka
 .ma-btn,.ma-btn:hover{color:white;background:linear-gradient(110deg,#0078b7,#0054aa)}
 .ma-logout{color:#ae2734}
 .ma-profile{border-radius:16px}
+
+/* Personal details */
+.ma-card { box-shadow:none; border-radius:12px }
+.profile-settings { overflow:hidden }
+.profile-settings .ma-profile {
+  grid-template-columns:76px minmax(0,1fr); padding:20px 16px; border-radius:0;
+  background:url('/assets/waves.svg') right -32px bottom -50px / 78% auto no-repeat,linear-gradient(115deg,#102134,#10426f);
+}
+.profile-settings .ma-name { font-size:19px; font-weight:750 }
+.profile-settings .ma-email { font-size:13px; color:#dceeff; margin-top:4px }
+.avatar-edit { position:relative; width:76px; height:76px }
+.avatar-edit .ma-avatar { width:100%; height:100%; border:2px solid white; border-radius:50%; font-size:28px; overflow:hidden }
+.avatar-edit img { width:100%; height:100%; object-fit:cover }
+.avatar-edit .camera {
+  position:absolute; right:-2px; bottom:-1px; display:grid; place-items:center; width:28px; height:28px;
+  border:2px solid #153554; border-radius:50%; color:#005ba4; background:white; font-size:16px;
+}
+.profile-row { width:100%; min-height:58px; padding:10px 14px; display:flex; align-items:center; gap:8px; text-align:left; font-size:14px; font-weight:650 }
+.profile-row + .profile-row { border-top:1px solid #e2eaf1 }
+.profile-row .material-symbols-outlined { font-size:20px; color:#36526b }
+.profile-row span:nth-child(3) { margin-left:auto; font-size:13px; color:#005fa6; text-align:right }
+.profile-row:hover { background:#f7fbfe }
+.local-note { display:flex; align-items:flex-start; gap:10px; padding:12px 14px; color:#435b71; font-size:12px; line-height:1.5; background:#edf5fc }
+.local-note span { font-size:18px }
+#profileStatus:not(:empty) { margin:0 2px 16px; font-size:13px; color:#0b518a }
+.profile-dialog {
+  box-sizing:border-box; width:min(420px,calc(100% - 24px)); max-height:94dvh; margin:auto;
+  padding:0 16px 16px; border:none; border-radius:16px; overflow:auto; overscroll-behavior:contain; color:#142435; background:white;
+}
+.profile-dialog::backdrop { background:#071623a8 }
+html:has(.profile-dialog[open]) { overflow:hidden }
+.profile-bar,.crop-controls,.crop-tools { display:flex; align-items:center; justify-content:space-between }
+.profile-bar { min-height:60px }
+.profile-bar h2 { font-size:18px; font-weight:750 }
+.profile-dialog button { cursor:pointer; min-height:44px; min-width:44px }
+.profile-dialog .icon-close { margin-right:-8px; font-size:26px }
+.profile-dialog .remove-detail { width:100%; margin-top:6px; font-size:14px; font-weight:650; color:#aa2634 }
+.profile-dialog button:disabled { opacity:.6; cursor:wait }
+.profile-settings button:focus-visible,.profile-dialog :focus-visible { outline:3px solid #0482ce; outline-offset:-3px }
+.crop-stage { position:relative; overflow:hidden; width:min(100%,48dvh); aspect-ratio:1; margin:auto; border-radius:10px; background:#0d1928 }
+#cropView { display:block; width:100%; height:100%; cursor:grab; touch-action:none; user-select:none }
+#cropView:active { cursor:grabbing }
+.crop-ring { position:absolute; inset:6%; border-radius:50%; box-shadow:0 0 0 400px #07162399,inset 0 0 0 2px white; pointer-events:none }
+#cropView:active + .crop-ring {
+  background:linear-gradient(90deg,transparent 33%,#fff8 33% 33.4%,transparent 33.4% 66.6%,#fff8 66.6% 67%,transparent 67%),
+    linear-gradient(transparent 33%,#fff8 33% 33.4%,transparent 33.4% 66.6%,#fff8 66.6% 67%,transparent 67%);
+}
+#cropHelp { font-size:12px; text-align:center; margin:12px 0 2px; color:#475569 }
+.crop-controls { font-size:23px }
+#cropZoom { min-width:0; flex:1; accent-color:#006ab2; height:44px }
+.crop-tools { border-top:1px solid #e2eaf1; margin-bottom:10px }
+.crop-tools button { display:flex; gap:6px; align-items:center; justify-content:center; flex:1; font-size:14px; font-weight:650 }
+.crop-tools span { font-size:20px }

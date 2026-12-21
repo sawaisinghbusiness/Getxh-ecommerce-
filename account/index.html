@@ -101,7 +101,7 @@ body {
 .ma-logout:hover { background: rgba(239,68,68,0.06); border-color: rgba(239,68,68,0.35); }
 #maPassMsg { font-size: 13px; margin: -4px 0 12px; }
 </style>
-<link rel="stylesheet" href="/account/account.css">
+<link rel="stylesheet" href="/account/account.css?v=local-1">
 </head>
 <body class="text-white min-h-screen">
 
@@ -117,20 +117,62 @@ body {
 <div class="ma-wrap">
   <h1 class="ma-title">My Account</h1>
 
-  <!-- Profile -->
-  <div class="ma-card">
+  <section class="ma-card profile-settings" aria-label="Personal details">
     <div class="ma-profile">
-      <div id="maAvatar" class="ma-avatar">U</div>
+      <button class="avatar-edit" id="editPhoto" aria-label="Choose profile photo" disabled>
+        <span id="maAvatar" class="ma-avatar">U</span>
+        <span class="material-symbols-outlined camera" aria-hidden="true">photo_camera</span>
+      </button>
       <div class="min-w-0">
-        <small>Account name</small>
         <p id="maUsername" class="ma-name">-</p>
-      </div>
-      <div class="ma-address">
-        <small>Registered email</small>
         <p id="maEmailDetail" class="ma-email">-</p>
       </div>
     </div>
-  </div>
+    <input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp" hidden>
+    <button class="profile-row" id="photoOptions" disabled>
+      <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
+      <span>Profile photo</span><span id="photoAction">Add photo</span>
+      <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+    </button>
+    <button class="profile-row" id="editBirth" disabled>
+      <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+      <span>Date of birth</span><span id="birthValue">Add date</span>
+      <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+    </button>
+    <p class="local-note"><span class="material-symbols-outlined" aria-hidden="true">smartphone</span>
+      Your photo and date of birth stay in this browser. Clearing site data removes them.</p>
+  </section>
+  <p id="profileStatus" role="status"></p>
+  <dialog id="photoMenu" class="profile-dialog" aria-labelledby="photoMenuTitle">
+    <div class="profile-bar"><h2 id="photoMenuTitle">Profile photo</h2><button class="icon-close" aria-label="Close" data-dismiss>×</button></div>
+    <button id="replacePhoto" class="ma-btn">Choose a new photo</button>
+    <button id="removePhoto" class="remove-detail">Remove photo</button>
+  </dialog>
+  <dialog class="profile-dialog" id="cropDialog" aria-labelledby="cropTitle">
+    <div class="profile-bar"><h2 id="cropTitle">Crop photo</h2><button class="icon-close" aria-label="Cancel crop" data-dismiss>×</button></div>
+    <div class="crop-stage">
+      <canvas id="cropView" width="800" height="800" tabindex="0" aria-label="Photo crop" aria-describedby="cropHelp"></canvas>
+      <div class="crop-ring"></div>
+    </div>
+    <p id="cropHelp">Drag to move · Pinch or slide to zoom</p>
+    <div class="crop-controls">
+      <button id="zoomOut" aria-label="Zoom out">−</button>
+      <input id="cropZoom" aria-label="Zoom" type="range" min="1" max="5" step="0.01" value="1">
+      <button id="zoomIn" aria-label="Zoom in">+</button>
+    </div>
+    <div class="crop-tools">
+      <button id="rotateCrop"><span class="material-symbols-outlined" aria-hidden="true">rotate_right</span>Rotate</button>
+      <button id="resetCrop"><span class="material-symbols-outlined" aria-hidden="true">restart_alt</span>Reset</button>
+    </div>
+    <button id="savePhoto" class="ma-btn">Save photo</button>
+  </dialog>
+  <dialog class="profile-dialog" id="birthDialog" aria-labelledby="birthTitle">
+    <div class="profile-bar"><h2 id="birthTitle">Date of birth</h2><button class="icon-close" aria-label="Cancel" data-dismiss>×</button></div>
+    <label for="birthInput" class="ma-label">Choose your date of birth</label>
+    <input class="ma-input" type="date" id="birthInput" required>
+    <button id="saveBirth" class="ma-btn">Save date</button>
+    <button id="removeBirth" class="remove-detail">Remove date</button>
+  </dialog>
 
   <!-- Change Password -->
   <div class="ma-card">
@@ -203,6 +245,8 @@ function changePassword() {
 </script>
 
 <!-- FIREBASE -->
+<script src="/assets/local-profile.js"></script>
+<script src="/account/profile.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, EmailAuthProvider, reauthenticateWithCredential, signOut, updatePassword } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
@@ -237,6 +281,7 @@ onAuthStateChanged(auth, (user) => {
     return;
   }
 
+  window.bindProfileSettings?.(user.uid);
   window._doChangePassword = async function(currPass, newPass, callback) {
     try {
       const cred = EmailAuthProvider.credential(user.email, currPass);

@@ -3765,6 +3765,7 @@ onAuthStateChanged(auth, async (user) => {
 
   currentUid   = user.uid;
   window.orderBadge?.bind(user.uid);
+  window.localProfile?.bindAvatar(user.uid, document.getElementById("userAvatarContainer"));
   try { localStorage.setItem('gx_last_uid', currentUid); } catch (_) {}   // lets the next visit paint cached numbers before Firebase loads
   currentEmail = (user.email || '').trim().toLowerCase();
   window.currentUid   = currentUid;
@@ -4406,6 +4407,7 @@ main { padding:20px 12px 110px !important; }
 <link rel="stylesheet" href="/dashboard/dashboard.css?v=compact-1">
 <link rel="stylesheet" href="/dashboard/receipt.css">
 <script src="/dashboard/receipt.js"></script>
+<script src="/assets/local-profile.js"></script>
 <script src="/dashboard/wallet-motion.js"></script>
 <script src="/dashboard/logo-flight.js?v=2"></script>
 <link rel="stylesheet" href="/assets/portal/drawer.css?v=3">
