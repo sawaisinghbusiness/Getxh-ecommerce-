@@ -475,6 +475,7 @@
 <link rel="stylesheet" href="/assets/workspace.css">
 <script defer src="/assets/back-gesture.js"></script>
 <link rel="stylesheet" href="/wallet/feedback.css">
+<link rel="stylesheet" href="/wallet/compact.css">
 </head>
 
 <body data-view="wallet" class="text-white min-h-screen">
@@ -486,6 +487,9 @@
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
   </button>
   <h1 class="gx-heading-title">Wallet</h1>
+  <a class="wallet-tutorial" href="https://youtube.com/shorts/DJU4Pkpynk4?si=PCIRtfDFl8IMflIc" target="_blank" rel="noopener">
+    <span class="material-symbols-outlined" aria-hidden="true">play_circle</span>How to pay
+  </a>
 </div>
 
 
@@ -502,26 +506,16 @@
 
   </section>
 
-  <!-- Watch Demo Card -->
-  <a href="https://youtube.com/shorts/DJU4Pkpynk4?si=PCIRtfDFl8IMflIc" target="_blank" rel="noopener"
-    class="watch-demo-card rounded-3xl mb-4 overflow-hidden flex items-center gap-4 no-underline"
-    style="display:flex;background:linear-gradient(135deg,rgba(15,23,42,0.95),rgba(20,30,60,0.95));border:1px solid rgba(255,255,255,0.08);padding:14px 18px;text-decoration:none;transition:border-color 0.2s,transform 0.2s;cursor:pointer;">
-    <!-- Text -->
-    <div style="flex:1;min-width:0;">
-      <p style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#ef4444;margin:0 0 4px;">YouTube Tutorial</p>
-      <p style="font-size:14px;font-weight:800;color:#f1f5f9;margin:0;line-height:1.3;">How to add funds</p>
-      <p style="font-size:11px;color:#64748b;margin:4px 0 0;">Step-by-step video guide</p>
-    </div>
-    <!-- Arrow -->
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg>
-  </a>
-
   <!-- Add Funds via UPI -->
   <section id="addFundsSection" class="section-card rounded-3xl mb-4">
-    <h3 class="text-xl font-black mb-1.5">Add funds</h3>
+    <div class="wallet-switch" role="group" aria-label="Wallet view">
+      <button type="button" id="addView" aria-pressed="true" aria-controls="fundsPanel">Add funds</button>
+      <button type="button" id="historyView" aria-pressed="false" aria-controls="statementPanel">Statement</button>
+    </div>
+    <div id="fundsPanel">
 
     <!-- Payment method -->
-    <p class="pm-label" id="pmLabel">Select payment method</p>
+    <p class="sr-only" id="pmLabel">Select payment method</p>
     <div class="pm-list" role="radiogroup" aria-labelledby="pmLabel">
       <button type="button" class="pm-opt" role="radio" aria-checked="true" data-pm="upi" onclick="selectPayMethod('upi')">
         <span class="pm-radio" aria-hidden="true"></span>
@@ -538,7 +532,7 @@
     <div id="manualPayPanel" class="hidden">
       <div class="mp-card">
         <h4>Payoneer payment</h4>
-        <p>Message our WhatsApp support for Payoneer payment details and step-by-step help.</p>
+        <p>For Mastercard, Visa or American Express, contact support on WhatsApp for Payoneer payment details.</p>
         <span class="mp-num">+91 82394 74289</span>
         <a id="waPayLink" class="mp-wa" href="https://wa.me/918239474289?text=Hi%2C%20I%20want%20to%20add%20funds%20to%20my%20GETXH%20wallet%20with%20Payoneer." target="_blank" rel="noopener" onclick="updateWaPayLink()">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.44 9.44 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47a9.4 9.4 0 0 1 6.7 2.78 9.4 9.4 0 0 1 2.77 6.7c0 5.22-4.25 9.46-9.47 9.46zm8.06-17.52A11.3 11.3 0 0 0 12.04.65C5.76.65.65 5.75.65 12.03c0 2 .52 3.96 1.52 5.69L.55 23.6l6.02-1.58a11.36 11.36 0 0 0 5.46 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.05z"/></svg>
@@ -548,23 +542,21 @@
       </div>
     </div>
 
-    <ol class="steps" aria-label="How it works: 1. Choose an amount. 2. Press Pay. 3. Pay the QR with any UPI app. Your balance is added automatically.">
-      <li><i class="dot"></i><small>STEP 1</small><b>Choose amount</b></li>
-      <li><i class="dot"></i><small>STEP 2</small><b>Press Pay</b></li>
-      <li class="last"><i class="dot"></i><small>STEP 3</small><b>Scan &amp; pay</b></li>
-    </ol>
+    <p class="steps">Scan the QR with any UPI app after you tap Pay.</p>
 
     <!-- Notice -->
     <div id="walletNotice" class="hidden mb-4 rounded-2xl px-4 py-3 text-sm font-semibold"></div>
 
     <!-- 1. Amount + mobile -->
     <div id="payForm">
-      <p class="text-xs font-black uppercase tracking-widest text-gray-500 mb-2">Quick amount</p>
+      <div class="quick-heading">Quick amount
+        <button type="button" id="toggleAmounts" aria-expanded="false" aria-controls="quickAmounts">Show all</button>
+      </div>
       <div id="quickAmounts" class="grid grid-cols-3 gap-2 mb-6"></div>
 
       <div class="mb-3">
         <label class="text-xs font-black uppercase tracking-widest text-gray-500 mb-2 block" for="payAmount">Amount (₹)</label>
-        <input id="payAmount" type="number" inputmode="numeric" min="5" max="20000" step="1" placeholder="Enter amount (5 - 20,000)"
+        <input id="payAmount" type="number" inputmode="numeric" min="5" max="20000" step="1" placeholder="₹5 – ₹20,000"
           class="dark-field w-full rounded-2xl px-4 py-3.5 text-white text-sm" oninput="onPayAmountInput()"/>
       </div>
 
@@ -609,6 +601,19 @@
         </button>
       </div>
     </details>
+    </div>
+    <section id="statementPanel" aria-labelledby="historyView" hidden>
+      <h2>Wallet top-ups</h2>
+      <p id="statementMessage" role="status"></p>
+      <ul id="statementRows"></ul>
+      <button type="button" id="statementMore" hidden>Show more</button>
+      <button type="button" id="statementRetry" hidden>Try again</button>
+      <div class="wallet-help">
+        <b>Paid but not credited?</b>
+        <p>Don’t pay again. Share your payment reference with support.</p>
+        <a href="/support/">Contact support →</a>
+      </div>
+    </section>
   </section>
   <script>
   function selectPayMethod(m) {
@@ -679,7 +684,7 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
-import { getFirestore, doc, onSnapshot, collection, query, where, orderBy, limit, updateDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+import { getFirestore, doc, onSnapshot, collection, query, where, getDocsFromServer } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyClO8clBVgSHKx8jarNwC38oMtWRK0W8KE",
@@ -739,6 +744,7 @@ window.handleVerifyPopupBackdrop = function(e) {
 };
 
 onAuthStateChanged(auth, user => {
+  resetStatement();
   window.gxWalletEmail = (user && user.email) || "";
   if (!user) { window.location.replace("/"); return; }
   currentUser = user;
@@ -928,6 +934,14 @@ function showNotice(msg, kind) {
 
 (function buildQuickAmounts() {
   const box = document.getElementById("quickAmounts");
+  const toggle = document.getElementById("toggleAmounts");
+  const showAll = "Show all " + QUICK_AMOUNTS.length;
+  toggle.textContent = showAll;
+  toggle.addEventListener("click", () => {
+    const expanded = box.classList.toggle("all");
+    toggle.setAttribute("aria-expanded", String(expanded));
+    toggle.textContent = expanded ? "Show fewer" : showAll;
+  });
   QUICK_AMOUNTS.forEach((n) => {
     const b = document.createElement("button");
     b.type = "button"; b.dataset.amount = String(n);
@@ -941,7 +955,9 @@ function showNotice(msg, kind) {
 window.onPayAmountInput = function() {
   const v = document.getElementById("payAmount").value.trim();
   document.querySelectorAll("#quickAmounts button").forEach((b) => {
-    b.classList.toggle("qa-on", b.dataset.amount === v);
+    const selected = b.dataset.amount === v;
+    b.classList.toggle("qa-on", selected);
+    b.setAttribute("aria-pressed", String(selected));
   });
   checkPayBtn();
 };
@@ -958,7 +974,10 @@ function payInputs() {
 window.checkPayBtn = function() {
   const { amount, mobile } = payInputs();
   const okAmount = Number.isInteger(amount) && amount >= MIN_PAY && amount <= MAX_PAY;
-  document.getElementById("payBtn").disabled = !(okAmount && mobile && document.getElementById("policyAcceptCb").checked);
+  const button = document.getElementById("payBtn");
+  if (button.classList.contains("busy")) return;
+  button.textContent = okAmount ? "Pay ₹" + amount.toLocaleString("en-IN") : "Pay";
+  button.disabled = !(okAmount && mobile && document.getElementById("policyAcceptCb").checked);
 };
 
 async function authFetch(path, options = {}) {
@@ -1055,6 +1074,101 @@ if (new URLSearchParams(location.search).has("utr")) {
   setTimeout(() => d.scrollIntoView({ behavior: "smooth", block: "center" }), 300);
   try { history.replaceState(null, "", location.pathname); } catch (_) {}
 }
+
+// Read the signed-in customer's deposit records only when Statement is opened.
+const addView = document.getElementById("addView");
+const historyView = document.getElementById("historyView");
+const fundsPanel = document.getElementById("fundsPanel");
+const statement = document.getElementById("statementPanel");
+const rows = document.getElementById("statementRows");
+const message = document.getElementById("statementMessage");
+const retry = document.getElementById("statementRetry");
+const more = document.getElementById("statementMore");
+const currency = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" });
+const paymentDate = new Intl.DateTimeFormat("en-IN", {
+  day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata"
+});
+let requestVersion = 0;
+let deposits = [];
+
+function setWalletView(showStatement) {
+  fundsPanel.hidden = showStatement;
+  statement.hidden = !showStatement;
+  addView.setAttribute("aria-pressed", String(!showStatement));
+  historyView.setAttribute("aria-pressed", String(showStatement));
+}
+
+function resetStatement() {
+  requestVersion++;
+  deposits = [];
+  rows.replaceChildren();
+  message.textContent = "";
+  more.hidden = retry.hidden = true;
+  setWalletView(false);
+}
+
+function showDeposits() {
+  const start = rows.childElementCount;
+  for (const entry of deposits.slice(start, start + 20)) {
+    const row = document.createElement("li");
+    const icon = document.createElement("span");
+    icon.className = "material-symbols-outlined";
+    icon.setAttribute("aria-hidden", "true");
+    const status = String(entry.status || "").toLowerCase();
+    icon.textContent = status === "credited" ? "check_circle" : status === "pending" ? "schedule" : "receipt_long";
+    const info = document.createElement("div");
+    info.textContent = entry.method || "Top-up";
+    const ref = entry.utr || entry.bankReferenceNo || entry.requestId;
+    if (ref) info.append(" · #" + String(ref).slice(-6));
+    const time = document.createElement("small");
+    if (entry.time > 0 && Number.isFinite(new Date(entry.time).getTime())) {
+      time.textContent = paymentDate.format(entry.time);
+    }
+    info.append(time);
+    const value = document.createElement("div");
+    const amount = Number(entry.amount);
+    value.textContent = amount > 0 && Number.isFinite(amount) ? currency.format(amount) : "—";
+    // Never infer a credit from a reference, a payment amount or a missing status.
+    if (["credited", "pending", "expired", "cancelled", "failed", "paid"].includes(status)) {
+      const label = document.createElement("small");
+      label.textContent = status[0].toUpperCase() + status.slice(1);
+      value.append(label);
+    }
+    row.append(icon, info, value);
+    rows.append(row);
+  }
+  more.hidden = rows.childElementCount >= deposits.length;
+}
+
+async function loadStatement() {
+  const uid = auth.currentUser?.uid;
+  if (!uid || paying) return;
+  const version = ++requestVersion;
+  setWalletView(true);
+  retry.hidden = true;
+  message.textContent = "Loading top-ups…";
+  try {
+    const source = query(collection(db, "fundPayments"), where("uid", "==", uid));
+    const result = await getDocsFromServer(source);
+    if (version !== requestVersion || auth.currentUser?.uid !== uid) return;
+    // The existing records use both Firestore timestamps and epoch milliseconds.
+    deposits = result.docs.map(record => record.data()).filter(item => item.uid === uid)
+      .map(item => ({ ...item, time: item.createdAt?.toMillis?.() ?? (Number(item.createdAt) || 0) }))
+      .sort((a, b) => b.time - a.time);
+    message.textContent = deposits.length ? "" : "No top-ups recorded yet.";
+    showDeposits();
+  } catch {
+    if (version !== requestVersion || auth.currentUser?.uid !== uid) return;
+    message.textContent = "Couldn’t load your top-ups. Check your connection and try again.";
+    retry.hidden = false;
+  }
+}
+
+addView.addEventListener("click", resetStatement);
+historyView.addEventListener("click", () => { if (statement.hidden) loadStatement(); });
+retry.addEventListener("click", loadStatement);
+more.addEventListener("click", showDeposits);
+window.addEventListener("pagehide", resetStatement);
 
 window.addEventListener('beforeunload', () => {
   if (_unsubBalance) _unsubBalance();

@@ -1,0 +1,67 @@
+body[data-view=wallet] .sticky { padding:7px 12px!important; gap:10px }
+body[data-view=wallet] .sticky .gx-heading-title { font-size:19px }
+.wallet-tutorial { display:flex; gap:6px; align-items:center; min-height:44px; color:#005fa7!important; font-size:13px; font-weight:700; margin-left:auto }
+.wallet-tutorial span { font-size:19px }
+body[data-view=wallet] main { padding:12px!important }
+body[data-view=wallet] main .balance-card { border-radius:10px!important; padding:12px 16px!important; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; background:#11263c url('/assets/waves.svg') right bottom -24px/65% auto no-repeat!important; min-height:74px }
+body[data-view=wallet] main .balance-card p { font-size:13px; text-transform:none; letter-spacing:normal; font-weight:600; margin:0 }
+body[data-view=wallet] main #walletBalance { font-size:26px; line-height:34px; letter-spacing:-.6px; font-weight:750 }
+body[data-view=wallet] main #addFundsSection { padding:12px!important; box-shadow:none!important; border-radius:10px!important; border:0!important }
+.pm-list { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px }
+.pm-list .pm-opt { border-radius:8px; min-height:44px; gap:8px; padding:8px 10px }
+.pm-list .pm-text b { font-weight:700; font-size:14px }
+.pm-list .pm-text small,.pm-tag { display:none }
+.pm-opt .pm-radio { width:16px; height:16px }
+#addFundsSection .steps { display:block; margin:0 0 4px; color:var(--gx-body); font-size:12px; font-weight:500; line-height:18px;  }
+body[data-view=wallet] #addFundsSection .quick-heading,body[data-view=wallet] #addFundsSection #payForm label:not(#policyAcceptLabel) { display:flex; align-items:center; justify-content:space-between; color:#334155!important; font-size:11px!important; line-height:16px; letter-spacing:1px; font-weight:750; text-transform:uppercase; margin:0 0 6px!important }
+body[data-view=wallet] #addFundsSection .quick-heading { margin-bottom:0!important }
+.quick-heading button { font:650 12px var(--gx-font); letter-spacing:normal; text-transform:none; min-height:44px; color:var(--gx-action) }
+#addFundsSection #quickAmounts { gap:8px; margin:0 0 14px }
+#quickAmounts:not(.all) button:nth-child(n+7) { display:none }
+body[data-view=wallet] main #addFundsSection #quickAmounts button.dark-field { height:44px!important; background:var(--gx-paper)!important; border:1px solid #cbd5df!important; border-radius:8px!important; font-size:14px!important; color:var(--gx-ink)!important; box-shadow:none!important }
+body[data-view=wallet] main #addFundsSection #quickAmounts button.dark-field.qa-on { border-color:#006fba!important; color:#00599e!important; background:#ebf6ff!important; box-shadow:inset 0 0 0 .5px #006fba!important }
+body[data-view=wallet] #addFundsSection #payForm input.dark-field { height:46px!important; padding:0 12px!important; border-radius:8px!important; font-size:16px!important; background:white!important; border:1px solid #b7c6d4!important; color:var(--gx-ink)!important }
+#payForm input::placeholder { font-size:14px }
+body[data-view=wallet] #payForm>div.mb-3,body[data-view=wallet] #payForm>div.mb-4 { margin:0 0 12px!important }
+body[data-view=wallet] #addFundsSection #policyAcceptLabel { padding:0!important; min-height:44px; align-items:center!important; background:transparent!important; border:0!important; gap:10px!important }
+body[data-view=wallet] #addFundsSection #policyAcceptLabel span { font-size:12px!important; line-height:18px!important; color:var(--gx-body)!important }
+body[data-view=wallet] #policyAcceptLabel a { color:var(--gx-action)!important }
+#policyAcceptCb { width:18px!important; height:18px!important; accent-color:var(--gx-action)!important; margin:0!important }
+body[data-view=wallet] #policyAcceptWrap { margin-bottom:10px!important }
+body[data-view=wallet] #addFundsSection #payBtn:not(.busy) { height:48px!important; font-size:16px!important; border-radius:8px!important }
+body[data-view=wallet] #addFundsSection #payBtn:disabled:not(.busy) { background:#e4edf6!important; color:#455d76!important }
+#manualVerify { margin-top:12px!important }
+body[data-view=wallet] #manualVerify summary { padding:12px 10px; min-height:44px; font-size:12px; line-height:18px; color:#005a99!important }
+
+/* Keep the two views in the same responsive wallet panel. */
+.wallet-switch {
+  display:grid; grid-template-columns:1fr 1fr; padding:3px; gap:4px;
+  background:#edf3fa; border-radius:9px; margin-bottom:12px;
+}
+.wallet-switch button { min-height:44px; border-radius:7px; color:var(--gx-body); font-size:14px; font-weight:700 }
+.wallet-switch [aria-pressed=true] { background:var(--gx-action-bg); color:var(--gx-paper) }
+#statementPanel { color:var(--gx-ink); font-size:14px; overflow-wrap:anywhere }
+#statementPanel h2 { font-size:16px; font-weight:750; margin:16px 0 4px }
+#statementMessage:not(:empty) { margin:12px 0; color:var(--gx-body) }
+#statementRows { margin:0; padding:0; list-style:none }
+#statementRows li {
+  display:grid; grid-template-columns:36px minmax(0,1fr) auto; gap:10px; align-items:center;
+  font-weight:700; padding:12px 0; border-bottom:1px solid var(--gx-line);
+}
+#statementRows .material-symbols-outlined {
+  display:grid; place-items:center; width:35px; height:35px; background:#edf6fd;
+  color:var(--gx-action); border-radius:50%; font-size:20px;
+}
+#statementRows li div:last-child { text-align:right; font-variant-numeric:tabular-nums }
+#statementRows small { display:block; color:var(--gx-body); font-weight:550; font-size:12px; margin-top:2px }
+.wallet-help { padding:12px 12px 0; background:#f0f7fc; border-radius:8px; margin-top:14px; font-size:13px }
+.wallet-help p { margin-top:5px; color:var(--gx-body) }
+.wallet-help a, #statementPanel button { min-height:44px; font-weight:700; color:var(--gx-action) }
+.wallet-help a { display:inline-flex; align-items:center }
+#statementPanel [hidden], #addFundsSection > [hidden] { display:none!important }
+#addFundsSection .pm-list { grid-template-columns:repeat(auto-fit,minmax(min(124px,100%),1fr)) }
+#addFundsSection .pm-text { overflow-wrap:anywhere }
+@media (min-width:768px) {
+  body[data-view=wallet] main #addFundsSection { padding:20px!important }
+  body[data-view=wallet] main { padding:24px!important }
+}
