@@ -156,7 +156,11 @@ body .bnav .bnav-label{text-transform:none;letter-spacing:0}
 .dashboard-grid #newOrderSection :is(#categoryDropdown,#serviceDropdown,#globalSearchDrop){background:#fff!important}
 .dashboard-grid #newOrderSection .svc-num-badge{background:#e4f1ff!important}
 
-#newOrderSection :is(#categoryDropdown,#serviceDropdown,#globalSearchDrop).opens-up{
+/* Anchor both pickers below the field without scrolling the form. */
+#newOrderSection :is(#categoryDropdown,#serviceDropdown){
+ top:100%;bottom:auto;max-height:min(260px,42dvh)!important;overflow-y:auto
+}
+#newOrderSection #globalSearchDrop.opens-up{
  top:auto;bottom:100%;margin:0 0 4px;transform-origin:bottom
 }
 .dashboard-grid #newOrderSection #globalSearchDrop{

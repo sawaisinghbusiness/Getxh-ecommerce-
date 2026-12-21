@@ -1335,7 +1335,6 @@ document.getElementById('balanceToggle').addEventListener('click', function () {
   <!-- LOGO -->
   <div style="padding:14px 20px 14px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(255,255,255,0.05);">
     <img src="/assets/getxh-logo-nav.webp" alt="GETXH" width="104"/>
-    <button type="button" class="drawer-close" aria-label="Close menu" onclick="closeMenu()">×</button>
   </div>
 
   <!-- MENU ITEMS -->
@@ -2170,8 +2169,8 @@ function buildCategoryDropdown() {
   });
 }
 // Leave the floating new-order button and bottom tabs clear of the options.
-function fitOrderDropdown(dd) {
-  dd.style.maxHeight = dd.id === 'globalSearchDrop' ? '300px' : '260px';
+function fitSearchDropdown(dd) {
+  dd.style.maxHeight = '300px';
   dd.classList.remove('opens-up');
   const box = dd.parentElement.getBoundingClientRect();
   const fab = document.querySelector('.bnav-fab');
@@ -2179,18 +2178,6 @@ function fitOrderDropdown(dd) {
   const bottom = Math.min(visibleBottom, fab?.offsetHeight ? fab.getBoundingClientRect().top : innerHeight);
   const below = bottom - box.bottom - 14;
   const above = box.top - (window.visualViewport?.offsetTop || 0) - 14;
-  // Keep Category below its trigger. Move the form only as far as needed.
-  if (dd.id === 'categoryDropdown') {
-    const shift = Math.min(above, dd.offsetHeight - below);
-    if (shift > 0) {
-      const panel = dd.closest('.dashboard-scroll-area');
-      const scroller = panel && getComputedStyle(panel).overflowY === 'auto' ? panel : window;
-      scroller.scrollBy({ top: Math.ceil(shift), behavior: 'instant' });
-    }
-    const available = bottom - dd.parentElement.getBoundingClientRect().bottom - 14;
-    dd.style.maxHeight = Math.max(0, Math.min(260, available)) + 'px';
-    return;
-  }
   const up = below < dd.offsetHeight && above > below;
   dd.classList.toggle('opens-up', up);
   dd.style.maxHeight = Math.max(0, Math.min(dd.offsetHeight, up ? above : below)) + 'px';
@@ -2198,7 +2185,7 @@ function fitOrderDropdown(dd) {
 function toggleCategoryDropdown() {
   _catOpen=!_catOpen;
   const dd=document.getElementById('categoryDropdown'),arr=document.getElementById('catArrow');
-  if(_catOpen){buildCategoryDropdown();dd.classList.remove('hidden');fitOrderDropdown(dd);dd.style.animation='dropSlideFade var(--dur-1) var(--ease-out) forwards';arr.style.transform='rotate(180deg)';closeSvcDrop();}
+  if(_catOpen){buildCategoryDropdown();dd.classList.remove('hidden');dd.style.animation='dropSlideFade var(--dur-1) var(--ease-out) forwards';arr.style.transform='rotate(180deg)';closeSvcDrop();}
   else{dd.classList.add('hidden');arr.style.transform='rotate(0deg)';}
 }
 function closeCatDrop(){document.getElementById('categoryDropdown').classList.add('hidden');document.getElementById('catArrow').style.transform='rotate(0deg)';_catOpen=false;}
@@ -2252,7 +2239,7 @@ function buildServiceDropdown() {
 function toggleServiceDropdown() {
   if(!_selCat)return;_svcOpen=!_svcOpen;
   const dd=document.getElementById('serviceDropdown'),arr=document.getElementById('svcArrow');
-  if(_svcOpen){buildServiceDropdown();dd.classList.remove('hidden');fitOrderDropdown(dd);dd.style.animation='dropSlideFade var(--dur-1) var(--ease-out) forwards';arr.style.transform='rotate(180deg)';closeCatDrop();}
+  if(_svcOpen){buildServiceDropdown();dd.classList.remove('hidden');dd.style.animation='dropSlideFade var(--dur-1) var(--ease-out) forwards';arr.style.transform='rotate(180deg)';closeCatDrop();}
   else closeSvcDrop();
 }
 function closeSvcDrop(){document.getElementById('serviceDropdown').classList.add('hidden');document.getElementById('svcArrow').style.transform='rotate(0deg)';_svcOpen=false;}
@@ -2445,7 +2432,7 @@ function buildGlobalSearch(q) {
   if (results.length === 0) {
     drop.innerHTML = '<div class="search-no-result">No services found for "<b>' + (cleanQ.replace(/</g,'&lt;').replace(/>/g,'&gt;')) + '</b>"</div>';
     drop.classList.remove('hidden');
-    fitOrderDropdown(drop);
+    fitSearchDropdown(drop);
     drop.style.animation = 'slideDown 0.2s ease forwards';
     return;
   }
@@ -2478,7 +2465,7 @@ function buildGlobalSearch(q) {
   });
 
   drop.classList.remove('hidden');
-  fitOrderDropdown(drop);
+  fitSearchDropdown(drop);
   drop.style.animation = 'slideDown 0.2s ease forwards';
 }
 
@@ -4313,83 +4300,6 @@ main { padding:20px 12px 110px !important; }
   #userName { max-width:145px !important; }
 }
 </style>
-<script>
-(() => {
-  const menu = document.getElementById('sideMenu');
-  const overlay = document.getElementById('menuOverlay');
-  const mobile = matchMedia('(max-width: 1023px)');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let gesture;
-
-  function dxBlocked(target) {
-    for (let node = target; node && node !== document.body; node = node.parentElement) {
-      if (node.scrollWidth > node.clientWidth + 2 &&
-          /^(auto|scroll)$/.test(getComputedStyle(node).overflowX)) return true;
-    }
-    return false;
-  }
-
-  document.addEventListener('touchstart', event => {
-    if (!mobile.matches || event.touches.length !== 1) return;
-    const target = event.target;
-    if (target.closest('#placeOrderBtn, input, textarea, select, [contenteditable], [role="dialog"]')) return;
-    const touch = event.touches[0];
-    const open = !menu.classList.contains('-translate-x-full');
-    if (open ? !menu.contains(target) && target !== overlay : !target.closest('main, .dashboard-header')) return;
-    if (!open && dxBlocked(target)) return;
-    gesture = { x: touch.clientX, y: touch.clientY, open, width: menu.offsetWidth, dragging: false, lastX: touch.clientX, lastTime: event.timeStamp, velocity: 0 };
-  }, { passive: true });
-
-  document.addEventListener('touchmove', event => {
-    if (!gesture || event.touches.length !== 1) return finish(true);
-    const touch = event.touches[0];
-    const dx = touch.clientX - gesture.x;
-    const dy = touch.clientY - gesture.y;
-    if (!gesture.dragging) {
-      if (Math.max(Math.abs(dx), Math.abs(dy)) < 5) return;
-      if (Math.abs(dx) < Math.abs(dy) * 1.1 || (gesture.open ? dx >= 0 : dx <= 0)) {
-        gesture = undefined;
-        return;
-      }
-      gesture.dragging = true;
-    }
-    if (event.cancelable) event.preventDefault();
-    const elapsed = event.timeStamp - gesture.lastTime;
-    if (elapsed > 0) {
-      const delta = touch.clientX - gesture.lastX;
-      gesture.velocity = (gesture.open ? -delta : delta) / elapsed;
-      gesture.lastTime = event.timeStamp;
-      gesture.lastX = touch.clientX;
-    }
-    gesture.distance = gesture.open ? -dx : dx;
-    if (reduced.matches) return;
-    const offset = Math.max(-gesture.width, Math.min(0, dx - (gesture.open ? 0 : gesture.width)));
-    menu.style.transitionDuration = '0ms';
-    menu.style.transform = 'translateX(' + offset + 'px)';
-    overlay.classList.remove('hidden');
-    overlay.style.opacity = String(1 + offset / gesture.width);
-  }, { passive: false });
-
-  function finish(cancelled, time) {
-    const current = gesture;
-    gesture = undefined;
-    if (!current?.dragging) return;
-    const fast = time - current.lastTime < 90 && current.velocity > 0.22;
-    const threshold = fast ? 14 : Math.min(38, current.width * 0.16);
-    const commit = !cancelled && current.distance >= threshold;
-    // Commit the dragged position before restoring the drawer transition.
-    if (!reduced.matches) menu.getBoundingClientRect();
-    if (commit ? !current.open : current.open) openMenu();
-    else closeMenu();
-    menu.style.removeProperty('transition-duration');
-    menu.style.removeProperty('transform');
-    overlay.style.removeProperty('opacity');
-  }
-
-  document.addEventListener('touchend', event => finish(false, event.timeStamp), { passive: true });
-  document.addEventListener('touchcancel', () => finish(true), { passive: true });
-})();
-</script>
 <style>
 @media (max-width: 1023px) {
   html, body { overflow: hidden; }
@@ -4493,11 +4403,12 @@ main { padding:20px 12px 110px !important; }
 }
 </style>
 <link rel="stylesheet" href="/dashboard/order-motion.css">
-<link rel="stylesheet" href="/dashboard/dashboard.css?v=wallet-4">
+<link rel="stylesheet" href="/dashboard/dashboard.css?v=wallet-5">
 <link rel="stylesheet" href="/dashboard/receipt.css">
 <script src="/dashboard/receipt.js"></script>
 <script src="/dashboard/logo-flight.js?v=2"></script>
-<link rel="stylesheet" href="/assets/portal/drawer.css">
+<link rel="stylesheet" href="/assets/portal/drawer.css?v=3">
+<script src="/assets/portal/drawer.js" data-swipe-open></script>
 <link rel="stylesheet" href="/assets/portal/session.css">
 <script src="/assets/portal/tab-sound.js"></script>
 <script src="/assets/portal/order-badge.js"></script>
