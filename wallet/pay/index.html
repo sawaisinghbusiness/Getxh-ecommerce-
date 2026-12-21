@@ -57,9 +57,9 @@
             <b id="timer"></b>
           </span>
         </div>
-        <p class="msg">Pay the exact amount with your UPI app. Then verify the payment using its UTR.</p>
+        <p class="msg">Use any UPI app to pay the exact amount shown. Return here after paying.</p>
         <div id="qrBox" class="qr" role="img" aria-label="UPI payment QR code"></div>
-        <p id="progress" class="feedback" role="status">Already paid? Verify with the UTR from your UPI app.</p>
+        <p id="progress" class="feedback" role="status">Checking payment status…</p>
         <div class="actions">
           <a class="primary" href="/wallet/?utr=1">Verify with UTR</a>
           <button id="checkBtn" class="primary" type="button">Check payment status</button>
@@ -124,7 +124,7 @@ const auth = getAuth(app);
 const $ = (id) => document.getElementById(id);
 const id = (new URLSearchParams(location.search).get("id") || "").trim();
 
-let user = null, checkout = null, pollTimer = null, tickTimer = null, polling = false, done = false;
+let user = null, checkout = null, pollTimer = null, tickTimer = null, polling = null, done = false;
 
 function show(view) {
   const moveFocus = !$("vQr").hidden;
@@ -216,9 +216,17 @@ function stopTimers() {
 }
 async function api(path, options = {}) {
   const token = await user.getIdToken();
-  const res = await fetch(API + path, { ...options, cache: "no-store", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token } });
-  const data = await res.json().catch(() => ({}));
-  return { res, data };
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 58000);
+  try {
+    const res = await fetch(API + path, { ...options, signal: controller.signal, cache: "no-store",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + token } });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok && res.status !== 404) throw new Error("Status unavailable");
+    return { res, data };
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 function drawQr(text) {
@@ -253,9 +261,13 @@ function tick() {
 
 }
 
-async function poll(manual = false) {
-  if (done || polling || !user) return;
-  polling = true;
+function poll(manual = false) {
+  if (done || !checkout || !user) return;
+  if (!polling) polling = checkStatus(manual).finally(() => { polling = null; });
+  return polling;
+}
+
+async function checkStatus(manual) {
   delete $("progress").dataset.unavailable;
   $("confirmCancelBtn").setAttribute("aria-disabled", "true");
   try {
@@ -268,23 +280,23 @@ async function poll(manual = false) {
     if (["expired", "cancelled", "failed"].includes(data.status)) return showResult(data.status, data);
     if (data.status !== "pending") throw new Error("Status unavailable");
     if (!$("vLoading").hidden) show("vQr");
+    if (data.verification === "unavailable") throw new Error("Verification unavailable");
     if (!$("qrBox").hidden) {
-      $("progress").textContent = manual
-        ? "If you’ve paid, verify with the UTR from your UPI app. Don’t pay again."
-        : "Already paid? Verify with the UTR from your UPI app.";
+      $("progress").textContent = manual || data.verification !== "waiting"
+        ? "Already paid? Verify with the UTR from your UPI app."
+        : "Waiting for payment. We’ll update this page.";
     }
   } catch (_) {
     $("progress").dataset.unavailable = "true";
     if (!$("vLoading").hidden) return showResult("unknown");
     $("progress").textContent = "Can’t check the status right now. We’ll retry automatically. Don’t pay again.";
   } finally {
-    polling = false;
     $("confirmCancelBtn").removeAttribute("aria-disabled");
   }
 }
 
 $("checkBtn").onclick = async () => {
-  if (polling || done || $("checkBtn").disabled) return;
+  if (done || $("checkBtn").disabled) return;
   $("checkBtn").disabled = true;
   $("checkBtn").textContent = "Checking…";
   await poll(true);
@@ -325,7 +337,13 @@ $("confirmCancelBtn").onclick = async () => {
 };
 
 // Back from the UPI app on the same phone: look right away instead of waiting for the next tick.
-document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
+function resumeCheck() {
+  if (document.hidden || !checkout || done) return;
+  tick();
+  poll();
+}
+document.addEventListener("visibilitychange", resumeCheck);
+for (const event of ["pageshow", "focus", "online"]) window.addEventListener(event, resumeCheck);
 
 async function start() {
   if (!/^[a-f0-9]{32}$/.test(id)) return showResult("missing");
