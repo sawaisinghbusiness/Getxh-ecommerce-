@@ -2,7 +2,7 @@
 (() => {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const sides = [-1, 1];
-  const delay = side => side < 0 ? .24 : .325;
+  const delay = side => side < 0 ? .38 : .56;
   const random = (lo, hi) => lo + Math.random() * (hi - lo);
   const foil = ['#f9b80c','#ffdc58','#fa445a','#08afce','#2567e4','#00ae83','#ac52cd','#ff803d'];
 
@@ -97,12 +97,13 @@
           for (const side of sides) {
             const source = audio.createBufferSource();
             source.buffer = pop(audio, side);
+            source.playbackRate.value = .84;
             source.connect(audio.destination);
-            source.start(base + delay(side));
+            source.start(base + delay(side) * 1.3);
           }
         }
       }
-      const elapsed = (now-start)/1000;
+      const elapsed = (now-start)/1300;
       ctx.clearRect(0, 0, w, h);
       for (const side of sides) {
         const local = elapsed - delay(side);

@@ -1,28 +1,32 @@
-// Signed-in pages only. Use one shared clip for the eye, setup and page taps.
+// Signed-in navigation, primary actions and explicit preference choices only.
 (() => {
   const sound = document.getElementById('balanceSound') || new Audio('/dashboard/balance-toggle.wav');
-  function play() {
-    sound.currentTime = 0;
-    sound.play().catch(() => {}); // Audio policy must never delay an action.
-  }
-
-  // Give navigation audio a head start before the current document unloads.
-  let pressed;
-  const navigation = target => target.closest('a[href],.bnav-item,.bnav-fab');
-  document.addEventListener('pointerdown', event => {
-    if (!event.isTrusted || !event.isPrimary || event.button !== 0) return;
-    pressed = navigation(event.target);
-    if (pressed) play();
+  const actions = [
+    '.bnav-item', '.bnav-fab', '.menu-item', '#balanceToggle', '.funds',
+    '#placeOrderBtn', '#moPlaceBtn', '#tabNewOrder', '#tabMassOrder',
+    '.cta', '.pay-btn', '.ma-btn', '.primary', '.gx-pref-row',
+    '#gxWelcome .gx-lang', '#gxWelcome .gx-choices button', '#gxWelcome .gx-confirm'
+  ].join(',');
+  let press;
+  document.addEventListener('pointerdown', e => {
+    press = e.isPrimary && e.button === 0
+      ? { id:e.pointerId, x:e.clientX, y:e.clientY, action:e.target.closest(actions) }
+      : null;
   }, true);
-  document.addEventListener('pointercancel', () => { pressed = null; }, true);
-  document.addEventListener('click', event => {
-    if (!event.isTrusted) return;
-    const played = event.detail > 0 && pressed && pressed === navigation(event.target);
-    pressed = null;
-    if (played) return;
-    // Clicking a label dispatches another click to its control.
-    if (event.target.closest('label') && !event.target.closest('button,input,select,textarea,a[href]') &&
-        event.target.closest('label').control) return;
-    play();
+  function track(e) {
+    if (press?.id === e.pointerId && Math.hypot(e.clientX-press.x, e.clientY-press.y) > 10) press = null;
+  }
+  document.addEventListener('pointermove', track, true);
+  document.addEventListener('pointerup', track, true);
+  document.addEventListener('pointercancel', () => { press = null; }, true);
+  document.addEventListener('click', e => {
+    if (!e.isTrusted) return;
+    const action = e.target.closest(actions);
+    const tapped = press?.action === action;
+    press = null;
+    if (!action || (e.detail && !tapped) || action.matches(':disabled,[aria-disabled="true"]')) return;
+    navigator.vibrate?.(8);
+    sound.currentTime = 0;
+    sound.play().catch(() => {});
   }, true);
 })();
