@@ -174,11 +174,18 @@ body {
     <button id="removeBirth" class="remove-detail">Remove date</button>
   </dialog>
 
-  <button id="gxSettings" type="button" disabled>
-    <span class="material-symbols-outlined" aria-hidden="true">palette</span>
-    <span>Language &amp; colour</span><strong></strong>
-    <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
-  </button>
+  <div id="gxSettings">
+    <button class="gx-pref-row" type="button" data-preference="language" aria-haspopup="dialog" disabled>
+      <span class="material-symbols-outlined" aria-hidden="true">translate</span>
+      <span>Language</span><strong></strong>
+      <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+    </button>
+    <button class="gx-pref-row" type="button" data-preference="colour" aria-haspopup="dialog" disabled>
+      <span class="material-symbols-outlined" aria-hidden="true">palette</span>
+      <span>Colour</span><strong></strong>
+      <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+    </button>
+  </div>
 
   <!-- Change Password -->
   <div class="ma-card">

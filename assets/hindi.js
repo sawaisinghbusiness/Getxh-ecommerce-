@@ -42,7 +42,7 @@
     'Recent orders':'हाल के ऑर्डर','View all':'सभी देखें','Logout':'लॉग आउट','Sign Out':'लॉग आउट',
     'Are you sure you want to end this session?':'क्या आप लॉग आउट करना चाहते हैं?',
     'My Account':'मेरा अकाउंट','Profile photo':'प्रोफ़ाइल फ़ोटो','Add photo':'फ़ोटो जोड़ें','Date of birth':'जन्मतिथि',
-    'Add date':'तारीख जोड़ें','Language & colour':'भाषा और रंग','Choose a new photo':'नई फ़ोटो चुनें',
+    'Add date':'तारीख जोड़ें','Language':'भाषा','Colour':'रंग','Choose a new photo':'नई फ़ोटो चुनें',
     'Your photo and date of birth stay in this browser. Clearing site data removes them.':'फ़ोटो और जन्मतिथि इसी ब्राउज़र में रहती हैं। साइट डेटा मिटाने पर ये हट जाएँगी।',
     'Remove photo':'फ़ोटो हटाएँ','Crop photo':'फ़ोटो काटें','Rotate':'घुमाएँ','Reset':'रीसेट करें','Save photo':'फ़ोटो सेव करें',
     'Drag to move · Pinch or slide to zoom':'खिसकाने के लिए ड्रैग करें · ज़ूम के लिए पिंच करें या स्लाइडर चलाएँ',

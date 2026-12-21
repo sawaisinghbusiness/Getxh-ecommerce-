@@ -13,9 +13,18 @@ const palettes = [
  ['Lime','लाइम','#b7ec50','#86cf34','#426508','#a1db2b','#192702']
 ];
 const root = document.documentElement;
-const settings = document.getElementById('gxSettings');
+// Both signed-in menus keep their policy links above this final action.
+for (const footer of document.querySelectorAll('#sideMenu > div:last-child, aside.desktop-sidebar > div:last-child')) {
+  footer.insertAdjacentHTML('beforeend', `
+    <button type="button" class="gx-pref-row" data-preference="language" aria-haspopup="dialog" disabled>
+      <span class="material-symbols-outlined" aria-hidden="true">translate</span>
+      <span>Language</span><strong></strong>
+      <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+    </button>`);
+}
+const settings = document.querySelectorAll('.gx-pref-row[data-preference]');
 const defaults = { language: 'en', colour: 0 };
-let currentUid, dialog, saved, draft;
+let currentUid, dialog, saved, draft, editing;
 const t = (english, hindi) => draft.language === 'hi' ? hindi : english;
 
 function paint(element, index) {
@@ -34,17 +43,30 @@ function apply(value) {
   window.dispatchEvent(new CustomEvent('gx-accent', { detail: value.colour ? palettes[value.colour][5] : '' }));
   root.lang = value.language;
   window.gxHindi?.(value.language === 'hi');
-  if (settings) {
-    settings.disabled = false;
-    settings.querySelector('strong').textContent = t('English', 'हिन्दी') + ' · ' + t(...palettes[value.colour]);
-    settings.onclick = () => { draft = { ...saved }; language(); };
+  for (const button of settings) {
+    const isLanguage = button.dataset.preference === 'language';
+    button.disabled = false;
+    button.children[1].textContent = isLanguage ? t('Language', 'भाषा') : t('Colour', 'रंग');
+    button.querySelector('strong').textContent = isLanguage
+      ? t('English', 'हिन्दी')
+      : value.colour === 0 ? t('Default · Sky blue', 'डिफ़ॉल्ट · आसमानी') : t(...palettes[value.colour]);
   }
+}
+
+for (const button of settings) {
+  button.onclick = () => {
+    editing = true;
+    draft = { ...saved };
+    if (button.dataset.preference === 'language') language();
+    else colours();
+  };
 }
 
 function close() {
   dialog?.close();
   dialog?.remove();
   dialog = null;
+  editing = false;
 }
 
 function panel(content, step) {
@@ -55,19 +77,22 @@ function panel(content, step) {
     document.body.append(dialog);
     dialog.addEventListener('cancel', event => {
       event.preventDefault();
-      if (dialog.dataset.step !== 'country') close();
+      if (dialog.dataset.step !== 'country' && !dialog.hasAttribute('aria-busy')) close();
     });
   }
   dialog.dataset.step = step;
+  dialog.toggleAttribute('data-editing', editing);
   dialog.lang = draft.language;
   paint(dialog, draft.colour);
   dialog.innerHTML = `
     <div class="gx-top">
       <img src="/assets/getxh-logo-nav.webp" alt="GETXH">
-      ${step === 'country' ? '' : '<button class="gx-skip">' + t('Skip', 'छोड़ें') + ' →</button>'}
+      ${editing ? '<button class="gx-cancel">' + t('Cancel', 'रद्द करें') + '</button>'
+        : step === 'country' ? '' : '<button class="gx-skip">' + t('Skip', 'छोड़ें') + ' →</button>'}
     </div>
-    ${step === 'country' ? '' : '<div class="gx-steps" aria-hidden="true"><i></i><i></i></div>'}
+    ${editing || step === 'country' ? '' : '<div class="gx-steps" aria-hidden="true"><i></i><i></i></div>'}
     ${content}`;
+  if (editing) dialog.querySelector('.gx-cancel').onclick = close;
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
   dialog.querySelector('h2').focus({preventScroll:true});
@@ -112,23 +137,28 @@ function language() {
     <p lang="hi">अपनी भाषा चुनें</p>
     <button class="gx-lang" lang="hi"><span>अ</span>हिन्दी</button>
     <button class="gx-lang" lang="en"><span>A</span>English</button>
-    <p>Change your language and colour anytime in My Account.</p>`, 'language');
+    <p role="status">${editing ? t('Your colour will stay the same.', 'आपका चुना हुआ रंग वही रहेगा।') : 'Change your language and colour anytime in My Account.'}</p>`, 'language');
   for (const button of dialog.querySelectorAll('.gx-lang, .gx-skip')) {
-    button.onclick = () => { draft.language = button.lang || saved.language; colours(); };
+    if (button.lang) button.setAttribute('aria-pressed', String(button.lang === draft.language));
+    button.onclick = () => {
+      draft.language = button.lang || saved.language;
+      if (editing) finish();
+      else colours();
+    };
   }
 }
 
 function colours() {
   panel(`<h2 tabindex="-1" id="gxWelcomeTitle">${t('Pick your colour','अपना रंग चुनें')}</h2>
-    <p>${t('Try a colour to see it on your dashboard.', 'रंग चुनकर देखें कि डैशबोर्ड कैसा लगेगा।')}</p>
+    <p>${t('Default uses GETXH sky blue.', 'डिफ़ॉल्ट में GETXH का आसमानी रंग रहेगा।')}</p>
     <div class="gx-sample" aria-hidden="true">
       <span>${t('Wallet balance','वॉलेट बैलेंस')}</span><b>${t('Add funds','पैसे जोड़ें')} ↗</b>
     </div>
     <div class="gx-choices">${palettes.map(([en, hi, , , , vivid], i) =>
-      `<button style="--chip:${vivid}" aria-pressed="${i === draft.colour}">${t(en,hi)}</button>`).join('')}</div>
+      `<button style="--chip:${vivid}" aria-pressed="${i === draft.colour}">${i === 0 ? t('Default','डिफ़ॉल्ट') : t(en,hi)}</button>`).join('')}</div>
     <button class="gx-confirm">${t('Use this colour','यही रंग रखें')} →</button>
     <p role="status">${t('Saved in this browser for this account only.', 'ये सेटिंग सिर्फ़ इस ब्राउज़र में आपके अकाउंट के लिए सेव होगी।')}</p>
-    <button class="gx-prev">← ${t('Language','भाषा')}</button>`, 'colour');
+    ${editing ? '' : `<button class="gx-prev">← ${t('Language','भाषा')}</button>`}`, 'colour');
   const choices = dialog.querySelectorAll('.gx-choices button');
   choices.forEach((button, index) => {
     button.onclick = () => {
@@ -137,23 +167,30 @@ function colours() {
       choices.forEach((item, i) => item.setAttribute('aria-pressed', String(i === index)));
     };
   });
-  dialog.querySelector('.gx-prev').onclick = language;
   dialog.querySelector('.gx-confirm').onclick = finish;
-  dialog.querySelector('.gx-skip').onclick = () => { draft.colour = saved.colour; finish(); };
+  if (!editing) {
+    dialog.querySelector('.gx-prev').onclick = language;
+    dialog.querySelector('.gx-skip').onclick = () => { draft.colour = defaults.colour; finish(); };
+  }
 }
 
 async function finish() {
   const uid = currentUid, active = dialog;
   if (active.hasAttribute('aria-busy')) return;
   active.setAttribute('aria-busy','true');
+  active.querySelectorAll('button').forEach(button => { button.disabled = true; });
   const value = { ...draft };
   try {
     await window.localProfile.save(uid, 'appearance', value);
   } catch {
     if (active !== dialog) return;
     active.querySelector('p[role=status]').textContent = t('Storage unavailable. Your choice will only apply on this page.', 'सेव नहीं हुआ। यह सेटिंग सिर्फ़ इसी पेज पर लागू होगी।');
-    active.querySelector('.gx-confirm').textContent = t('Continue','आगे बढ़ें');
-    active.querySelector('.gx-confirm').onclick = () => { apply(value); close(); };
+    const proceed = active.querySelector('.gx-confirm') || document.createElement('button');
+    proceed.className = 'gx-confirm';
+    proceed.disabled = false;
+    proceed.textContent = t('Continue','आगे बढ़ें');
+    proceed.onclick = () => { apply(value); close(); };
+    active.append(proceed);
     active.removeAttribute('aria-busy');
     return;
   }
