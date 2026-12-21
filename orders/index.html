@@ -7,12 +7,13 @@
 <script defer src="/assets/portal/tab-sound.js?v=site-2"></script>
 
 <link rel="icon" href="/GETXH WEB NEW LOGO.png" type="image/png">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Orders – GETXH</title>
 <meta name="robots" content="noindex, nofollow"/>
 <meta name="theme-color" content="#0b1220">
 <script src="https://cdn.tailwindcss.com"></script>
-<script src="/assets/gx-notify.js?v=2"></script>
+<link rel="stylesheet" href="/assets/portal/alerts.css?v=2">
+<script src="/assets/gx-notify.js?v=5" data-customer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"/>
@@ -497,7 +498,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, select:focus-visible
 <!-- SIDE MENU -->
 <div id="menuOverlay" class="fixed inset-0 bg-black/60 hidden z-40 backdrop-blur-sm" onclick="closeMenu()"></div>
 
-<div id="sideMenu"
+<div id="sideMenu" inert role="dialog" aria-modal="true" aria-label="Menu"
   class="fixed top-0 left-0 h-full w-[250px] z-[150]
          transform -translate-x-full transition-transform duration-300
          flex flex-col"
@@ -638,14 +639,7 @@ function openAdminPanel(e) {
 }
 window.openAdminPanel = openAdminPanel;
 
-function openMenu() {
-  document.getElementById('sideMenu').classList.remove('-translate-x-full');
-  document.getElementById('menuOverlay').classList.remove('hidden');
-}
-function closeMenu() {
-  document.getElementById('sideMenu').classList.add('-translate-x-full');
-  document.getElementById('menuOverlay').classList.add('hidden');
-}
+
 
 function openAccountPopup() {
   const p = document.getElementById('accountPopup');
@@ -983,6 +977,10 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && _o
 // ── FILTER ──
 let _currentFilter = 'all';
 let _allOrders = [];
+window.addEventListener('gx-language', () => {
+  document.getElementById('filterLabel').textContent = gxLabel(_currentFilter === 'all' ? 'All Orders' : _currentFilter);
+  if (document.getElementById('ordersList').dataset.loaded) filterOrders();
+});
 
 function toggleFilter() {
   const dd = document.getElementById('filterDropdown');
@@ -1098,6 +1096,7 @@ function refreshOrderDetails(card) {
 }
 
 function renderOrders(orders) {
+  document.getElementById('ordersList').dataset.loaded = 'true';
   const list = document.getElementById('ordersList');
   const search = document.getElementById('searchInput');
   const searching = Boolean(search.value.trim());
@@ -1424,7 +1423,7 @@ window.addEventListener('beforeunload', () => {
 }
 </style>
 <link rel="stylesheet" href="/assets/portal/drawer.css?v=3">
-<script src="/assets/portal/drawer.js"></script>
+<script src="/assets/portal/drawer.js?v=4"></script>
 <link rel="stylesheet" href="/assets/portal/session.css">
 <script src="/assets/portal/order-badge.js"></script>
 <script src="/assets/hindi.js"></script>

@@ -19,8 +19,8 @@
     if (field === 'birth') {
       birthday = value || '';
       el('birthValue').textContent = birthday
-        ? new Date(birthday + 'T12:00:00').toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' })
-        : 'Add date';
+        ? new Date(birthday + 'T12:00:00').toLocaleDateString(document.documentElement.lang === 'hi' ? 'hi-IN' : 'en-GB', { day:'numeric', month:'short', year:'numeric' })
+        : gxLabel('Add date');
       return;
     }
     photo = value;
@@ -31,9 +31,14 @@
       img.src = photo;
       avatar.replaceChildren(img);
     }
-    el('photoAction').textContent = photo ? 'Change' : 'Add photo';
-    el('editPhoto').setAttribute('aria-label', photo ? 'Change profile photo' : 'Choose profile photo');
+    el('photoAction').textContent = gxLabel(photo ? 'Change' : 'Add photo');
+    el('editPhoto').setAttribute('aria-label', gxLabel(photo ? 'Change profile photo' : 'Choose profile photo'));
   }
+
+  window.addEventListener('gx-language', () => {
+    update('birth', birthday);
+    update('photo', photo);
+  });
 
   const storageError = 'Local storage is unavailable. Allow site data in this browser and try again.';
   window.bindProfileSettings = async userId => {

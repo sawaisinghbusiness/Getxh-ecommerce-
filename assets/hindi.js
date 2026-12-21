@@ -2,6 +2,30 @@
 // Never translate arbitrary messages, names, form values, service data or IDs.
 (() => {
   const labels = {
+    'Rate updated. Check the total before ordering.':'रेट बदला है। ऑर्डर करने से पहले कुल राशि जाँचें।',
+    'Service unavailable. Choose another service.':'यह सर्विस उपलब्ध नहीं है। दूसरी सर्विस चुनें।',
+    'Select a service':'सर्विस चुनें','Select a category':'कैटेगरी चुनें',
+    'No orders yet':'अभी कोई ऑर्डर नहीं है','Your recent orders will appear here instantly.':'आपके हाल के ऑर्डर यहाँ दिखेंगे।',
+    'Show less':'कम दिखाएँ','Show fewer':'कम दिखाएँ','Change':'बदलें','Change profile photo':'प्रोफ़ाइल फ़ोटो बदलें',
+    'Choose profile photo':'प्रोफ़ाइल फ़ोटो चुनें','Wallet, balance hidden':'वॉलेट, बैलेंस छिपा है','Hide balance':'बैलेंस छिपाएँ','Show balance':'बैलेंस दिखाएँ',
+    'UPI requires a 10-digit Indian mobile number.':'UPI के लिए 10 अंकों का भारतीय मोबाइल नंबर चाहिए।',
+    'Enter a 10-digit Indian number starting with 6–9. For other countries, select Payoneer above.':'6 से 9 के बीच के अंक से शुरू होने वाला 10 अंकों का भारतीय नंबर डालें। दूसरे देशों के लिए ऊपर Payoneer चुनें।',
+    'Enter a whole amount from ₹5 to ₹20,000.':'₹5 से ₹20,000 तक की राशि पूरे रुपये में डालें।',
+    'Creating QR…':'QR बन रहा है…','Starting the server… please wait':'सर्वर शुरू हो रहा है… कृपया रुकें',
+    'Loading top-ups…':'टॉप-अप लोड हो रहे हैं…','No top-ups recorded yet.':'अभी कोई टॉप-अप नहीं है।',
+    'Couldn’t load your top-ups. Check your connection and try again.':'टॉप-अप लोड नहीं हुए। कनेक्शन जाँचें और फिर कोशिश करें।',
+    'Top-up':'टॉप-अप','Expired':'समय खत्म','Failed':'असफल','Paid':'भुगतान हुआ','Credited':'पैसे जुड़ गए',
+
+    'Filter notifications':'सूचनाएँ फ़िल्टर करें','Today':'आज','Yesterday':'कल','Earlier':'पहले',
+    'Services':'सर्विस','Updates':'अपडेट','new notification':'नई सूचना','new notifications':'नई सूचनाएँ','New':'नई','Update':'अपडेट',
+    'Special offer':'खास ऑफ़र','New service':'नई सर्विस','Service update':'सर्विस अपडेट',
+    'Funds added':'पैसे जुड़ गए','Funds deducted':'पैसे कटे','Important':'ज़रूरी','Done':'पूरा हुआ',
+    'New offer':'नया ऑफ़र','Offer ended':'ऑफ़र समाप्त','Welcome bonus':'वेलकम बोनस',
+    'Close notification':'सूचना बंद करें','View wallet':'वॉलेट देखें','View services':'सर्विस देखें',
+    'Could not load notifications.':'सूचनाएँ लोड नहीं हुईं।','Some updates are unavailable.':'कुछ अपडेट उपलब्ध नहीं हैं।',
+    'Check your connection and try again.':'कनेक्शन जाँचें और फिर कोशिश करें।',
+    'Wallet and service updates will appear here.':'वॉलेट और सर्विस के अपडेट यहाँ दिखेंगे।',
+    'No notifications in this category':'इस श्रेणी में कोई सूचना नहीं है','Select All to see your other updates.':'बाकी अपडेट देखने के लिए सभी चुनें।',
     'All':'सभी', 'Filter categories by platform':'प्लैटफ़ॉर्म के हिसाब से कैटेगरी चुनें',
     'Loading tickets…':'टिकट लोड हो रहे हैं…','Loading your referrals…':'रेफरल लोड हो रहे हैं…','Loading your link…':'लिंक लोड हो रहा है…',
     'Your friend creates an account through your invite.':'आपका दोस्त आपके लिंक से अकाउंट बनाता है।',
@@ -111,5 +135,8 @@
     for (const { node, key, original, hi } of entries) {
       if (node[key] === (enabled ? original : hi)) node[key] = enabled ? hi : original;
     }
+    // Only translate explicitly marked UI labels, never customer or service content.
+    for (const el of document.querySelectorAll('[data-gx-label]')) el.textContent = gxLabel(el.dataset.gxLabel);
+    window.dispatchEvent(new Event('gx-language'));
   };
 })();

@@ -1,0 +1,66 @@
+@font-face { font-family:"Plus Jakarta Sans"; font-weight:200 800; font-display:swap; src:url('/assets/portal/jakarta.ttf') format('truetype') }
+* { box-sizing:border-box }
+body[data-view=notifications] {
+  --accent:var(--pref-ink,#005c9b);
+  --wash:var(--pref-soft,#edf3fa);
+  --rule:#e1e7ed;
+  --gutter:clamp(12px,3.2vw,24px);
+  background:var(--gx-bg)!important;
+}
+h1,h2,p,ul { margin:0 }
+header { position:sticky; top:0; z-index:2; background:white; border-bottom:1px solid var(--rule) }
+.inbox-bar,main { max-width:720px; margin:auto; padding-inline:var(--gutter) }
+.inbox-bar { display:flex; gap:10px; align-items:center; padding-block:calc(7px + env(safe-area-inset-top)) 7px }
+.gx-back::after {
+  content:""; width:18px; height:18px; background:currentColor;
+  mask:url('/assets/portal/phosphor/caret-left-bold.svg') center/contain no-repeat;
+}
+h1 { font-size:clamp(19px,3vw,23px); line-height:1.3; letter-spacing:-.035em; font-weight:750 }
+#summary:not(:empty) { margin-left:auto; color:var(--accent); font-weight:750; font-size:13px; text-align:right }
+main { padding-block:var(--gutter) calc(40px + env(safe-area-inset-bottom)) }
+main :is(a,button) { scroll-margin-top:88px }
+.filters:not([hidden]) {
+  display:grid; grid-template-columns:auto repeat(3,1fr); gap:3px;
+  border-radius:10px; padding:3px; background:#e6edf5; border:1px solid #d8e1ec;
+}
+.filters button,#retry {
+  min-height:44px; border-radius:7px; font-weight:700; font-size:clamp(13px,2vw,14px);
+  padding:6px; color:var(--gx-body); border:0; background:transparent;
+}
+.filters [data-filter=all] { min-width:clamp(52px,16vw,114px) }
+.filters button:hover { background:white }
+.filters [aria-pressed=true],.filters [aria-pressed=true]:hover,#retry {
+  color:var(--pref-text,white); background:var(--gx-action-bg);
+}
+#noticeState:not([hidden]) {
+  text-align:center; padding:48px 16px; background:white; border-radius:12px;
+}
+.filters:not([hidden]) + #noticeState { margin-top:16px }
+.state-icon {
+  display:block; margin:auto; height:52px; width:52px; background:var(--accent);
+  mask:url('/assets/portal/phosphor/tray-duotone.svg') center/contain no-repeat;
+}
+.connection-error .state-icon { mask-image:url('/assets/portal/phosphor/cloud-warning-duotone.svg') }
+#status { margin:12px auto 0; font-size:17px; font-weight:750; max-width:32ch }
+#hint { color:var(--gx-body); font-size:14px; margin-top:6px }
+#retry { margin-top:16px; padding-inline:24px }
+#notifications,.notification-day { padding:0; list-style:none }
+#notifications h2 { margin:19px 3px 9px; font-size:15px; font-weight:750; letter-spacing:-.015em }
+.notification-day { background:white; border-radius:12px; border:1px solid #dedbd7 }
+.notification-day > li + li { border-top:1px solid var(--rule) }
+#notifications .gxn-card { padding:16px; border:0; border-radius:inherit; box-shadow:none; overflow:visible; background:transparent }
+#notifications .gxn-msg { display:block; white-space:pre-line }
+#notifications [data-new] .gxn-icon::after {
+  content:""; position:absolute; right:0; top:0; width:8px; height:8px; background:var(--accent);
+  border:2px solid white; border-radius:50%; box-sizing:content-box;
+}
+.inbox-meta { display:flex; align-items:center; flex-wrap:wrap; gap:6px 14px; margin-top:8px }
+#notifications time { margin-left:auto; color:#596673; font-size:12px }
+#notifications .gxn-cta { margin:0 auto 0 0; color:var(--accent) }
+#notifications .gxn-cta::after { content:""; position:absolute; inset:0; border-radius:10px }
+#notifications .gxn-cta:is(:hover,:focus-visible)::after { box-shadow:inset 0 0 0 2px var(--accent) }
+#notifications .gxn-cta:focus-visible { outline:none!important }
+html[lang=hi] :is(h1,h2,.gxn-title) { letter-spacing:0 }
+@media(max-width:540px) {
+  #notifications .gxn-card { padding:14px 12px }
+}

@@ -7,7 +7,7 @@
 <script defer src="/assets/portal/tab-sound.js?v=site-2"></script>
 
 <link rel="icon" href="/GETXH WEB NEW LOGO.png" type="image/png">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Account – GETXH</title>
 <meta name="robots" content="noindex, nofollow"/>
 <meta name="theme-color" content="#0c0c0e">
@@ -298,6 +298,9 @@ onAuthStateChanged(auth, (user) => {
     return;
   }
 
+  // Direct visits may have an authenticated session but no identity cache.
+  document.getElementById('maUsername').textContent = user.displayName || user.email?.split('@')[0] || n;
+  document.getElementById('maEmailDetail').textContent = user.email || email || '-';
   window.gxPersonalise?.start(user.uid);
   window.bindProfileSettings?.(user.uid);
   window._doChangePassword = async function(currPass, newPass, callback) {

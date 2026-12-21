@@ -10,7 +10,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <link rel="icon" href="/GETXH WEB NEW LOGO.png" type="image/png">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GETXH Dashboard</title>
 <meta name="robots" content="noindex, nofollow"/>
 <meta name="theme-color" content="#f4f0eb">
@@ -28,7 +28,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&family=Lexend:wght@100..900&display=swap" rel="stylesheet">
 <script src="/assets/default-services.js"></script>
-<script src="/assets/gx-notify.js?v=3"></script>
+<link rel="stylesheet" href="/assets/portal/alerts.css?v=2">
+<script src="/assets/gx-notify.js?v=5" data-customer></script>
+<script defer src="/assets/portal/inbox.js"></script>
 
 <style>
 :root {
@@ -1101,7 +1103,7 @@ main { padding:20px 12px 110px !important; }
 }
 </style>
 <link rel="stylesheet" href="/dashboard/order-motion.css">
-<link rel="stylesheet" href="/dashboard/dashboard.css?v=platform-2">
+<link rel="stylesheet" href="/dashboard/dashboard.css?v=platform-3">
 <link rel="stylesheet" href="/dashboard/receipt.css">
 <link rel="stylesheet" href="/assets/portal/drawer.css?v=3">
 <link rel="stylesheet" href="/assets/portal/session.css">
@@ -1223,7 +1225,10 @@ main { padding:20px 12px 110px !important; }
 <header class="dashboard-header">
   <a href="/dashboard" class="dashboard-logo" aria-label="GETXH dashboard"><img src="/getxh%20new%20logo.png" width="132" height="88" alt="GETXH"></a>
   <div class="dashboard-header-actions">
-    <a href="/notifications/" aria-label="Notifications"><span class="material-symbols-outlined">notifications</span></a>
+    <a id="notificationBell" href="/notifications/" aria-label="Notifications">
+      <span class="bell-icon" aria-hidden="true"></span>
+      <span class="notification-count" aria-hidden="true" hidden></span>
+    </a>
     <button type="button" onclick="openAccountPopup()" aria-label="Account"><span id="userAvatarContainer" aria-hidden="true"
            style="width:50px;height:50px;border-radius:50%;border:2px solid rgba(255,255,255,0.25);overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#243447;">
         <svg viewBox="0 0 100 100" width="100%" height="100%" style="display:block;">
@@ -1251,22 +1256,24 @@ main { padding:20px 12px 110px !important; }
     <span class="balance-caption">Wallet balance</span>
     <button type="button" id="balanceToggle" aria-label="Hide balance"><span class="material-symbols-outlined">visibility</span></button>
   </div>
-  <a href="/wallet" id="userBalance"><span class="gx-skeleton">&nbsp;</span></a>
   <a class="funds" href="/wallet">Add funds <span class="material-symbols-outlined">north_east</span></a>
-  <a class="order-count" href="/orders">
-    <span class="orders-pill">Orders <span id="userOrders"><span class="gx-skeleton">&nbsp;</span></span>
-      <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
-    </span>
-  </a>
+  <div class="balance-row">
+    <a href="/wallet" id="userBalance"><span class="gx-skeleton">&nbsp;</span></a>
+    <a class="order-count" href="/orders">
+      <span class="orders-pill">Orders <span id="userOrders"><span class="gx-skeleton">&nbsp;</span></span>
+        <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+      </span>
+    </a>
+  </div>
 </section>
 <audio id="balanceSound" src="/dashboard/balance-toggle.wav" preload="auto"></audio>
 <script>
 document.getElementById('balanceToggle').addEventListener('click', function () {
   const hidden = this.closest('.welcome-card').classList.toggle('masked');
   const balance = document.getElementById('userBalance');
-  if (hidden) balance.setAttribute('aria-label', 'Wallet, balance hidden');
+  if (hidden) balance.setAttribute('aria-label', gxLabel('Wallet, balance hidden'));
   else balance.removeAttribute('aria-label');
-  this.setAttribute('aria-label', hidden ? 'Show balance' : 'Hide balance');
+  this.setAttribute('aria-label', gxLabel(hidden ? 'Show balance' : 'Hide balance'));
   this.firstElementChild.textContent = hidden ? 'visibility_off' : 'visibility';
 });
 </script>
@@ -1320,7 +1327,7 @@ document.getElementById('balanceToggle').addEventListener('click', function () {
       <div class="category-field" style="margin-bottom:15px;">
         <p class="picker-heading" style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#94a3b8;margin-bottom:10px;white-space:nowrap;display:block;">Category</p>
         <div class="relative" id="categoryWrapper">
-          <button type="button" id="catBtn" onclick="toggleCategoryDropdown()"
+          <button type="button" id="catBtn" aria-controls="categoryDropdown" aria-expanded="false" onclick="toggleCategoryDropdown()"
             style="width:100%;height:42px;display:flex;align-items:center;justify-content:space-between;background:#152234;border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:0 14px;font-size:14px;text-align:left;cursor:pointer;transition:all 0.2s;box-sizing:border-box;">
             <div class="flex items-center gap-3">
               <img src="/assets/portal/instagram.svg"
@@ -1347,7 +1354,7 @@ document.getElementById('balanceToggle').addEventListener('click', function () {
       <div class="mb-3" id="serviceWrapper" style="display:none">
         <p class="picker-heading" style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#94a3b8;margin-bottom:10px;white-space:nowrap;display:block;">Service</p>
         <div class="relative" id="serviceDropdownWrapper">
-          <button type="button" id="svcBtn" onclick="toggleServiceDropdown()"
+          <button type="button" id="svcBtn" aria-controls="serviceDropdown" aria-expanded="false" onclick="toggleServiceDropdown()"
             style="width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;background:#152234;border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:4px 12px;font-size:14px;text-align:left;cursor:pointer;transition:all 0.2s;box-sizing:border-box;">
             <div class="flex items-center gap-3 min-w-0">
               <span id="svcNumBadge" data-id=""
@@ -1366,6 +1373,7 @@ document.getElementById('balanceToggle').addEventListener('click', function () {
           </div>
         </div>
         <div class="field-err" id="err-service"></div>
+        <p id="catalogNotice" role="status" hidden></p>
       </div>
 
       <!-- SERVICE DETAILS -->
@@ -1683,7 +1691,7 @@ document.getElementById('balanceToggle').addEventListener('click', function () {
 <!-- SIDE MENU -->
 <div id="menuOverlay" class="fixed inset-0 bg-black/60 hidden z-[140] backdrop-blur-sm" onclick="closeMenu()"></div>
 
-<div id="sideMenu"
+<div id="sideMenu" inert role="dialog" aria-modal="true" aria-label="Menu"
   class="fixed top-0 left-0 h-full w-[250px] z-[150]
          transform -translate-x-full transition-transform duration-300
          flex flex-col"
@@ -2134,21 +2142,47 @@ window.applyDynamicServicesCatalog = function(newCategories, newServices) {
   // Re-add this user's free offer (the catalog above does not contain it)
   if (typeof window._injectFreeOffers === 'function') window._injectFreeOffers();
 
-  if (typeof buildCategoryDropdown === 'function') {
-    buildCategoryDropdown();
+  buildCategoryDropdown();
+  if (!document.getElementById('globalSearchDrop').classList.contains('hidden')) {
+    buildGlobalSearch(document.getElementById('searchService').value);
   }
-  if (_selCat && SERVICES[_selCat]) {
-    if (typeof buildServiceDropdown === 'function') {
-      buildServiceDropdown();
-    }
-    if (_selSvc) {
-      const stillActive = SERVICES[_selCat].find(s => String(s.id) === String(_selSvc.id) && s.status !== 'inactive');
-      if (!stillActive) {
-        const firstActive = SERVICES[_selCat].find(s => s.status !== 'inactive');
-        if (firstActive) selectService(firstActive);
+  if (!_selCat) return;
+  const category = CATEGORIES.find(c => c.id === _selCat);
+  const available = category && Array.isArray(SERVICES[_selCat]) ? SERVICES[_selCat] : [];
+  if (_selSvc) {
+    const current = available.find(s => s.status !== 'inactive' && (_selSvc.freeOffer
+      ? s.freeOffer === _selSvc.freeOffer
+      : !s.freeOffer && String(s.id) === String(_selSvc.id)));
+    const notice = document.getElementById('catalogNotice');
+    if (current) {
+      // The list and total must use the same catalogue revision, even when the ID did not change.
+      const changed = Number(current.price) !== Number(_selSvc.price);
+      _selSvc = current;
+      showServiceDetails(current);
+      document.getElementById('catLabel').textContent = category.label;
+      updateTotalPrice();
+      if (changed) {
+        notice.hidden = false;
+        notice.dataset.gxLabel = 'Rate updated. Check the total before ordering.';
+        notice.textContent = gxLabel(notice.dataset.gxLabel);
       }
+    } else {
+      _selSvc = null;
+      document.getElementById('svcLabel').textContent = gxLabel('Select a service');
+      document.getElementById('svcNumBadge').style.display = 'none';
+      document.getElementById('svcNumBadge').removeAttribute('data-id');
+      document.getElementById('serviceDetails').classList.add('hidden');
+      document.getElementById('totalPrice').textContent = '';
+      if (!category) {
+        _selCat = null;
+        document.getElementById('catLabel').textContent = gxLabel('Select a category');
+      }
+      notice.hidden = false;
+      notice.dataset.gxLabel = 'Service unavailable. Choose another service.';
+      notice.textContent = gxLabel(notice.dataset.gxLabel);
     }
   }
+  buildServiceDropdown();
 };
 
 // ── STATE ──
@@ -2173,14 +2207,7 @@ function openAdminPanel(e) {
 }
 window.openAdminPanel = openAdminPanel;
 
-function openMenu() {
-  document.getElementById('sideMenu').classList.remove('-translate-x-full');
-  document.getElementById('menuOverlay').classList.remove('hidden');
-}
-function closeMenu() {
-  document.getElementById('sideMenu').classList.add('-translate-x-full');
-  document.getElementById('menuOverlay').classList.add('hidden');
-}
+
 function openAccountPopup() {
   const popup = document.getElementById('accountPopup');
   popup.classList.remove('hidden');
@@ -2343,7 +2370,9 @@ function buildCategoryDropdown() {
   renderNetworks();
   const dd=document.getElementById('categoryDropdown'); dd.innerHTML='';
   CATEGORIES.filter(matchesNetwork).forEach(c=>{
-    const d=document.createElement('div'); d.className='cat-item'+(c.id===_selCat?' selected':'');
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'cat-item' + (c.id === _selCat ? ' selected' : '');
     const iconHTML = networkLogo(c) ? `<img src="${networkLogo(c)}" width="22" height="22" alt="">` : c.id==='welcome-offer'
       ? `<div style="width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#f97316,#ec4899);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="material-symbols-outlined" style="font-size:14px;color:#fff;">redeem</span></div>`
       : '';
@@ -2351,7 +2380,9 @@ function buildCategoryDropdown() {
       ? `<div style="display:flex;flex-direction:column;gap:1px"><span>${escapeHtml(c.label)}</span><span style="font-size:10px;font-weight:600;color:#94a3b8;line-height:1.2">${escapeHtml(c.subtitle)}</span></div>`
       : `<span>${escapeHtml(c.label)}</span>`;
     d.innerHTML=`${iconHTML}${labelHTML}`;
-    d.onclick=()=>selectCategory(c); dd.appendChild(d);
+    d.setAttribute('aria-pressed', String(c.id === _selCat));
+    d.onclick=()=>{ selectCategory(c); document.getElementById('catBtn').focus({preventScroll:true}); };
+    dd.appendChild(d);
   });
 }
 // Leave the floating new-order button and bottom tabs clear of the options.
@@ -2370,15 +2401,22 @@ function fitSearchDropdown(dd) {
 }
 function toggleCategoryDropdown() {
   _catOpen=!_catOpen;
+  document.getElementById('catBtn').setAttribute('aria-expanded', String(_catOpen));
   const dd=document.getElementById('categoryDropdown'),arr=document.getElementById('catArrow');
   if(_catOpen){buildCategoryDropdown();dd.classList.remove('hidden');dd.style.animation='dropSlideFade var(--dur-1) var(--ease-out) forwards';arr.style.transform='rotate(180deg)';closeSvcDrop();}
   else{dd.classList.add('hidden');arr.style.transform='rotate(0deg)';}
 }
-function closeCatDrop(){document.getElementById('categoryDropdown').classList.add('hidden');document.getElementById('catArrow').style.transform='rotate(0deg)';_catOpen=false;}
+function closeCatDrop() {
+  document.getElementById('catBtn').setAttribute('aria-expanded','false');
+  document.getElementById('categoryDropdown').classList.add('hidden');
+  document.getElementById('catArrow').style.transform = 'rotate(0deg)';
+  _catOpen = false;
+}
 function selectCategory(cat) {
   if (!matchesNetwork(cat)) activeNetwork = '';
   renderNetworks();
   _selCat=cat.id;_selSvc=null;
+  document.getElementById('catalogNotice').hidden = true;
   window._dripWarningDismissedFor = null;
   dbClearErr("catBtn", "err-category");
   dbClearErr("dripToggleLabel", "err-dripGeneral");
@@ -2401,7 +2439,7 @@ function selectCategory(cat) {
   document.getElementById('totalPrice').textContent='';
 
   // ⭐ AUTO SELECT FIRST ACTIVE SERVICE
-  const firstSvc = (SERVICES[cat.id]||[]).find(s => s.status !== 'inactive') || (SERVICES[cat.id]||[])[0];
+  const firstSvc = (SERVICES[cat.id]||[]).find(s => s.status !== 'inactive');
   if(firstSvc) selectService(firstSvc);
 }
 
@@ -2414,21 +2452,33 @@ function getPlatformBadgeHTML(catId, svc) {
 }
 
 function buildServiceDropdown() {
-  const dd=document.getElementById('serviceDropdown'),q=(document.getElementById('searchService').value||'').toLowerCase();
+  const dd = document.getElementById('serviceDropdown');
+  const q = document.getElementById('searchService').value.trim().toLowerCase();
   dd.innerHTML='';
-  (SERVICES[_selCat]||[]).filter(s=>s.status !== 'inactive' && (!q||s.name.toLowerCase().includes(q))).forEach(s=>{
-    const d=document.createElement('div');d.className='svc-item'+(_selSvc&&_selSvc.id===s.id?' selected':'');
+  (SERVICES[_selCat]||[]).filter(s=>s.status !== 'inactive' && (!q || s.name.toLowerCase().includes(q) || String(s.id).includes(q))).forEach(s=>{
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'svc-item' + (_selSvc && _selSvc.id === s.id ? ' selected' : '');
     d.innerHTML=`<div class="svc-num-badge">${escapeHtml(String(s.id))}</div><span class="flex-1 leading-snug">${escapeHtml(s.name)}</span><span class="text-[#2196f3] font-black text-xs flex-shrink-0 ml-2">${s.freeOffer ? 'FREE · ' + Number(s.remaining).toLocaleString('en-IN') + ' left' : '₹' + fmtPrice(s.price) + '/1K'}</span>`;
-    d.onclick=()=>selectService(s);dd.appendChild(d);
+    d.setAttribute('aria-pressed', String(d.classList.contains('selected')));
+    d.onclick=()=>{ selectService(s); document.getElementById('svcBtn').focus({preventScroll:true}); };
+    dd.appendChild(d);
   });
 }
 function toggleServiceDropdown() {
-  if(!_selCat)return;_svcOpen=!_svcOpen;
+  if (!_selCat) return;
+  _svcOpen = !_svcOpen;
+  document.getElementById('svcBtn').setAttribute('aria-expanded', String(_svcOpen));
   const dd=document.getElementById('serviceDropdown'),arr=document.getElementById('svcArrow');
   if(_svcOpen){buildServiceDropdown();dd.classList.remove('hidden');dd.style.animation='dropSlideFade var(--dur-1) var(--ease-out) forwards';arr.style.transform='rotate(180deg)';closeCatDrop();}
   else closeSvcDrop();
 }
-function closeSvcDrop(){document.getElementById('serviceDropdown').classList.add('hidden');document.getElementById('svcArrow').style.transform='rotate(0deg)';_svcOpen=false;}
+function closeSvcDrop() {
+  document.getElementById('svcBtn').setAttribute('aria-expanded','false');
+  document.getElementById('serviceDropdown').classList.add('hidden');
+  document.getElementById('svcArrow').style.transform = 'rotate(0deg)';
+  _svcOpen = false;
+}
 // ── DRIP FEED HELPERS (TOP-LEVEL) ──
 function checkIsDripSvc(svc) {
   if (!svc) return false;
@@ -2446,28 +2496,9 @@ function isDripActive() {
   return false;
 }
 
-function selectService(svc) {
-  if(!svc) return;
-  _selSvc=svc;
-  window._dripWarningDismissedFor = null;
-  dbClearErr("svcBtn", "err-service");
-  dbClearErr("linkInput", "err-link");
-  dbClearErr("quantityInput", "err-quantity");
-  dbClearErr("customCommentsInput", "err-customComments");
-  dbClearErr("dripToggleLabel", "err-dripGeneral");
-
-  const bBadge = document.getElementById('svcNumBadge');
-  if(bBadge){
-    bBadge.setAttribute('data-id', svc.id);
-    bBadge.innerHTML = getPlatformBadgeHTML(_selCat, svc);
-    bBadge.classList.remove('hidden');
-    bBadge.style.display = 'inline-flex';
-  }
-
+function showServiceDetails(svc) {
   const sLbl = document.getElementById('svcLabel');
   if(sLbl){ sLbl.textContent=svc.name; sLbl.className='text-white text-sm font-semibold truncate'; }
-
-  closeSvcDrop();
 
   const setElText = (id, val) => {
     const el = document.getElementById(id);
@@ -2497,8 +2528,31 @@ function selectService(svc) {
   const qInp = document.getElementById('quantityInput');
   if(qInp) {
     qInp.placeholder=`Min: ${(svc.min||0).toLocaleString()} - Max: ${(svc.max||0).toLocaleString()}`;
-    qInp.value='';
   }
+}
+
+function selectService(svc) {
+  if(!svc) return;
+  _selSvc=svc;
+  window._dripWarningDismissedFor = null;
+  dbClearErr("svcBtn", "err-service");
+  dbClearErr("linkInput", "err-link");
+  dbClearErr("quantityInput", "err-quantity");
+  dbClearErr("customCommentsInput", "err-customComments");
+  dbClearErr("dripToggleLabel", "err-dripGeneral");
+
+  const bBadge = document.getElementById('svcNumBadge');
+  if(bBadge){
+    bBadge.setAttribute('data-id', svc.id);
+    bBadge.innerHTML = getPlatformBadgeHTML(_selCat, svc);
+    bBadge.classList.remove('hidden');
+    bBadge.style.display = 'inline-flex';
+  }
+
+  closeSvcDrop();
+  document.getElementById('catalogNotice').hidden = true;
+  showServiceDetails(svc);
+  document.getElementById('quantityInput').value = '';
 
   const lInp = document.getElementById('linkInput');
   if(lInp) lInp.value='';
@@ -2590,6 +2644,7 @@ function buildGlobalSearch(q) {
 
   CATEGORIES.filter(matchesNetwork).forEach(cat => {
     (SERVICES[cat.id] || []).forEach(svc => {
+      if (svc.status === 'inactive') return;
       const idStr = String(svc.id);
       const nameLower = (svc.name || '').toLowerCase();
       const catLower = (cat.label || '').toLowerCase();
@@ -3612,7 +3667,7 @@ function restoreFormState(uid) {
   }
   selectCategory(cat);
   if (savedSvcId) {
-    const svc = (SERVICES[savedCat] || []).find(s => s.id === parseInt(savedSvcId));
+    const svc = (SERVICES[savedCat] || []).find(s => s.id === parseInt(savedSvcId) && s.status !== 'inactive');
     if (svc) {
       selectService(svc);
       if (savedQty) { document.getElementById('quantityInput').value = savedQty; document.getElementById('quantityInput').dispatchEvent(new Event('input')); }
@@ -3627,7 +3682,7 @@ function initDefaultSelection() {
     if (!_selCat) {
       selectCategory(CATEGORIES[0]);
     } else if (!_selSvc && SERVICES[_selCat] && SERVICES[_selCat].length > 0) {
-      selectService(SERVICES[_selCat][0]);
+      selectService(SERVICES[_selCat].find(s => s.status !== 'inactive'));
     }
   }
 }
@@ -3723,6 +3778,36 @@ window.addEventListener('load', () => {
   initDefaultSelection();
   startTracking();
 });
+// Native button activation handles Enter and Space. Tab leaves each picker.
+for (const [id, close] of [['catBtn', closeCatDrop], ['svcBtn', closeSvcDrop]]) {
+  const trigger = document.getElementById(id);
+  const list = document.getElementById(trigger.getAttribute('aria-controls'));
+  const wrapper = trigger.parentElement;
+  wrapper.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !list.classList.contains('hidden')) {
+      event.preventDefault();
+      close();
+      trigger.focus({preventScroll:true});
+      return;
+    }
+    if (!['ArrowDown','ArrowUp','Home','End'].includes(event.key)) return;
+    event.preventDefault();
+    if (list.classList.contains('hidden')) trigger.click();
+    const options = [...list.querySelectorAll('button')];
+    const pos = options.indexOf(document.activeElement);
+    const last = options.length - 1;
+    let index = event.key === 'ArrowDown' ? pos + 1 : pos - 1;
+    if (event.key === 'Home') index = 0;
+    else if (event.key === 'End') index = last;
+    else if (index > last) index = 0;
+    else if (index < 0) index = last;
+    options[index]?.focus();
+  });
+  wrapper.addEventListener('focusout', event => {
+    if (event.relatedTarget && !wrapper.contains(event.relatedTarget)) close();
+  });
+}
+
 // Close dropdowns on outside click
 document.addEventListener('click',e=>{
   if(!document.getElementById('categoryWrapper').contains(e.target)) closeCatDrop();
@@ -3799,7 +3884,8 @@ function startUpdatesFeed(uid) {
   const FRESH_FIRST_MS = 10 * 60 * 1000, MAX_AGE_MS = 24 * 60 * 60 * 1000, MAX_CARDS = 3;
   const lsGet = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
-  const handle = (items, key) => {
+  const handle = (items, key, source) => {
+    window.gxInbox?.update(uid, source, items);
     if (!Array.isArray(items)) return;
     const raw = lsGet(key), first = raw === null, now = Date.now();
     const seen = first ? 0 : (Number(raw) || 0);
@@ -3821,10 +3907,10 @@ function startUpdatesFeed(uid) {
   };
   try {
     _unsubFeeds.push(onSnapshot(doc(db, 'app_config', 'live_updates'),
-      snap => handle(snap.exists() ? snap.data().items : [], 'gx_upd_bc_' + uid),
+      snap => handle(snap.exists() ? snap.data().items : [], 'gx_upd_bc_' + uid, 'broadcasts'),
       err => console.warn('Updates feed warning:', err)));
     _unsubFeeds.push(onSnapshot(doc(db, 'Users', uid),
-      snap => handle(snap.exists() ? snap.data().inbox : [], 'gx_upd_ib_' + uid),
+      snap => handle(snap.exists() ? snap.data().inbox : [], 'gx_upd_ib_' + uid, 'inbox'),
       err => console.warn('Inbox feed warning:', err)));
   } catch (err) { console.warn('Could not start updates feed:', err); }
 }
@@ -3957,6 +4043,7 @@ onAuthStateChanged(auth, async (user) => {
   window.currentUid   = currentUid;
   window.currentEmail = currentEmail;
   window._formUid = user.uid;
+  window.gxInbox?.bind(user.uid);
   startUpdatesFeed(user.uid);
   // Free views from an admin link: claimed here in the background, then selected for the user.
   claimPendingFreeLink(user)
@@ -4295,8 +4382,8 @@ onAuthStateChanged(auth, async (user) => {
           <div class="rounded-xl p-5 flex flex-col items-center gap-2 text-center"
                style="background:rgba(255,255,255,0.02);border:1px dashed rgba(255,255,255,0.1)">
             <span class="material-symbols-outlined text-gray-600" style="font-size:32px">receipt_long</span>
-            <p class="text-sm font-bold text-gray-500">No orders yet</p>
-            <p class="text-xs text-gray-600">Your recent orders will appear here instantly.</p>
+            <p class="text-sm font-bold text-gray-500" data-gx-label="No orders yet">${gxLabel('No orders yet')}</p>
+            <p class="text-xs text-gray-600" data-gx-label="Your recent orders will appear here instantly.">${gxLabel('Your recent orders will appear here instantly.')}</p>
           </div>`;
         return;
       }
@@ -4436,7 +4523,7 @@ const _OTP  = "https://backend-for-email-verification-code-vwip.onrender.com";
 <script src="/dashboard/wallet-motion.js?v=paint-1"></script>
 <script src="/dashboard/logo-flight.js?v=2"></script>
 
-<script src="/assets/portal/drawer.js" data-swipe-open></script>
+<script src="/assets/portal/drawer.js?v=4" data-swipe-open></script>
 
 <script src="/assets/portal/order-badge.js"></script>
 <script src="/assets/countries.js"></script>

@@ -279,3 +279,36 @@ body .bnav .bnav-label{text-transform:none;letter-spacing:0}
 @media(max-width:767px) {
   .dashboard-scroll-area .dashboard-header { padding-bottom:6px; margin-bottom:12px }
 }
+
+.dashboard-header-actions #notificationBell {
+ display:grid; place-items:center; position:relative; width:44px; height:44px;
+ color:var(--ink); border-radius:12px;
+}
+#notificationBell .bell-icon {
+ width:26px; height:26px; background:currentColor;
+ mask:url('/assets/portal/phosphor/bell-duotone.svg') center/contain no-repeat;
+}
+#notificationBell:hover { background:white; color:var(--sky) }
+#notificationBell:focus-visible { outline:2px solid var(--sky); outline-offset:2px }
+#notificationBell .notification-count:not([hidden]) {
+ position:absolute; right:0; top:0; display:grid; place-items:center;
+ height:19px; min-width:19px; padding:0 4px; border-radius:12px; box-shadow:0 0 0 2px var(--canvas);
+ background:var(--action); color:var(--pref-text,white); font:800 11px/1 "Plus Jakarta Sans",sans-serif;
+}
+
+/* Keep rupees and paise together. The orders link can move to the next row. */
+.welcome-card .balance-row {
+ grid-column:1/-1; min-width:0; display:flex; align-items:center; flex-wrap:wrap; gap:0 8px;
+ container-type:inline-size;
+}
+.welcome-card .balance-row #userBalance { white-space:nowrap; font-size:min(36px,9cqi)!important }
+@media(max-width:767px){.dashboard-grid .balance-row #userBalance { font-size:min(28px,9cqi)!important }}
+.welcome-card .balance-row .order-count { margin-left:auto }
+#newOrderSection :is(.cat-item,.svc-item) { width:100%; text-align:left }
+#newOrderSection :is(.cat-item,.svc-item):focus-visible {
+ outline:3px solid var(--sky)!important; outline-offset:-3px;
+}
+#catalogNotice {
+ margin:8px 0; padding:9px 12px; border-radius:8px; font-size:13px;
+ background:var(--pref-soft,#e6f4ff); color:var(--pref-ink,#005d9f); font-weight:650;
+}
