@@ -22,3 +22,74 @@ body[data-view=wallet] #addFundsSection #payBtn.busy{display:grid;place-items:ce
  #payBtn,#payBtn.busy *{animation:none!important;transition:none}
  #payBtn.busy:not(.slow) .paylabel{visibility:hidden}
 }
+
+/* Make the current method distinct even with animations turned off. */
+body[data-view=wallet] #addFundsSection .pm-opt[aria-checked=false] {
+  background: var(--gx-paper)!important;
+  border-color: var(--gx-line)!important;
+}
+body[data-view=wallet] #addFundsSection .pm-opt[aria-checked=true] {
+  background: var(--gx-warm)!important;
+  border-color: var(--gx-action)!important;
+  outline-color: var(--gx-action);
+}
+#manualPayPanel .mp-card .mp-note { margin:12px 0 0; font-size:13px }
+#addFundsSection .steps.hidden { display:none }
+#addFundsSection :is(.wallet-switch button,.pm-opt):focus-visible, #leaveWallet button:focus-visible {
+  outline: 3px solid var(--gx-ink);
+  outline-offset: 2px;
+}
+#statementPanel[aria-busy=true] #statementMessage::before {
+  content: "";
+  display:inline-block;
+  width:16px; height:16px;
+  margin-right:8px;
+  vertical-align:-3px;
+  border:2px solid var(--gx-line);
+  border-top-color:var(--gx-action);
+  border-radius:50%;
+}
+@media (prefers-reduced-motion:no-preference) {
+  #statementPanel[aria-busy=true] #statementMessage::before { animation:paymentOrbit .75s linear infinite }
+  .wallet-enter { position:relative; animation:walletPanelIn .32s cubic-bezier(.18,.72,.22,1) }
+  .wallet-enter::before {
+    content:"";
+    position:absolute;
+    inset:-6px 0 auto;
+    height:3px;
+    background:var(--gx-action-bg);
+    border-radius:4px;
+    pointer-events:none;
+    transform-origin:left;
+    animation:walletSweep .44s ease-out forwards;
+  }
+  #leaveWallet[open] { animation:walletPanelIn .18s ease-out }
+}
+@keyframes walletPanelIn {
+  from { opacity:.25; transform:translateX(var(--wallet-offset,0)) }
+  to { opacity:1; transform:none }
+}
+@keyframes walletSweep {
+  0% { transform:scaleX(0); opacity:1 }
+  72% { transform:scaleX(1); opacity:1 }
+  100% { transform:scaleX(1); opacity:0 }
+}
+#leaveWallet {
+  width:min(360px, calc(100% - 32px));
+  margin:auto;
+  border:none;
+  border-radius:16px;
+  padding:22px;
+  color:var(--gx-ink);
+  background:var(--gx-paper);
+  box-shadow:var(--gx-shadow);
+}
+#leaveWallet::backdrop { background:color-mix(in srgb,var(--gx-ink) 55%,transparent) }
+#leaveWallet h2 { font-size:20px; font-weight:800; letter-spacing:-.025em }
+#leaveWallet p { margin:6px 0 20px; color:var(--gx-body); font-size:14px }
+#leaveWallet form { display:grid; gap:8px }
+#leaveWallet button { min-height:46px; border-radius:9px; font-size:14px; font-weight:700; cursor:pointer }
+#leaveWallet [type=submit] { background:var(--gx-action-bg); color:var(--on-cta,var(--gx-paper)) }
+#leaveDashboard { border:1px solid var(--gx-line); color:var(--gx-ink) }
+#leaveDashboard:hover { background:var(--gx-soft) }
+#leaveWallet [type=submit]:hover { background:var(--gx-action-bg-hover) }

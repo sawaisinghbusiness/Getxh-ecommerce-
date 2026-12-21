@@ -487,7 +487,7 @@
 
 
 <div class="sticky top-0 z-40 flex items-center gap-3 px-4 py-4 border-b bg-white">
-  <button onclick="window.location.href='/dashboard'" aria-label="Back to dashboard"
+  <button id="walletBack" aria-label="Back to dashboard"
     class="gx-back">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
   </button>
@@ -533,6 +533,7 @@
       </button>
     </div>
 
+    <div id="methodPanel">
     <!-- Manual payment (WhatsApp) -->
     <div id="manualPayPanel" class="hidden">
       <div class="mp-card">
@@ -609,6 +610,7 @@
       </div>
     </details>
     </div>
+    </div>
     <section id="statementPanel" aria-labelledby="historyView" hidden>
       <h2>Wallet top-ups</h2>
       <p id="statementMessage" role="status"></p>
@@ -623,7 +625,16 @@
     </section>
   </section>
   <script>
+  // Animate only the content that changed. A repeat tap never restarts the transition.
+  function enterWalletPanel(panel, forward) {
+    panel.classList.remove('wallet-enter');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    panel.style.setProperty('--wallet-offset', forward ? '12px' : '-12px');
+    void panel.offsetWidth;
+    panel.classList.add('wallet-enter');
+  }
   function selectPayMethod(m) {
+    if (document.querySelector('.pm-opt[aria-checked="true"]').dataset.pm === m) return;
     var manual = m !== 'upi';
     document.querySelectorAll('.pm-opt').forEach(function (b) { b.setAttribute('aria-checked', b.dataset.pm === m ? 'true' : 'false'); });
     var sec = document.getElementById('addFundsSection');
@@ -631,6 +642,7 @@
     var steps = sec && sec.querySelector('.steps'); if (steps) steps.classList.toggle('hidden', manual);
     var n = document.getElementById('walletNotice'); if (n && manual) n.classList.add('hidden');
     document.getElementById('manualPayPanel').classList.toggle('hidden', !manual);
+    enterWalletPanel(document.getElementById('methodPanel'), manual);
   }
   function updateWaPayLink() {
     var msg = 'Hi, I want to add funds to my GETXH wallet with Payoneer.';
@@ -642,6 +654,15 @@
   </script>
 
 </main>
+
+<dialog id="leaveWallet" aria-labelledby="leaveTitle" aria-describedby="leaveHint">
+  <h2 id="leaveTitle">Leave wallet?</h2>
+  <p id="leaveHint">Go back to your dashboard?</p>
+  <form method="dialog">
+    <button type="submit" autofocus>Stay here</button>
+    <button type="button" id="leaveDashboard">Go to dashboard</button>
+  </form>
+</dialog>
 
 <!-- Verify Payment Popup -->
 <div id="verifyPopup" class="verify-popup" onclick="handleVerifyPopupBackdrop(event)">
@@ -689,6 +710,7 @@
 </div>
 
 <script type="module">
+import { confirmWalletBack } from "/wallet/back-confirm.js";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 import { getFirestore, doc, onSnapshot, collection, query, where, getDocsFromServer } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
@@ -1065,6 +1087,7 @@ window.startPayment = async function() {
     if (!res.ok || data.status !== "success") { showNotice(data.message || "Could not create the payment. Please try again."); return; }
     // The QR has its own page: /wallet/pay/?id=… (this tab keeps the link so the QR shows at once)
     try { sessionStorage.setItem("gx_qr_" + data.id, JSON.stringify({ amount: data.amount, upi: data.upi, expiresAt: data.expiresAt })); } catch (_) {}
+    if (leaveWallet.open) leaveWallet.close();
     opened = true;
     btn.setAttribute("aria-label", "Opening…");
     location.href = "/wallet/pay/?id=" + encodeURIComponent(data.id);
@@ -1081,8 +1104,23 @@ if (new URLSearchParams(location.search).has("utr")) {
   const d = document.getElementById("manualVerify");
   d.open = true;
   setTimeout(() => d.scrollIntoView({ behavior: "smooth", block: "center" }), 300);
-  try { history.replaceState(null, "", location.pathname); } catch (_) {}
+  try { history.replaceState(history.state, "", location.pathname); } catch (_) {}
 }
+
+const leaveWallet = document.getElementById("leaveWallet");
+function requestWalletExit() {
+  if (document.getElementById("verifyPopup").classList.contains("active")) {
+    window.closeVerifyPopup();
+    return;
+  }
+  if (!leaveWallet.open) leaveWallet.showModal();
+}
+const walletBack = confirmWalletBack(leaveWallet, requestWalletExit);
+document.getElementById("walletBack").onclick = requestWalletExit;
+document.getElementById("leaveDashboard").onclick = () => {
+  leaveWallet.close();
+  walletBack.leave();
+};
 
 // Read the signed-in customer's deposit records only when Statement is opened.
 const addView = document.getElementById("addView");
@@ -1101,13 +1139,16 @@ let requestVersion = 0;
 let deposits = [];
 
 function setWalletView(showStatement) {
+  if (fundsPanel.hidden === showStatement) return;
   fundsPanel.hidden = showStatement;
   statement.hidden = !showStatement;
   addView.setAttribute("aria-pressed", String(!showStatement));
   historyView.setAttribute("aria-pressed", String(showStatement));
+  enterWalletPanel(showStatement ? statement : fundsPanel, showStatement);
 }
 
 function resetStatement() {
+  statement.removeAttribute("aria-busy");
   requestVersion++;
   deposits = [];
   rows.replaceChildren();
@@ -1154,6 +1195,7 @@ async function loadStatement() {
   if (!uid || paying) return;
   const version = ++requestVersion;
   setWalletView(true);
+  statement.setAttribute("aria-busy", "true");
   retry.hidden = true;
   message.textContent = gxLabel("Loading top-ups…");
   try {
@@ -1170,6 +1212,8 @@ async function loadStatement() {
     if (version !== requestVersion || auth.currentUser?.uid !== uid) return;
     message.textContent = gxLabel("Couldn’t load your top-ups. Check your connection and try again.");
     retry.hidden = false;
+  } finally {
+    if (version === requestVersion) statement.removeAttribute("aria-busy");
   }
 }
 

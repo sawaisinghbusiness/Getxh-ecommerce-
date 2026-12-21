@@ -104,6 +104,8 @@
     'Waiting for payment. We’ll update this page.':'भुगतान का इंतज़ार है। यह पेज खुद अपडेट होगा।',
     'Check payment status':'भुगतान जाँचें','Cancel payment':'भुगतान रद्द करें','Cancel this payment?':'यह भुगतान रद्द करें?',
     'If you already paid, keep waiting while we check the payment. Only cancel if you haven’t paid.':'भुगतान कर चुके हैं तो जाँच होने तक रुकें। केवल भुगतान न करने पर रद्द करें।',
+    'Leave wallet?':'वॉलेट से बाहर जाएँ?', 'Go back to your dashboard?':'अपने डैशबोर्ड पर वापस जाएँ?',
+    'Stay here':'यहीं रहें', 'Go to dashboard':'डैशबोर्ड पर जाएँ',
     'Keep waiting':'इंतज़ार करें','Yes, cancel payment':'हाँ, भुगतान रद्द करें','Try again':'फिर से कोशिश करें','Continue':'आगे बढ़ें',
     'Refer & Earn':'रेफर करें और कमाएँ','Refer & earn':'रेफर करें और कमाएँ','Rewards':'इनाम','Invite your friends':'दोस्तों को बुलाएँ',
     'Your referral link':'आपका रेफरल लिंक','Copy invite link':'लिंक कॉपी करें','How it works':'कैसे काम करता है',
