@@ -6,10 +6,48 @@
   const allowOpen = document.currentScript.hasAttribute('data-swipe-open');
   let gesture;
 
+  const trigger = document.querySelector('.bnav button[onclick="openMenu()"]');
+  trigger.setAttribute('aria-controls', menu.id);
+  trigger.setAttribute('aria-expanded', 'false');
+  const close = document.createElement('button');
+  close.className = 'drawer-close';
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Close');
+  close.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+  menu.firstElementChild.append(close);
+
+  // Keep the same handlers for the navigation buttons, overlay and swipe gestures.
+  window.openMenu = function () {
+    if (!menu.inert) return;
+    menu.inert = false;
+    menu.classList.remove('-translate-x-full');
+    overlay.classList.remove('hidden');
+    trigger.setAttribute('aria-expanded', 'true');
+    close.focus({preventScroll:true});
+  };
+  window.closeMenu = function () {
+    const wasOpen = !menu.inert;
+    menu.inert = true;
+    menu.classList.add('-translate-x-full');
+    overlay.classList.add('hidden');
+    trigger.setAttribute('aria-expanded', 'false');
+    if (wasOpen) trigger.focus({preventScroll:true});
+  };
+  close.onclick = closeMenu;
+  mobile.addEventListener('change', () => { if (!mobile.matches) closeMenu(); });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !menu.classList.contains('-translate-x-full')) {
+    if (menu.inert || document.querySelector('dialog[open]')) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
       closeMenu();
-      document.querySelector('.bnav button')?.focus({ preventScroll: true });
+    }
+    if (event.key !== 'Tab') return;
+    const controls = [...menu.querySelectorAll('button:not(:disabled),a[href]')]
+      .filter(el => el.getClientRects().length && el.tabIndex >= 0);
+    const first = controls[0], last = controls.at(-1);
+    if (!menu.contains(document.activeElement) || document.activeElement === (event.shiftKey ? first : last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
     }
   });
 
@@ -22,9 +60,9 @@
   }
 
   document.addEventListener('touchstart', event => {
-    if (event.touches.length !== 1) return finish(true);
+    if (event.touches.length !== 1 || window.visualViewport?.scale > 1) return finish(true);
     const target = event.target;
-    if (target.closest('#placeOrderBtn, input, textarea, select, [contenteditable], [role="dialog"]')) return;
+    if (target.closest('#placeOrderBtn, input, textarea, select, [contenteditable], dialog, [role="dialog"]:not(#sideMenu)')) return;
     const touch = event.touches[0];
     const open = !menu.classList.contains('-translate-x-full');
     if (open ? !menu.contains(target) && target !== overlay : !target.closest('main, .dashboard-header')) return;

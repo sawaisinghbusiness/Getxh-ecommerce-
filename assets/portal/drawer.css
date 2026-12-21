@@ -4,7 +4,7 @@ body #sideMenu{
   font-family:"Plus Jakarta Sans",sans-serif;border-radius:0 22px 22px 0;overflow:hidden;
 }
 #sideMenu>div:first-child{justify-content:center!important;border-color:#dbe6ee!important}
-#sideMenu,#menuOverlay{touch-action:pan-y}
+#sideMenu,#menuOverlay{touch-action:pan-y pinch-zoom}
 #sideMenu{transition:transform 230ms cubic-bezier(.2,.75,.2,1)}
 #sideMenu .flex-1{overscroll-behavior:contain}
 #menuOverlay{display:block;z-index:140;transition:opacity 200ms ease,visibility 0s}
@@ -28,3 +28,10 @@ body #sideMenu>div:first-child{flex-direction:row}
 body #sideMenu>.flex-1:nth-child(2)>.menu-item:not([onclick*="logout"])>span.font-bold{color:#1e3448!important}
 body #sideMenu>.flex-1>.menu-item>div:first-child .material-symbols-outlined{color:#006cab!important}
 body #sideMenu .h-px{background:#dbe6ee!important}
+
+#sideMenu>div:first-child { position:relative }
+#sideMenu .drawer-close {
+ position:absolute; right:10px; top:50%; transform:translateY(-50%); width:44px; height:44px;
+ display:grid; place-items:center; background:#f2f6fa; border-radius:50%; color:#173047;
+}
+#sideMenu .drawer-close:focus-visible { outline:2px solid var(--pref-ink,#006caf) }

@@ -65,3 +65,7 @@ body[data-view=wallet] #manualVerify summary { padding:12px 10px; min-height:44p
   body[data-view=wallet] main #addFundsSection { padding:20px!important }
   body[data-view=wallet] main { padding:24px!important }
 }
+#payForm .payment-hint { margin:5px 0 0; font-size:12px; line-height:1.5; color:var(--gx-body) }
+#payForm [aria-invalid=true] + .payment-hint { color:var(--gx-danger); font-weight:600 }
+body[data-view=wallet] #addFundsSection #payForm input.dark-field[aria-invalid=true] { border-color:var(--gx-danger)!important }
+#addFundsSection .steps.hidden { display:none }

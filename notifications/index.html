@@ -6,49 +6,59 @@
 <script src="/assets/appearance.js"></script>
 <script defer src="/assets/portal/tab-sound.js?v=site-2"></script>
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0a1221">
+<meta name="theme-color" content="#edf8ff">
 <title>Notifications · GETXH</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<style>
-* { box-sizing: border-box; }
-body { margin: 0; background: #0a1221; color: #f4f7ff; font: 15px Inter, system-ui, sans-serif; }
-main { max-width: 640px; margin: auto; padding: 16px 16px 40px; }
-header { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid #24334b; }
-header a { display: grid; place-items: center; width: 44px; height: 44px; margin-left: -8px; color: #dbe7fb; text-decoration: none; font-size: 22px; }
-header a:hover { color: #8bb8ff; }
-a:focus-visible { outline: 2px solid #75aaff; outline-offset: 3px; }
-h1 { margin: 0; font-size: 22px; font-weight: 700; }
-h2 { margin: 22px 0 8px; color: #afc0da; font-size: 12px; font-weight: 600; }
-#status { color: #aebdd0; line-height: 1.5; }
-#notifications, .notification-day { margin: 0; padding: 0; list-style: none; }
-.notification-day { border-bottom: 1px solid #24334b; }
-.notification-day li + li { border-top: 1px solid #24334b; }
-#notifications .gxn-card { width: 100%; padding: 16px 0; gap: 12px; background: transparent; border: 0; border-radius: 0; box-shadow: none; color: #f4f7ff; }
-#notifications .gxn-icon { width: 20px; height: 20px; border-radius: 0; background: transparent; color: #a6b8d2; }
-#notifications .gxn-tag { display: none; }
-#notifications .notification-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; }
-#notifications time { flex: none; font-size: 12px; color: #a6b8d2; }
-#notifications time { text-align: right; white-space: nowrap; }
-#notifications time span { display: block; }
-#notifications .gxn-row { margin-top: 0; flex: 1; min-width: 0; flex-wrap: wrap; gap: 0 8px; }
-#notifications .gxn-title { color: #f4f7ff; font-size: 14px; }
-#notifications .gxn-msg { color: #aebdd0; display: block; margin-top: 3px; }
-#notifications .gxn-cta, #notifications .gxn-amount { color: #8bb8ff; }
-#notifications .gxn-close { display: none; }
-</style>
-<script src="/assets/gx-notify.js?v=3"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
 <link rel="stylesheet" href="/assets/getxh.css">
-<link rel="stylesheet" href="/assets/workspace.css">
-<script defer src="/assets/back-gesture.js"></script>
 <link rel="stylesheet" href="/assets/personalise.css?v=paint-1">
+<link rel="stylesheet" href="/assets/portal/alerts.css">
+<link rel="stylesheet" href="/notifications/inbox.css">
+<script src="/assets/gx-notify.js?v=4" data-customer></script>
+<script src="/assets/portal/inbox.js"></script>
+<script defer src="/assets/back-gesture.js"></script>
 </head>
 <body data-view="notifications">
 <main>
-  <header><a href="/dashboard/" class="gx-back" aria-label="Back to dashboard"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></a><h1>Notifications</h1></header>
-  <p id="status" role="status">Loading notifications…</p>
+  <header><a href="/dashboard/" class="gx-back" aria-label="Back to dashboard"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></a><img src="/assets/getxh-logo-nav.webp" alt="GETXH"></header>
+  <div class="inbox-hero">
+    <div><h1>Notifications</h1><p id="summary" aria-live="polite"></p></div>
+    <svg class="inbox-art" viewBox="0 0 152 144" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="metal" x1=".1" y1=".1" x2=".85" y2=".7">
+          <stop stop-color="#9ba8b5"/><stop offset=".28" stop-color="#45505d"/>
+          <stop offset=".65" stop-color="#1b202a"/><stop offset="1" stop-color="#090e18"/>
+        </linearGradient>
+        <linearGradient id="rim" x2=".9" y2=".6">
+          <stop stop-color="#fff"/><stop offset=".3" stop-color="var(--pref-vivid,#62ccff)"/>
+          <stop offset="1" stop-color="var(--accent)"/>
+        </linearGradient>
+      </defs>
+      <circle cx="75" cy="70" r="64" fill="white" opacity=".72"/>
+      <g transform="rotate(14 75 70)">
+        <circle cx="75" cy="31" r="9" stroke="url(#rim)" stroke-width="7"/>
+        <circle cx="75" cy="109" r="13" fill="url(#rim)"/>
+        <path d="M26 98C26 91 40 88 40 67C40 15 110 15 110 67C110 88 124 91 124 98Q124 106 115 106H35Q26 106 26 98" fill="url(#metal)"/>
+        <path d="M51 64Q52 48 66 43" stroke="white" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>
+        <rect x="26" y="95" width="98" height="11" rx="5.5" fill="url(#rim)"/>
+      </g>
+      <g stroke="var(--accent)" stroke-width="4" stroke-linecap="round">
+        <path d="M31 37Q23 45 22 56M20 27Q9 37 8 53M124 48Q131 58 129 71M136 41Q146 56 142 74"/>
+      </g>
+    </svg>
+  </div>
+  <div class="filters" role="group" aria-label="Filter notifications" hidden>
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="wallet" aria-pressed="false">Wallet</button>
+    <button type="button" data-filter="services" aria-pressed="false">Services</button>
+    <button type="button" data-filter="updates" aria-pressed="false">Updates</button>
+  </div>
+  <div id="noticeState">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l4-9h10l4 9v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 13h5l2 3h4l2-3h5"/></svg>
+    <p id="status" role="status">Loading notifications…</p>
+    <p id="hint"></p>
+    <button type="button" id="retry" hidden>Try again</button>
+  </div>
   <ul id="notifications" aria-label="Recent notifications"></ul>
 </main>
 <script type="module">
@@ -69,40 +79,79 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const list = document.getElementById('notifications');
 const status = document.getElementById('status');
-const formatDate = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium' });
-const formatTime = new Intl.DateTimeFormat('en-IN', { timeStyle: 'short' });
+const summary = document.getElementById('summary');
+const filters = document.querySelector('.filters');
+const retry = document.getElementById('retry');
+const state = document.getElementById('noticeState');
+const hint = document.getElementById('hint');
+let items = [];
+let failed = false;
+let filter = 'all';
+let request = 0;
 
-onAuthStateChanged(auth, async user => {
+function showState(title, detail = '', canRetry = false) {
+  state.hidden = !title;
+  status.textContent = gxLabel(title);
+  hint.textContent = gxLabel(detail);
+  retry.hidden = !canRetry;
+}
+
+async function load(user) {
+  const version = ++request;
   list.replaceChildren();
+  filter = 'all';
+  summary.textContent = '';
+  filters.hidden = true;
+  showState('Loading notifications…');
   if (!user) {
     location.replace('/login.html');
     return;
   }
-  window.gxPersonalise?.start(user.uid);
-  const feeds = await Promise.allSettled([
+  const [broadcasts, inbox] = await Promise.allSettled([
     getDoc(doc(db, 'app_config', 'live_updates')),
-    getDoc(doc(db, 'Users', user.uid))
+    getDoc(doc(db, 'Users', user.uid)),
+    window.gxPersonalise?.start(user.uid)
   ]);
-  if (auth.currentUser?.uid !== user.uid) return;
-  const [broadcasts, inbox] = feeds;
-  const items = [
-    ...window.gxNotify.readHistory(user.uid),
-    ...(broadcasts.status === 'fulfilled' && Array.isArray(broadcasts.value.data()?.items) ? broadcasts.value.data().items : []),
-    ...(inbox.status === 'fulfilled' && Array.isArray(inbox.value.data()?.inbox) ? inbox.value.data().inbox : [])
-  ].filter(item => item && Number(item.ts) > 0 && Number(item.ts) <= Date.now())
-    .sort((a, b) => Number(b.ts) - Number(a.ts))
-    .slice(0, 50);
+  if (version !== request || auth.currentUser?.uid !== user.uid) return;
+  items = gxInbox.latest(user.uid, {
+    broadcasts: broadcasts.value?.data()?.items,
+    inbox: inbox.value?.data()?.inbox
+  });
+  failed = broadcasts.status === 'rejected' || inbox.status === 'rejected';
+  render();
+  gxInbox.markOpened(user.uid, items);
+}
+retry.onclick = () => load(auth.currentUser);
+onAuthStateChanged(auth, load, () => showState('Could not load notifications.', 'Check your connection and try again.', true));
 
-  renderNotifications(items);
-  status.textContent = feeds.some(feed => feed.status === 'rejected')
-    ? 'Some notifications could not be loaded. Refresh to try again.'
-    : items.length ? '' : gxLabel('No notifications yet');
-  status.hidden = !status.textContent;
-}, () => {
-  status.textContent = 'Could not load notifications. Refresh to try again.';
+filters.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  filter = button.dataset.filter;
+  render();
 });
 
-function renderNotifications(items) {
+function category(item) {
+  if (['credit','debit'].includes(item.kind)) return 'wallet';
+  if (['service_new','service_removed'].includes(item.kind)) return 'services';
+  return 'updates';
+}
+
+function render() {
+  const visible = items.filter(item => filter === 'all' || category(item) === filter);
+  const count = items.filter(item => item.unread).length;
+  const newLabel = count === 1 ? 'new notification' : 'new notifications';
+  summary.textContent = count ? count + ' ' + gxLabel(newLabel) : gxLabel('Recent notifications');
+  filters.hidden = !items.length;
+  for (const button of filters.children) button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+  if (failed) showState(items.length ? 'Some updates are unavailable.' : 'Could not load notifications.', 'Check your connection and try again.', true);
+  else if (!items.length) showState('No notifications yet', 'Wallet and service updates will appear here.');
+  else if (!visible.length) showState('No notifications in this category', 'Select All to see your other updates.');
+  else showState('');
+  list.replaceChildren();
+  const locale = document.documentElement.lang === 'hi' ? 'hi-IN' : 'en-IN';
+  const formatDate = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
+  const formatTime = new Intl.DateTimeFormat(locale, { timeStyle: 'short' });
   const today = new Date();
   const yesterday = new Date(today);
   yesterday.setDate(yesterday.getDate() - 1);
@@ -110,7 +159,7 @@ function renderNotifications(items) {
   const yesterdayLabel = formatDate.format(yesterday);
   let dayList;
   let previousDay;
-  for (const item of items) {
+  for (const item of visible) {
     const row = document.createElement('li');
     const time = document.createElement('time');
     const date = new Date(Number(item.ts));
@@ -120,7 +169,7 @@ function renderNotifications(items) {
     if (day !== previousDay) {
       const group = document.createElement('li');
       const heading = document.createElement('h2');
-      heading.textContent = day;
+      heading.textContent = gxLabel(day);
       dayList = document.createElement('ul');
       dayList.className = 'notification-day';
       group.append(heading, dayList);
@@ -131,7 +180,7 @@ function renderNotifications(items) {
     if (day === 'Earlier') {
       const dayText = document.createElement('span');
       dayText.textContent = dateLabel;
-      time.prepend(dayText);
+      time.prepend(dayText, ' · ');
     }
     time.title = dateLabel + ' ' + formatTime.format(date);
     const card = window.gxNotify.createCard({
@@ -139,17 +188,15 @@ function renderNotifications(items) {
       cta: item.cta || (item.ctaUrl ? { label: item.ctaLabel, url: item.ctaUrl } : null)
     });
     card.removeAttribute('role');
-    card.dataset.kind = item.kind || 'info';
-    const title = card.querySelector('.gxn-row');
-    const meta = document.createElement('div');
-    meta.className = 'notification-meta';
-    if (title) {
-      title.replaceWith(meta);
-      meta.append(title, time);
-    } else {
-      card.querySelector('.gxn-body').prepend(meta);
-      meta.append(time);
+    const tag = card.querySelector('.gxn-tag');
+    if (item.unread) {
+      card.dataset.new = '';
+      const indicator = document.createElement('span');
+      indicator.className = 'new-label';
+      indicator.textContent = gxLabel('New') + ' ·';
+      tag.prepend(indicator);
     }
+    tag.append(time);
     row.append(card);
     dayList.append(row);
   }

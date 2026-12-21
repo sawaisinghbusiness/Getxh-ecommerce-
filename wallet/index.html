@@ -7,7 +7,7 @@
 <script defer src="/assets/portal/tab-sound.js?v=site-2"></script>
 
 <link rel="icon" href="/GETXH WEB NEW LOGO.png" type="image/png">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wallet | GETXH</title>
   <meta name="robots" content="noindex, nofollow"/>
   <meta name="theme-color" content="#ffffff">
@@ -561,14 +561,16 @@
 
       <div class="mb-3">
         <label class="text-xs font-black uppercase tracking-widest text-gray-500 mb-2 block" for="payAmount">Amount (₹)</label>
-        <input id="payAmount" type="number" inputmode="numeric" min="5" max="20000" step="1" placeholder="₹5 – ₹20,000"
+        <input id="payAmount" aria-describedby="amountHelp" type="number" inputmode="numeric" min="5" max="20000" step="1" placeholder="₹5 – ₹20,000"
           class="dark-field w-full rounded-2xl px-4 py-3.5 text-white text-sm" oninput="onPayAmountInput()"/>
+        <p id="amountHelp" role="status" class="payment-hint" hidden>Enter a whole amount from ₹5 to ₹20,000.</p>
       </div>
 
       <div class="mb-4">
         <label class="text-xs font-black uppercase tracking-widest text-gray-500 mb-2 block" for="payMobile">Mobile number</label>
-        <input id="payMobile" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="10-digit mobile number"
+        <input id="payMobile" aria-describedby="mobileHelp" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="10-digit mobile number"
           class="dark-field w-full rounded-2xl px-4 py-3.5 text-white text-sm" oninput="checkPayBtn()"/>
+        <p id="mobileHelp" role="status" class="payment-hint">UPI requires a 10-digit Indian mobile number.</p>
       </div>
 
       <!-- T&C ACCEPTANCE CHECKBOX -->
@@ -941,12 +943,16 @@ function showNotice(msg, kind) {
 (function buildQuickAmounts() {
   const box = document.getElementById("quickAmounts");
   const toggle = document.getElementById("toggleAmounts");
-  const showAll = "Show all " + QUICK_AMOUNTS.length;
-  toggle.textContent = showAll;
+  function updateToggle() {
+    toggle.textContent = box.classList.contains('all') ? gxLabel('Show fewer')
+      : document.documentElement.lang === 'hi' ? 'सभी ' + QUICK_AMOUNTS.length + ' देखें' : 'Show all ' + QUICK_AMOUNTS.length;
+  }
+  updateToggle();
+  window.addEventListener('gx-language', updateToggle);
   toggle.addEventListener("click", () => {
     const expanded = box.classList.toggle("all");
     toggle.setAttribute("aria-expanded", String(expanded));
-    toggle.textContent = expanded ? "Show fewer" : showAll;
+    updateToggle();
   });
   QUICK_AMOUNTS.forEach((n) => {
     const b = document.createElement("button");
@@ -982,9 +988,23 @@ window.checkPayBtn = function() {
   const okAmount = Number.isInteger(amount) && amount >= MIN_PAY && amount <= MAX_PAY;
   const button = document.getElementById("payBtn");
   if (button.classList.contains("busy")) return;
-  button.textContent = okAmount ? "Pay ₹" + amount.toLocaleString("en-IN") : "Pay";
+  const numberInput = document.getElementById('payMobile');
+  const amountInput = document.getElementById('payAmount');
+  const badNumber = !mobile && Boolean(numberInput.value.trim());
+  const badAmount = !okAmount && (amountInput.value !== '' || amountInput.validity.badInput);
+  amountInput.setAttribute('aria-invalid', String(badAmount));
+  document.getElementById('amountHelp').hidden = !badAmount;
+  numberInput.setAttribute('aria-invalid', String(badNumber));
+  const help = document.getElementById('mobileHelp');
+  const explanation = gxLabel(badNumber
+    ? 'Enter a 10-digit Indian number starting with 6–9. For other countries, select Payoneer above.'
+    : 'UPI requires a 10-digit Indian mobile number.');
+  if (help.textContent !== explanation) help.textContent = explanation;
+  button.textContent = gxLabel('Pay') + (okAmount ? ' ₹' + amount.toLocaleString('en-IN') : '');
   button.disabled = !(okAmount && mobile && document.getElementById("policyAcceptCb").checked);
 };
+
+window.addEventListener('gx-language', window.checkPayBtn);
 
 async function authFetch(path, options = {}) {
   const idToken = await currentUser.getIdToken();
@@ -1038,9 +1058,15 @@ window.startPayment = async function() {
   const btn = document.getElementById("payBtn");
   btn.disabled = true;
   btn.classList.add("busy");
-  btn.setAttribute("aria-label", "Creating QR…");
+  btn.setAttribute("aria-label", gxLabel("Creating QR…"));
   btn.innerHTML = '<span class="paylabel">Pay</span><span class="orbit" aria-hidden="true"><img src="/wallet/gpay.svg" alt=""><img src="/wallet/phone.svg" alt=""></span>';
-  const slow = setTimeout(() => { btn.setAttribute("aria-label", "Starting the server… please wait"); btn.querySelector(".paylabel").textContent = "Starting the server… please wait"; btn.classList.add("slow"); }, 6000);
+  btn.querySelector('.paylabel').textContent = gxLabel('Pay');
+  const slow = setTimeout(() => {
+    const text = gxLabel("Starting the server… please wait");
+    btn.setAttribute("aria-label", text);
+    btn.querySelector(".paylabel").textContent = text;
+    btn.classList.add("slow");
+  }, 6000);
   let opened = false;
   try {
     let result = null;
@@ -1123,7 +1149,7 @@ function showDeposits() {
     const status = String(entry.status || "").toLowerCase();
     icon.textContent = status === "credited" ? "check_circle" : status === "pending" ? "schedule" : "receipt_long";
     const info = document.createElement("div");
-    info.textContent = entry.method || "Top-up";
+    info.textContent = entry.method || gxLabel("Top-up");
     const ref = entry.utr || entry.bankReferenceNo || entry.requestId;
     if (ref) info.append(" · #" + String(ref).slice(-6));
     const time = document.createElement("small");
@@ -1137,7 +1163,7 @@ function showDeposits() {
     // Never infer a credit from a reference, a payment amount or a missing status.
     if (["credited", "pending", "expired", "cancelled", "failed", "paid"].includes(status)) {
       const label = document.createElement("small");
-      label.textContent = status[0].toUpperCase() + status.slice(1);
+      label.textContent = gxLabel(status[0].toUpperCase() + status.slice(1));
       value.append(label);
     }
     row.append(icon, info, value);
@@ -1152,7 +1178,7 @@ async function loadStatement() {
   const version = ++requestVersion;
   setWalletView(true);
   retry.hidden = true;
-  message.textContent = "Loading top-ups…";
+  message.textContent = gxLabel("Loading top-ups…");
   try {
     const source = query(collection(db, "fundPayments"), where("uid", "==", uid));
     const result = await getDocsFromServer(source);
@@ -1161,11 +1187,11 @@ async function loadStatement() {
     deposits = result.docs.map(record => record.data()).filter(item => item.uid === uid)
       .map(item => ({ ...item, time: item.createdAt?.toMillis?.() ?? (Number(item.createdAt) || 0) }))
       .sort((a, b) => b.time - a.time);
-    message.textContent = deposits.length ? "" : "No top-ups recorded yet.";
+    message.textContent = deposits.length ? "" : gxLabel("No top-ups recorded yet.");
     showDeposits();
   } catch {
     if (version !== requestVersion || auth.currentUser?.uid !== uid) return;
-    message.textContent = "Couldn’t load your top-ups. Check your connection and try again.";
+    message.textContent = gxLabel("Couldn’t load your top-ups. Check your connection and try again.");
     retry.hidden = false;
   }
 }

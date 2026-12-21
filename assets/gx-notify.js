@@ -19,6 +19,9 @@
   'use strict';
   if (window.gxNotify) return;
 
+  const customer = document.currentScript?.hasAttribute('data-customer');
+  const label = text => customer && window.gxLabel ? gxLabel(text) : text;
+
   // fg = icon / amount colour, bg = soft icon background. Muted, print-like tones on a white card.
   var KINDS = {
     info:            { tag: 'Update',         fg: '#1d4ed8', bg: '#eff4ff', icon: 'info' },
@@ -142,6 +145,7 @@
   function build(o, staticMode) {
     var k = KINDS[o.kind];
     var card = node('div', 'gxn-card' + (staticMode ? ' gxn-static' : ''));
+    if (customer) card.dataset.kind = o.kind;
     card.setAttribute('role', o.kind === 'warning' ? 'alert' : 'status');
     card.style.setProperty('--fg', k.fg);
     card.style.setProperty('--bg', k.bg);
@@ -149,7 +153,7 @@
     var ic = node('div', 'gxn-icon');
     ic.appendChild(icon(k.icon));
     var body = node('div', 'gxn-body');
-    body.appendChild(node('div', 'gxn-tag', o.tag));
+    body.appendChild(node('div', 'gxn-tag', label(o.tag)));
     var row = node('div', 'gxn-row');
     if (o.title) row.appendChild(node('div', 'gxn-title', o.title));
     if (o.amount !== null) {
@@ -162,13 +166,13 @@
       var a = node('a', 'gxn-cta');
       a.href = o.cta.url;
       if (o.cta.url.charAt(0) !== '/') { a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; }
-      a.appendChild(document.createTextNode(o.cta.label));
+      a.appendChild(document.createTextNode(label(o.cta.label)));
       a.appendChild(icon('arrow'));
       body.appendChild(a);
     }
     var close = node('button', 'gxn-close');
     close.type = 'button';
-    close.setAttribute('aria-label', 'Close notification');
+    close.setAttribute('aria-label', label('Close notification'));
     close.appendChild(icon('close'));
 
     card.appendChild(ic);
@@ -285,6 +289,7 @@
       var items = readHistory(user.uid);
       items.unshift(entry);
       localStorage.setItem('gx_notifications_' + user.uid, JSON.stringify(items.slice(0, 50)));
+      if (customer) window.dispatchEvent(new Event('gx-history'));
     } catch (_) {}
   }
 

@@ -1,0 +1,58 @@
+@font-face { font-family:"Plus Jakarta Sans"; font-weight:200 800; font-display:swap; src:url('/assets/portal/jakarta.ttf') format('truetype') }
+* { box-sizing:border-box }
+body[data-view=notifications] {
+  --accent:var(--pref-ink,#0065aa);
+  --wash:color-mix(in srgb,var(--pref-vivid,#62ccff) 14%,white);
+  background:linear-gradient(var(--wash),#faf9f7 335px) !important;
+  color:#191b1f;
+}
+main { max-width:750px; margin:auto; padding:calc(18px + env(safe-area-inset-top)) 24px calc(48px + env(safe-area-inset-bottom)) }
+header { display:flex; align-items:center; justify-content:space-between }
+header img { width:83px; height:46px; object-fit:cover }
+body[data-view=notifications] .gx-back { background:white!important; border-color:#17233120 }
+.inbox-hero { position:relative; isolation:isolate; display:flex; align-items:center; justify-content:space-between; margin:10px 0 20px }
+.inbox-hero::before {
+  content:""; position:absolute; inset:0 -12px 0 25%; z-index:-1; background:var(--pref-vivid,#62ccff);
+  mask:url('/assets/waves.svg') right center / cover no-repeat, linear-gradient(90deg,transparent,#000 55%);
+  mask-composite:intersect; opacity:.48;
+}
+h1,h2,p,ul { margin:0 }
+h1 { font-size:clamp(26px,7.3vw,44px); letter-spacing:-.048em; font-weight:800; line-height:1.2 }
+html[lang=hi] h1 { letter-spacing:0 }
+.inbox-hero p { font-size:14px; margin-top:8px; font-weight:700; color:var(--accent) }
+.inbox-art { flex:none; width:clamp(80px,27vw,146px); height:auto; overflow:visible }
+.filters { display:flex; flex-wrap:wrap; gap:8px }
+.filters button,#retry {
+  min-height:44px; border-radius:24px; font-size:14px; font-weight:700;
+  padding:6px 20px; color:#303c48; border:1px solid #d5dae0; background:#fff;
+}
+.filters button:hover { border-color:var(--accent) }
+.filters [aria-pressed=true],#retry {
+  color:var(--pref-text,white); border-color:transparent; background:var(--gx-action-bg); background-origin:border-box;
+}
+#noticeState:not([hidden]) {
+  text-align:center; margin-top:24px; padding:42px 20px; background:white; border:1px solid #e2e5e9; border-radius:18px;
+}
+#noticeState svg { width:54px; height:54px; padding:14px; border-radius:18px; background:var(--wash); color:var(--accent) }
+#status { margin:10px auto 0; font-size:18px; font-weight:800; max-width:32ch }
+#hint { color:var(--gx-body); font-size:14px; margin-top:6px }
+#retry { margin-top:16px }
+#notifications, .notification-day { padding:0; list-style:none }
+#notifications h2 { margin:26px 0 12px; font-size:18px; font-weight:800; letter-spacing:-.025em }
+.notification-day { display:grid; gap:10px }
+#notifications .gxn-close { display:none }
+#notifications .gxn-msg { display:block; white-space:pre-line }
+#notifications .gxn-tag { display:flex; align-items:baseline; flex-wrap:wrap; gap:3px 6px }
+#notifications time { margin-left:auto; color:#596673; font-weight:500; font-size:12px }
+#notifications [data-new] .gxn-tag::before {
+  content:""; align-self:center; background:var(--accent); width:7px; height:7px; border-radius:50%;
+}
+@media(max-width:540px) {
+  main { padding:calc(12px + env(safe-area-inset-top)) 16px 36px }
+  .filters { gap:6px }
+  .filters button { padding:6px 8px; flex:auto; font-size:13px }
+  #notifications time { font-size:11px }
+}
+.filters[hidden] { display:none }
+/* The dot marks new rows visually. Announce its meaning without repeating the tag. */
+.new-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }

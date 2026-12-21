@@ -1,0 +1,53 @@
+/* Customer inbox and temporary alerts. Admin previews use the original defaults. */
+.gxn-host, #notifications {
+  --notice-ink:var(--pref-ink,#005d9f);
+  --notice-fill:var(--pref-fill,linear-gradient(115deg,#0081c2,#0648a0));
+}
+body .gxn-host {
+  width:min(424px,calc(100% - 24px));
+  font:500 14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;
+}
+:is(.gxn-host,#notifications) .gxn-card {
+  box-sizing:border-box; gap:14px; padding:18px;
+  background:#fff; color:#171e28; border:1px solid #e2e5e9;
+  border-radius:18px; box-shadow:0 3px 10px #13283e07;
+}
+.gxn-host .gxn-card {
+  padding-right:48px; max-height:85dvh; overflow-y:auto;
+  box-shadow:0 4px 9px #10263f0c,0 14px 42px #10263f25;
+}
+:is(.gxn-host,#notifications) .gxn-icon {
+  width:44px; height:44px; border-radius:14px;
+  background:linear-gradient(135deg,var(--bg),color-mix(in srgb,var(--fg) 14%,white));
+}
+:is(.gxn-host,#notifications) .gxn-icon svg { width:23px; height:23px }
+:is(.gxn-host,#notifications) .gxn-tag {
+  color:var(--fg); font-weight:750; font-size:12px; line-height:18px;
+}
+:is(.gxn-host,#notifications) .gxn-row { flex-wrap:wrap; margin-top:4px; gap:4px 12px }
+:is(.gxn-host,#notifications) .gxn-title {
+  color:#171e28; font-size:16px; letter-spacing:-.02em; line-height:1.4;
+  font-weight:800; flex:1 1 145px; overflow-wrap:anywhere;
+}
+:is(.gxn-host,#notifications) .gxn-amount { font-size:16px; font-weight:800; max-width:100%; white-space:normal; overflow-wrap:anywhere }
+:is(.gxn-host,#notifications) .gxn-msg { margin-top:5px; font-size:14px; line-height:1.55; color:#485465; overflow-wrap:anywhere }
+:is(.gxn-host,#notifications) .gxn-cta { color:var(--notice-ink); font-weight:750; min-height:44px; margin:4px 0 -9px; gap:6px; overflow-wrap:anywhere }
+:is(.gxn-host,#notifications) .gxn-cta svg { width:16px; height:16px; flex:none }
+.gxn-host .gxn-close { width:44px; height:44px; top:4px; right:4px; color:#43566b; border-radius:50% }
+.gxn-host .gxn-close svg { width:18px; height:18px }
+.gxn-host .gxn-bar { height:3px; background:#eef2f6 }
+.gxn-host .gxn-bar i { background:var(--notice-fill) }
+.gxn-host .gxn-card[data-kind=info] :is(.gxn-tag,.gxn-icon),
+#notifications [data-kind=info] :is(.gxn-tag,.gxn-icon) { color:var(--notice-ink) }
+@media (max-width:480px) {
+  :is(.gxn-host,#notifications) .gxn-card { padding:15px 14px; gap:11px; border-radius:16px }
+  .gxn-host .gxn-card { padding-right:42px }
+  :is(.gxn-host,#notifications) .gxn-icon { width:36px; height:36px; border-radius:12px }
+  :is(.gxn-host,#notifications) .gxn-icon svg { width:20px; height:20px }
+  :is(.gxn-host,#notifications) .gxn-title { font-size:15px }
+  :is(.gxn-host,#notifications) .gxn-msg { font-size:13px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .gxn-host .gxn-card .gxn-bar { display:none }
+  .gxn-host .gxn-card.in { opacity:1;transform:none;animation:none }
+}
