@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="/assets/local-profile.js"></script>
+<script src="/assets/appearance.js"></script>
+<script defer src="/assets/portal/tab-sound.js?v=site-1"></script>
+
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -9,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
 <title>GETXH Dashboard</title>
 <meta name="robots" content="noindex, nofollow"/>
-<meta name="theme-color" content="#060810">
+<meta name="theme-color" content="#f4f0eb">
 
 <!-- Asset Preloading -->
 <link rel="preconnect" href="https://firestore.googleapis.com">
@@ -143,13 +147,13 @@
 }
 
 html {
-  background-color: #060810 !important;
+  background-color: #f4f0eb !important;
   overscroll-behavior-y: none;
 }
 
 body {
   font-family: 'Inter', 'Outfit', 'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background-color: #060810 !important;
+  background-color: #f4f0eb !important;
   min-height: 100vh;
   min-height: 100dvh;
   overflow-x: hidden;
@@ -507,8 +511,8 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
 
 /* ── ORDER SECTION THEME: Zinc + White CTA ── */
 #newOrderSection {
-  --o-card: #18181b;
-  --o-inner: #111113;
+  --o-card: white;
+  --o-inner: #f8f7f5;
   --o-border: #2a2a2f;
   --o-accent: #1f6fff;
   --o-text: #f4f4f5;
@@ -606,7 +610,7 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: #0b1220;
+  background: var(--canvas, #f4f0eb);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -621,7 +625,8 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
   display: none !important;
 }
 @keyframes gxShow { to { opacity: 1; } }
-#gx-loader .gx-logo { position: relative; width: 140px; }
+#gx-loader .gx-logo { position:relative; width:140px; isolation:isolate }
+#gx-loader .gx-logo::before { content:""; position:absolute; inset:-12px -22px; border-radius:16px; background:#102134; z-index:-1 }
 #gx-loader .gx-logo img { display: block; width: 100%; height: auto; }
 #gx-loader .gx-logo .gx-rocket {
   position: absolute;
@@ -699,6 +704,409 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
 #serviceDetails .service-metric-label { color: #aebbd0; font-size: 11px; margin-bottom: 4px; }
 </style>
 <script src="/dashboard/order-motion.js"></script>
+<style>
+#orderTrackingCard {
+  max-width: 480px;
+  margin: 24px auto 0;
+  padding: 16px;
+  background: #111c2c;
+  border: 1px solid #344052;
+  border-radius: 12px;
+}
+#orderTrackingCard .tracking-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+#orderTrackingCard h3 { font-size: 15px; font-weight: 600; }
+#orderTrackingCard .tracking-meta { color: #aebbd0; font-size: 12px; }
+#orderTrackingCard .tracking-delivery { margin: 16px 0 8px; }
+#orderTrackingCard .status {
+  padding: 0;
+  background: none;
+  border: 0;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+  transition: none;
+}
+#orderTrackingCard .progress-bar { height: 4px; border: 0; }
+#orderTrackingCard .progress { background: #398cff; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  #orderTrackingCard .progress { transition: none; }
+}
+</style>
+<style>
+.order-check-ring { width:80px;height:80px;margin:0 auto 18px;display:block; }
+.order-check-ring svg { width:80px;height:80px; }
+.o-circle {
+  fill:none;stroke:#22c55e;stroke-width:2.2;
+  stroke-dasharray:220;stroke-dashoffset:220;
+  animation:oCircle .55s ease forwards .1s;
+  transform-origin:center;transform:rotate(-90deg);
+}
+.o-tick {
+  fill:none;stroke:#22c55e;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:44;stroke-dashoffset:44;
+  animation:oTick .35s ease forwards .6s;
+}
+@keyframes oCircle{to{stroke-dashoffset:0}}
+@keyframes oTick  {to{stroke-dashoffset:0}}
+.om-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.78rem;}
+.om-row:last-child{border-bottom:none;}
+.om-label{color:#6b7280;font-weight:600;letter-spacing:.02em;}
+.om-val{color:#e5e7eb;font-weight:700;text-align:right;max-width:55%;word-break:break-all;}
+</style>
+<style>
+@keyframes slideDown { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+.search-result-item {
+  display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;
+  border-bottom:1px solid rgba(255,255,255,0.05);transition:background 0.15s;
+}
+.search-result-item:hover { background:rgba(33,150,243,0.12) }
+.search-result-item:last-child { border-bottom:none }
+.search-cat-badge {
+  font-size:10px;font-weight:900;color:#2196f3;
+  background:rgba(33,150,243,0.12);border:1px solid rgba(33,150,243,0.25);
+  border-radius:6px;padding:2px 7px;white-space:nowrap;flex-shrink:0;
+}
+.search-no-result {
+  padding:20px;text-align:center;color:#64748b;font-size:0.8rem;font-weight:600;
+}
+@keyframes fadeUpAnim { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+.platform-pill { transition:all 0.2s ease }
+.active-pill { background:#2196f3 !important;color:white !important;border-color:#2196f3 !important }
+.menu-item {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  text-align:left;
+  transition:all 0.2s ease;
+}
+.menu-item.hidden,
+.menu-item[style*="display:none"],
+.menu-item[style*="display: none"] {
+  display:none !important;
+}
+/* Admin buttons — hidden by default, only shown when body.is-admin */
+/* Must out-rank "#sideMenu .flex-1 > button { display:flex !important }", which showed it to everyone */
+html body:not(.is-admin) #adminBtn, html body:not(.is-admin) #desktopAdminBtn { display:none !important; }
+html body.is-admin #adminBtn, html body.is-admin #desktopAdminBtn { display:flex !important; }
+.menu-item > div:first-child {
+  width:32px;
+  height:32px;
+  min-width:32px;
+  min-height:32px;
+  flex-shrink:0;
+  border-radius:8px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.order-label { letter-spacing:0.08em; }
+.cat-item {
+  display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;
+  border-bottom:1px solid rgba(255,255,255,0.05);transition:background 0.15s;
+  font-size:0.875rem;font-weight:700;color:#e2e8f0;
+}
+.cat-item:hover { background:rgba(33,150,243,0.1) }
+.cat-item.selected { background:rgba(33,150,243,0.2);color:#2196f3 }
+.cat-item:last-child { border-bottom:none }
+.svc-item {
+  display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;
+  border-bottom:1px solid rgba(255,255,255,0.05);transition:background 0.15s;
+  font-size:0.8rem;font-weight:600;color:#cbd5e0;
+}
+.svc-item:hover { background:rgba(33,150,243,0.1) }
+.svc-item.selected { background:rgba(33,150,243,0.15);color:var(--o-text) }
+.svc-item:last-child { border-bottom:none }
+.svc-num-badge {
+  min-width:44px;height:24px;border-radius:6px;background:#2196f3;color:white;
+  font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:0 6px;
+}
+/* ── ORDER TRACKING CARD ── */
+.status {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.status.pending    { background: rgba(234,179,8,0.12); color: #fbbf24; border: 1px solid rgba(234,179,8,0.25); }
+.status.completed  { background: rgba(34,197,94,0.12); color: #4ade80; border: 1px solid rgba(34,197,94,0.25); }
+.status.inprogress { background: rgba(59,130,246,0.12); color: #60a5fa; border: 1px solid rgba(59,130,246,0.25); }
+.status.partial    { background: rgba(168,85,247,0.12); color: #c084fc; border: 1px solid rgba(168,85,247,0.25); }
+.status.canceled   { background: rgba(239,68,68,0.12); color: #f87171; border: 1px solid rgba(239,68,68,0.25); }
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+.progress {
+  height: 100%;
+  width: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #2196f3, #00bcd4);
+  border-radius: 999px;
+  transition: transform 300ms var(--ease-out);
+  box-shadow: 0 0 12px rgba(33,150,243,0.5);
+}
+/* ── TOAST ── */
+#toastContainer {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+  width: 90%;
+  max-width: 340px;
+}
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  min-width: 260px;
+  max-width: 320px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  transform: scale(0.85);
+  opacity: 0;
+  transition: transform 0.35s cubic-bezier(.22,1,.36,1), opacity 0.35s ease;
+  pointer-events: auto;
+}
+.toast.show {
+  transform: scale(1);
+  opacity: 1;
+}
+.toast.hide {
+  transform: scale(0.85);
+  opacity: 0;
+}
+.toast-success {
+  background: rgba(15,30,55,0.95);
+  border: 1px solid rgba(0,200,83,0.35);
+}
+.toast-error {
+  background: rgba(15,30,55,0.95);
+  border: 1px solid rgba(244,67,54,0.35);
+}
+.toast-warn {
+  background: rgba(15,30,55,0.95);
+  border: 1px solid rgba(255,152,0,0.35);
+}
+.toast-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 16px;
+}
+.toast-success .toast-icon { background: rgba(0,200,83,0.15); color: #00c853; }
+.toast-error   .toast-icon { background: rgba(244,67,54,0.15); color: #ef5350; }
+.toast-warn    .toast-icon { background: rgba(255,152,0,0.15);  color: #ffa726; }
+.toast-body { flex: 1; min-width: 0; }
+.toast-title { font-size: 13px; font-weight: 800; color: #fff; margin-bottom: 2px; }
+.toast-msg   { font-size: 11px; color: rgba(255,255,255,0.55); line-height: 1.4; word-break: break-all; }
+.toast-bar {
+  height: 2px;
+  border-radius: 2px;
+  margin-top: 10px;
+  width: 100%;
+  animation: toastBar 3s linear forwards;
+}
+.toast-success .toast-bar { background: #00c853; }
+.toast-error   .toast-bar { background: #ef5350; }
+.toast-warn    .toast-bar { background: #ffa726; }
+@keyframes toastBar { from { width: 100%; } to { width: 0%; } }
+</style>
+<style id="dashboard-reference-theme">
+
+.dashboard-header { display:flex; align-items:center; justify-content:space-between; padding:22px 20px 10px; max-width:1216px; margin:auto; }
+.dashboard-logo { font-family:Inter,sans-serif; font-style:italic; font-size:30px; font-weight:900; letter-spacing:-1.6px; color:#fff; line-height:1; }
+.dashboard-logo span { color:#2986ff; }
+.dashboard-header-actions { display:flex; align-items:center; gap:14px; color:#bbc5da; }
+.dashboard-header-actions a, .dashboard-header-actions button { display:flex; background:none; border:0; color:inherit; cursor:pointer; }
+.dashboard-header-actions button { border-left:1px solid #455064; padding-left:14px; }
+.dashboard-header-actions .material-symbols-outlined { font-size:30px; }
+main { padding:20px 12px 110px !important; }
+#userAvatarContainer { width:64px !important; height:64px !important; border:2px solid #326cc1 !important; }
+#userName { font-size:17px !important; max-width:155px !important; }
+#userBalance, #userOrders { font-size:21px !important; }
+.aia-card { background:linear-gradient(120deg,#162436,#101b2a); border-color:#344052; border-radius:18px; padding:20px 18px; gap:14px; min-height:96px; margin-bottom:14px; position:relative; overflow:hidden; }
+.aia-card::after { content:""; position:absolute; bottom:0; right:0; width:18px; height:18px; border-bottom:4px solid #246bca; border-radius:0 0 18px 0; pointer-events:none; }
+.aia-card-ic { width:54px; height:54px; border-radius:15px; background:#0a1423; border-color:#29394c; color:#2384ff; }
+.aia-card-ic .material-symbols-outlined { font-size:34px; }
+.aia-card-tx b { font-size:17px; font-weight:700; }
+.aia-card-tx span { font-size:14px; line-height:1.35; color:#aebbd0; margin-top:4px; }
+.aia-btn { height:42px; padding:0 16px; border-radius:15px; font-size:15px; }
+#newOrderSection { --o-card:#121e2d; --o-inner:#0a1221; --o-border:#2c3849; --o-muted:#bac5d7; --o-ph:#7b879d; border-radius:18px !important; padding:8px 18px 18px !important; box-shadow:inset 0 1px 0 #ffffff06 !important; }
+#newOrderSection > div:first-child { height:42px !important; border-radius:15px; background:#0c1726; margin-bottom:10px; }
+#newOrderSection .tab-new-order-badge { background:linear-gradient(110deg,#378fff,#0965ee) !important; box-shadow:none !important; border-radius:14px; color:#fff !important; }
+#tabNewOrder, #tabMassOrder { font-size:17px !important; }
+#searchService { height:40px !important; font-size:15px !important; }
+#singleOrderWrap > .relative { margin-bottom:18px; }
+#catBtn, #svcBtn { min-height:46px !important; border-radius:12px !important; }
+#catLabel, #svcLabel { font-size:15px !important; }
+#newOrderSection p[style*="letter-spacing:0.12em"] { font-size:13px !important; letter-spacing:0 !important; margin-bottom:9px !important; }
+#serviceWrapper { margin-top:18px; margin-bottom:18px; }
+#catIconWelcome { width:30px !important; height:30px !important; border-radius:8px !important; }
+#catIconWelcome .material-symbols-outlined { font-size:22px !important; line-height:30px !important; }
+
+
+@media(max-width:380px) {
+  #userAvatarContainer { width:48px !important; height:48px !important; }
+  #userName { max-width:112px !important; font-size:14px !important; }
+  .aia-card { padding:16px 12px; gap:10px; }
+  .aia-card-ic { width:42px; height:48px; }
+  .aia-card-tx span { font-size:12px; }
+}
+@media(min-width:1024px) { main { padding:24px 32px 40px !important; } .dashboard-header { padding:24px 32px 0; } }
+
+#userAvatarContainer, #userAvatarContainer svg circle { background:#101e31 !important; fill:#101e31; }
+#userAvatarContainer svg { transform:scale(1.08) translateY(3px); }
+#newOrderSection { font-family:Inter,sans-serif; }
+#newOrderSection #svcNumBadge { width:31px !important; height:31px !important; min-width:31px !important; min-height:31px !important; border:0 !important; background:none !important; }
+#newOrderSection #svcNumBadge svg { width:30px; height:30px; }
+#newOrderSection #svcBtn { padding:7px 18px !important; }
+#newOrderSection #catBtn { padding:0 18px !important; }
+#newOrderSection #serviceDetails .p-3 { background:#0a1221 !important; }
+
+.dashboard-header-actions a:hover, .dashboard-header-actions button:hover { color:#fff; }
+@media (min-width:381px) and (max-width:430px) {
+  #userName { max-width:145px !important; }
+}
+</style>
+<style>
+@media (max-width: 1023px) {
+  html, body { overflow: hidden; }
+  .dashboard-scroll-area {
+    position: fixed;
+    inset: 0 0 58px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+  }
+
+  .dashboard-scroll-area .dashboard-header {
+    position: static;
+    animation: none;
+  }
+
+  .dashboard-scroll-area > main { padding-bottom: 24px !important; }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .dashboard-scroll-area { scroll-timeline: --dashboard-content block; }
+
+      .dashboard-scroll-area .dashboard-header {
+        position: sticky;
+        top: 0;
+        z-index: 0;
+        animation: dashboard-header-tuck linear both;
+        animation-timeline: --dashboard-content;
+        animation-range: 0px 120px;
+      }
+
+      .dashboard-scroll-area > main { position: relative; }
+    }
+  }
+}
+</style>
+<style>
+:is(#sideMenu, .desktop-sidebar) [style*="linear-gradient"] {
+  background: #1b283a !important;
+}
+:is(#sideMenu, .desktop-sidebar) :is(a,button)[style*="rgba(33,150,243"] {
+  background: #182c46 !important;
+}
+:is(#sideMenu, .desktop-sidebar) :is(a, button) > div[style*="linear-gradient"]:not([style*="#25D366" i]) {
+  background: #2563d9 !important; /* same blue as the Add Funds button */
+}
+:is(#sideMenu, .desktop-sidebar) :is(a, button) > div[style*="linear-gradient"]:not([style*="#25D366" i]) > .material-symbols-outlined {
+  color: #fff !important;
+}
+.aia-card { background: #111c2c; border-radius: 12px; }
+.aia-card::after { content: none; }
+.aia-card .aia-card-ic {
+  background: transparent;
+  border: 0;
+  color: #aebbd0;
+}
+.aia-card-ic .material-symbols-outlined { font-size: 24px; }
+/* New Order / Mass Order tabs: white card sitting inside the dark track */
+#newOrderSection > div:first-child {
+  height: 48px !important;
+  padding: 4px;
+  gap: 4px;
+  box-sizing: border-box;
+  border-radius: 14px;
+}
+#tabNewOrder, #tabMassOrder {
+  height: 38px !important;
+  border-radius: 10px;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  transition: background-color .15s ease, color .15s ease;
+}
+#newOrderSection .tab-new-order-badge {
+  background: #fff !important;
+  color: #0b1220 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,.25) !important;
+}
+#newOrderSection #tabNewOrder:not(.tab-new-order-badge):hover,
+#newOrderSection #tabMassOrder:not(.tab-new-order-badge):hover { color: #fff !important; }
+#catIconWelcome, #catBtn [style*="linear-gradient"] {
+  background: #293649 !important;
+}
+#successModal #successModalBox {
+  background: #111c2c !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  padding: 24px !important;
+}
+.order-confirm-title {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 600;
+}
+#successModal #viewOrdersBtn {
+  background: #2563d9 !important;
+  box-shadow: none !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  font-weight: 600 !important;
+}
+</style>
+<link rel="stylesheet" href="/dashboard/order-motion.css">
+<link rel="stylesheet" href="/dashboard/dashboard.css?v=platform-2">
+<link rel="stylesheet" href="/dashboard/receipt.css">
+<link rel="stylesheet" href="/assets/portal/drawer.css?v=3">
+<link rel="stylesheet" href="/assets/portal/session.css">
+<link rel="stylesheet" href="/dashboard/onboarding.css?v=16">
+<link rel="stylesheet" href="/assets/personalise.css?v=paint-1">
 </head>
 
 <body class="bg-[#0b1220] text-white">
@@ -860,11 +1268,6 @@ document.getElementById('balanceToggle').addEventListener('click', function () {
   else balance.removeAttribute('aria-label');
   this.setAttribute('aria-label', hidden ? 'Show balance' : 'Hide balance');
   this.firstElementChild.textContent = hidden ? 'visibility_off' : 'visibility';
-  const sound = document.getElementById('balanceSound');
-  sound.currentTime = 0;
-  sound.play().catch(() => {
-    // Keep the balance toggle usable when the browser blocks audio.
-  });
 });
 </script>
 <div class="order-column">
@@ -1144,40 +1547,7 @@ document.getElementById('balanceToggle').addEventListener('click', function () {
 </div><!-- /order-column -->
 
 <!-- ORDER TRACKING CARD -->
-<style>
-#orderTrackingCard {
-  max-width: 480px;
-  margin: 24px auto 0;
-  padding: 16px;
-  background: #111c2c;
-  border: 1px solid #344052;
-  border-radius: 12px;
-}
-#orderTrackingCard .tracking-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-}
-#orderTrackingCard h3 { font-size: 15px; font-weight: 600; }
-#orderTrackingCard .tracking-meta { color: #aebbd0; font-size: 12px; }
-#orderTrackingCard .tracking-delivery { margin: 16px 0 8px; }
-#orderTrackingCard .status {
-  padding: 0;
-  background: none;
-  border: 0;
-  font-weight: 600;
-  text-transform: none;
-  letter-spacing: normal;
-  transition: none;
-}
-#orderTrackingCard .progress-bar { height: 4px; border: 0; }
-#orderTrackingCard .progress { background: #398cff; box-shadow: none; }
-@media (prefers-reduced-motion: reduce) {
-  #orderTrackingCard .progress { transition: none; }
-}
-</style>
+
 <section id="orderTrackingCard" class="hidden" aria-labelledby="trackingTitle">
   <div class="tracking-row">
     <h3 id="trackingTitle">Live Order Tracking</h3>
@@ -1194,27 +1564,7 @@ document.getElementById('balanceToggle').addEventListener('click', function () {
 </section>
 
 <!-- SUCCESS MODAL -->
-<style>
-.order-check-ring { width:80px;height:80px;margin:0 auto 18px;display:block; }
-.order-check-ring svg { width:80px;height:80px; }
-.o-circle {
-  fill:none;stroke:#22c55e;stroke-width:2.2;
-  stroke-dasharray:220;stroke-dashoffset:220;
-  animation:oCircle .55s ease forwards .1s;
-  transform-origin:center;transform:rotate(-90deg);
-}
-.o-tick {
-  fill:none;stroke:#22c55e;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;
-  stroke-dasharray:44;stroke-dashoffset:44;
-  animation:oTick .35s ease forwards .6s;
-}
-@keyframes oCircle{to{stroke-dashoffset:0}}
-@keyframes oTick  {to{stroke-dashoffset:0}}
-.om-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.78rem;}
-.om-row:last-child{border-bottom:none;}
-.om-label{color:#6b7280;font-weight:600;letter-spacing:.02em;}
-.om-val{color:#e5e7eb;font-weight:700;text-align:right;max-width:55%;word-break:break-all;}
-</style>
+
 <div id="successModal"
   class="fixed inset-0 bg-black/80 hidden z-50 items-center justify-center px-4"
   style="backdrop-filter:blur(6px)">
@@ -1546,188 +1896,7 @@ document.getElementById('balanceToggle').addEventListener('click', function () {
 
 </div>
 <!-- STYLES -->
-<style>
-@keyframes slideDown { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
-.search-result-item {
-  display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;
-  border-bottom:1px solid rgba(255,255,255,0.05);transition:background 0.15s;
-}
-.search-result-item:hover { background:rgba(33,150,243,0.12) }
-.search-result-item:last-child { border-bottom:none }
-.search-cat-badge {
-  font-size:10px;font-weight:900;color:#2196f3;
-  background:rgba(33,150,243,0.12);border:1px solid rgba(33,150,243,0.25);
-  border-radius:6px;padding:2px 7px;white-space:nowrap;flex-shrink:0;
-}
-.search-no-result {
-  padding:20px;text-align:center;color:#64748b;font-size:0.8rem;font-weight:600;
-}
-@keyframes fadeUpAnim { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
-.platform-pill { transition:all 0.2s ease }
-.active-pill { background:#2196f3 !important;color:white !important;border-color:#2196f3 !important }
-.menu-item {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  width:100%;
-  text-align:left;
-  transition:all 0.2s ease;
-}
-.menu-item.hidden,
-.menu-item[style*="display:none"],
-.menu-item[style*="display: none"] {
-  display:none !important;
-}
-/* Admin buttons — hidden by default, only shown when body.is-admin */
-/* Must out-rank "#sideMenu .flex-1 > button { display:flex !important }", which showed it to everyone */
-html body:not(.is-admin) #adminBtn, html body:not(.is-admin) #desktopAdminBtn { display:none !important; }
-html body.is-admin #adminBtn, html body.is-admin #desktopAdminBtn { display:flex !important; }
-.menu-item > div:first-child {
-  width:32px;
-  height:32px;
-  min-width:32px;
-  min-height:32px;
-  flex-shrink:0;
-  border-radius:8px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-.order-label { letter-spacing:0.08em; }
-.cat-item {
-  display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;
-  border-bottom:1px solid rgba(255,255,255,0.05);transition:background 0.15s;
-  font-size:0.875rem;font-weight:700;color:#e2e8f0;
-}
-.cat-item:hover { background:rgba(33,150,243,0.1) }
-.cat-item.selected { background:rgba(33,150,243,0.2);color:#2196f3 }
-.cat-item:last-child { border-bottom:none }
-.svc-item {
-  display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;
-  border-bottom:1px solid rgba(255,255,255,0.05);transition:background 0.15s;
-  font-size:0.8rem;font-weight:600;color:#cbd5e0;
-}
-.svc-item:hover { background:rgba(33,150,243,0.1) }
-.svc-item.selected { background:rgba(33,150,243,0.15);color:var(--o-text) }
-.svc-item:last-child { border-bottom:none }
-.svc-num-badge {
-  min-width:44px;height:24px;border-radius:6px;background:#2196f3;color:white;
-  font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;padding:0 6px;
-}
-/* ── ORDER TRACKING CARD ── */
-.status {
-  padding: 4px 10px;
-  border-radius: 8px;
-  font-size: 11px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  transition: all 0.3s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.status.pending    { background: rgba(234,179,8,0.12); color: #fbbf24; border: 1px solid rgba(234,179,8,0.25); }
-.status.completed  { background: rgba(34,197,94,0.12); color: #4ade80; border: 1px solid rgba(34,197,94,0.25); }
-.status.inprogress { background: rgba(59,130,246,0.12); color: #60a5fa; border: 1px solid rgba(59,130,246,0.25); }
-.status.partial    { background: rgba(168,85,247,0.12); color: #c084fc; border: 1px solid rgba(168,85,247,0.25); }
-.status.canceled   { background: rgba(239,68,68,0.12); color: #f87171; border: 1px solid rgba(239,68,68,0.25); }
 
-.progress-bar {
-  width: 100%;
-  height: 8px;
-  background: rgba(255,255,255,0.06);
-  border-radius: 999px;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,0.04);
-}
-.progress {
-  height: 100%;
-  width: 100%;
-  transform-origin: left;
-  transform: scaleX(0);
-  background: linear-gradient(90deg, #2196f3, #00bcd4);
-  border-radius: 999px;
-  transition: transform 300ms var(--ease-out);
-  box-shadow: 0 0 12px rgba(33,150,243,0.5);
-}
-/* ── TOAST ── */
-#toastContainer {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  pointer-events: none;
-  width: 90%;
-  max-width: 340px;
-}
-.toast {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  min-width: 260px;
-  max-width: 320px;
-  backdrop-filter: blur(16px);
-  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-  transform: scale(0.85);
-  opacity: 0;
-  transition: transform 0.35s cubic-bezier(.22,1,.36,1), opacity 0.35s ease;
-  pointer-events: auto;
-}
-.toast.show {
-  transform: scale(1);
-  opacity: 1;
-}
-.toast.hide {
-  transform: scale(0.85);
-  opacity: 0;
-}
-.toast-success {
-  background: rgba(15,30,55,0.95);
-  border: 1px solid rgba(0,200,83,0.35);
-}
-.toast-error {
-  background: rgba(15,30,55,0.95);
-  border: 1px solid rgba(244,67,54,0.35);
-}
-.toast-warn {
-  background: rgba(15,30,55,0.95);
-  border: 1px solid rgba(255,152,0,0.35);
-}
-.toast-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  font-size: 16px;
-}
-.toast-success .toast-icon { background: rgba(0,200,83,0.15); color: #00c853; }
-.toast-error   .toast-icon { background: rgba(244,67,54,0.15); color: #ef5350; }
-.toast-warn    .toast-icon { background: rgba(255,152,0,0.15);  color: #ffa726; }
-.toast-body { flex: 1; min-width: 0; }
-.toast-title { font-size: 13px; font-weight: 800; color: #fff; margin-bottom: 2px; }
-.toast-msg   { font-size: 11px; color: rgba(255,255,255,0.55); line-height: 1.4; word-break: break-all; }
-.toast-bar {
-  height: 2px;
-  border-radius: 2px;
-  margin-top: 10px;
-  width: 100%;
-  animation: toastBar 3s linear forwards;
-}
-.toast-success .toast-bar { background: #00c853; }
-.toast-error   .toast-bar { background: #ef5350; }
-.toast-warn    .toast-bar { background: #ffa726; }
-@keyframes toastBar { from { width: 100%; } to { width: 0%; } }
-</style>
 
 <!-- MAIN SCRIPT -->
 <script>
@@ -4262,186 +4431,18 @@ const _OTP  = "https://backend-for-email-verification-code-vwip.onrender.com";
 
 <script src="/assets/ai-assistant.js?v=4" defer></script>
 
-<style id="dashboard-reference-theme">
-body { background: #0a1221 !important; }
-.dashboard-header { display:flex; align-items:center; justify-content:space-between; padding:22px 20px 10px; max-width:1216px; margin:auto; }
-.dashboard-logo { font-family:Inter,sans-serif; font-style:italic; font-size:30px; font-weight:900; letter-spacing:-1.6px; color:#fff; line-height:1; }
-.dashboard-logo span { color:#2986ff; }
-.dashboard-header-actions { display:flex; align-items:center; gap:14px; color:#bbc5da; }
-.dashboard-header-actions a, .dashboard-header-actions button { display:flex; background:none; border:0; color:inherit; cursor:pointer; }
-.dashboard-header-actions button { border-left:1px solid #455064; padding-left:14px; }
-.dashboard-header-actions .material-symbols-outlined { font-size:30px; }
-main { padding:20px 12px 110px !important; }
-#userAvatarContainer { width:64px !important; height:64px !important; border:2px solid #326cc1 !important; }
-#userName { font-size:17px !important; max-width:155px !important; }
-#userBalance, #userOrders { font-size:21px !important; }
-.aia-card { background:linear-gradient(120deg,#162436,#101b2a); border-color:#344052; border-radius:18px; padding:20px 18px; gap:14px; min-height:96px; margin-bottom:14px; position:relative; overflow:hidden; }
-.aia-card::after { content:""; position:absolute; bottom:0; right:0; width:18px; height:18px; border-bottom:4px solid #246bca; border-radius:0 0 18px 0; pointer-events:none; }
-.aia-card-ic { width:54px; height:54px; border-radius:15px; background:#0a1423; border-color:#29394c; color:#2384ff; }
-.aia-card-ic .material-symbols-outlined { font-size:34px; }
-.aia-card-tx b { font-size:17px; font-weight:700; }
-.aia-card-tx span { font-size:14px; line-height:1.35; color:#aebbd0; margin-top:4px; }
-.aia-btn { height:42px; padding:0 16px; border-radius:15px; font-size:15px; }
-#newOrderSection { --o-card:#121e2d; --o-inner:#0a1221; --o-border:#2c3849; --o-muted:#bac5d7; --o-ph:#7b879d; border-radius:18px !important; padding:8px 18px 18px !important; box-shadow:inset 0 1px 0 #ffffff06 !important; }
-#newOrderSection > div:first-child { height:42px !important; border-radius:15px; background:#0c1726; margin-bottom:10px; }
-#newOrderSection .tab-new-order-badge { background:linear-gradient(110deg,#378fff,#0965ee) !important; box-shadow:none !important; border-radius:14px; color:#fff !important; }
-#tabNewOrder, #tabMassOrder { font-size:17px !important; }
-#searchService { height:40px !important; font-size:15px !important; }
-#singleOrderWrap > .relative { margin-bottom:18px; }
-#catBtn, #svcBtn { min-height:46px !important; border-radius:12px !important; }
-#catLabel, #svcLabel { font-size:15px !important; }
-#newOrderSection p[style*="letter-spacing:0.12em"] { font-size:13px !important; letter-spacing:0 !important; margin-bottom:9px !important; }
-#serviceWrapper { margin-top:18px; margin-bottom:18px; }
-#catIconWelcome { width:30px !important; height:30px !important; border-radius:8px !important; }
-#catIconWelcome .material-symbols-outlined { font-size:22px !important; line-height:30px !important; }
 
-
-
-
-
-
-
-@media(max-width:380px) {
-  #userAvatarContainer { width:48px !important; height:48px !important; }
-  #userName { max-width:112px !important; font-size:14px !important; }
-  .aia-card { padding:16px 12px; gap:10px; }
-  .aia-card-ic { width:42px; height:48px; }
-  .aia-card-tx span { font-size:12px; }
-}
-@media(min-width:1024px) { main { padding:24px 32px 40px !important; } .dashboard-header { padding:24px 32px 0; } }
-
-#userAvatarContainer, #userAvatarContainer svg circle { background:#101e31 !important; fill:#101e31; }
-#userAvatarContainer svg { transform:scale(1.08) translateY(3px); }
-#newOrderSection { font-family:Inter,sans-serif; }
-#newOrderSection #svcNumBadge { width:31px !important; height:31px !important; min-width:31px !important; min-height:31px !important; border:0 !important; background:none !important; }
-#newOrderSection #svcNumBadge svg { width:30px; height:30px; }
-#newOrderSection #svcBtn { padding:7px 18px !important; }
-#newOrderSection #catBtn { padding:0 18px !important; }
-#newOrderSection #serviceDetails .p-3 { background:#0a1221 !important; }
-
-.dashboard-header-actions a:hover, .dashboard-header-actions button:hover { color:#fff; }
-@media (min-width:381px) and (max-width:430px) {
-  #userName { max-width:145px !important; }
-}
-</style>
-<style>
-@media (max-width: 1023px) {
-  html, body { overflow: hidden; }
-  .dashboard-scroll-area {
-    position: fixed;
-    inset: 0 0 58px;
-    overflow-y: auto;
-    overflow-x: hidden;
-    overscroll-behavior-y: contain;
-  }
-
-  .dashboard-scroll-area .dashboard-header {
-    position: static;
-    animation: none;
-  }
-
-  .dashboard-scroll-area > main { padding-bottom: 24px !important; }
-
-  @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .dashboard-scroll-area { scroll-timeline: --dashboard-content block; }
-
-      .dashboard-scroll-area .dashboard-header {
-        position: sticky;
-        top: 0;
-        z-index: 0;
-        animation: dashboard-header-tuck linear both;
-        animation-timeline: --dashboard-content;
-        animation-range: 0px 120px;
-      }
-
-      .dashboard-scroll-area > main { position: relative; }
-    }
-  }
-}
-</style>
-<style>
-:is(#sideMenu, .desktop-sidebar) [style*="linear-gradient"] {
-  background: #1b283a !important;
-}
-:is(#sideMenu, .desktop-sidebar) :is(a,button)[style*="rgba(33,150,243"] {
-  background: #182c46 !important;
-}
-:is(#sideMenu, .desktop-sidebar) :is(a, button) > div[style*="linear-gradient"]:not([style*="#25D366" i]) {
-  background: #2563d9 !important; /* same blue as the Add Funds button */
-}
-:is(#sideMenu, .desktop-sidebar) :is(a, button) > div[style*="linear-gradient"]:not([style*="#25D366" i]) > .material-symbols-outlined {
-  color: #fff !important;
-}
-.aia-card { background: #111c2c; border-radius: 12px; }
-.aia-card::after { content: none; }
-.aia-card .aia-card-ic {
-  background: transparent;
-  border: 0;
-  color: #aebbd0;
-}
-.aia-card-ic .material-symbols-outlined { font-size: 24px; }
-/* New Order / Mass Order tabs: white card sitting inside the dark track */
-#newOrderSection > div:first-child {
-  height: 48px !important;
-  padding: 4px;
-  gap: 4px;
-  box-sizing: border-box;
-  border-radius: 14px;
-}
-#tabNewOrder, #tabMassOrder {
-  height: 38px !important;
-  border-radius: 10px;
-  font-size: 15px !important;
-  font-weight: 600 !important;
-  transition: background-color .15s ease, color .15s ease;
-}
-#newOrderSection .tab-new-order-badge {
-  background: #fff !important;
-  color: #0b1220 !important;
-  border-radius: 10px !important;
-  box-shadow: 0 1px 2px rgba(0,0,0,.25) !important;
-}
-#newOrderSection #tabNewOrder:not(.tab-new-order-badge):hover,
-#newOrderSection #tabMassOrder:not(.tab-new-order-badge):hover { color: #fff !important; }
-#catIconWelcome, #catBtn [style*="linear-gradient"] {
-  background: #293649 !important;
-}
-#successModal #successModalBox {
-  background: #111c2c !important;
-  border-radius: 16px !important;
-  box-shadow: none !important;
-  padding: 24px !important;
-}
-.order-confirm-title {
-  margin: 0 0 16px;
-  font-size: 20px;
-  font-weight: 600;
-}
-#successModal #viewOrdersBtn {
-  background: #2563d9 !important;
-  box-shadow: none !important;
-  text-transform: none !important;
-  letter-spacing: normal !important;
-  font-weight: 600 !important;
-}
-</style>
-<link rel="stylesheet" href="/dashboard/order-motion.css">
-<link rel="stylesheet" href="/dashboard/dashboard.css?v=platform-2">
-<link rel="stylesheet" href="/dashboard/receipt.css">
 <script src="/dashboard/receipt.js"></script>
-<script src="/assets/local-profile.js"></script>
-<script src="/dashboard/wallet-motion.js"></script>
+<script src="/dashboard/wallet-motion.js?v=paint-1"></script>
 <script src="/dashboard/logo-flight.js?v=2"></script>
-<link rel="stylesheet" href="/assets/portal/drawer.css?v=3">
+
 <script src="/assets/portal/drawer.js" data-swipe-open></script>
-<link rel="stylesheet" href="/assets/portal/session.css">
-<script src="/assets/portal/tab-sound.js"></script>
+
 <script src="/assets/portal/order-badge.js"></script>
 <script src="/assets/countries.js"></script>
-<link rel="stylesheet" href="/assets/personalise.css">
-<link rel="stylesheet" href="/dashboard/onboarding.css">
+
 <script src="/assets/hindi.js"></script>
-<script src="/assets/personalise.js"></script>
+<script src="/dashboard/celebration.js"></script>
+<script src="/assets/personalise.js?v=paint-1"></script>
 </body>
 </html>

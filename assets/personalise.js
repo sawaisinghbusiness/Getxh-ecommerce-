@@ -1,17 +1,5 @@
-// English, Hindi, gradient stops, readable ink, swatch, button ink.
 (() => {
-const palettes = [
- ['Sky blue','आसमानी','#0077bc','#055bb5','#005c9b','#35c6ff','#fff'],
- ['Yellow','पीला','#ffe257','#ffb400','#765100','#fff38a','#241900'],
- ['Orange','नारंगी','#ffae50','#ff7729','#983600','#ffcf86','#281200'],
- ['Cherry','लाल','#d02845','#a3102e','#ad1932','#e52c4f','#fff'],
- ['Pink','गुलाबी','#c11f72','#921256','#991152','#da2685','#fff'],
- ['Purple','बैंगनी','#8050cc','#5129ab','#6731aa','#9063ec','#fff'],
- ['Indigo','इंडिगो','#4e56d4','#3023a7','#3437a8','#6767ed','#fff'],
- ['Teal','फ़िरोज़ी','#007e77','#005954','#005f59','#05b9ae','#fff'],
- ['Green','हरा','#098144','#006536','#006434','#1aa856','#fff'],
- ['Lime','लाइम','#b7ec50','#86cf34','#426508','#a1db2b','#192702']
-];
+const { palettes, gradient, paint, confirmAccent } = window.gxAppearance;
 const root = document.documentElement;
 // Both signed-in menus keep their policy links above this final action.
 for (const footer of document.querySelectorAll('#sideMenu > div:last-child, aside.desktop-sidebar > div:last-child')) {
@@ -27,28 +15,9 @@ const defaults = { language: 'en', colour: 0 };
 let currentUid, dialog, saved, draft, editing;
 const t = (english, hindi) => draft.language === 'hi' ? hindi : english;
 
-// Mirror the sky blue button's bright leading edge, midtones and deeper finish.
-function gradient(index) {
-  const [, , start, end, , vivid] = palettes[index];
-  const finish = index ? `color-mix(in srgb,${end} 88%,black)` : '#0648a0';
-  return `linear-gradient(112deg,${vivid},${start} min(17%,18px),${end} 88%,${finish})`;
-}
-
-function paint(element, index) {
-  element.style.setProperty('--pref-fill', gradient(index));
-  const [, , start, end, ink, vivid, text] = palettes[index];
-  // Recolour only the blue support illustrations, leaving platform logos alone.
-  element.style.setProperty("--pref-turn", [0,-157,-177,145,123,62,36,-27,-68,-114][index] + "deg");
-  for (const [key, value] of Object.entries({start, end, ink, vivid, text})) {
-    element.style.setProperty('--pref-' + key, value);
-  }
-}
-
-function apply(value) {
+function apply(value, persist = true) {
   saved = draft = value;
-  paint(root, value.colour);
-  root.toggleAttribute('data-custom-accent', value.colour !== 0);
-  window.dispatchEvent(new CustomEvent('gx-accent', { detail: value.colour ? palettes[value.colour][5] : '' }));
+  confirmAccent(currentUid, value.colour, persist);
   root.lang = value.language;
   window.gxHindi?.(value.language === 'hi');
   for (const button of settings) {
@@ -77,13 +46,6 @@ function close() {
   editing = false;
 }
 
-let tapSound;
-function playTap() {
-  tapSound ??= document.getElementById('balanceSound') || new Audio('/dashboard/balance-toggle.wav');
-  tapSound.currentTime = 0;
-  tapSound.play().catch(() => {}); // A blocked sound must never delay a choice.
-}
-
 function icon(name) {
   return `<span class="material-symbols-outlined" aria-hidden="true">${name}</span>`;
 }
@@ -94,16 +56,6 @@ function panel(content, step) {
     dialog.id = 'gxWelcome';
     dialog.setAttribute('aria-labelledby', 'gxWelcomeTitle');
     document.body.append(dialog);
-    // Capture before a choice replaces the current step. Keyboard clicks work too.
-    dialog.addEventListener('click', event => {
-      if (event.target.closest('button')) playTap();
-    }, true);
-    dialog.addEventListener('pointerdown', event => {
-      if (event.target.matches('select') && event.isPrimary && event.button === 0) playTap();
-    });
-    dialog.addEventListener('change', event => {
-      if (event.target.matches('select')) playTap();
-    });
     dialog.addEventListener('cancel', event => {
       event.preventDefault();
       if (dialog.dataset.step !== 'country' && !dialog.hasAttribute('aria-busy')) close();
@@ -242,21 +194,26 @@ async function finish() {
   active.setAttribute('aria-busy','true');
   active.querySelectorAll('button').forEach(button => { button.disabled = true; });
   const value = { ...draft };
+  const celebrate = !editing && active.dataset.step === 'colour'
+    ? window.gxPrepareCelebration?.() : null;
   try {
     await window.localProfile.save(uid, 'appearance', value);
   } catch {
+    celebrate?.(false);
     if (active !== dialog) return;
     active.querySelector('p[role=status]').textContent = t('Storage unavailable. Your choice will only apply on this page.', 'सेव नहीं हुआ। यह सेटिंग सिर्फ़ इसी पेज पर लागू होगी।');
     const proceed = active.querySelector('.gx-confirm') || document.createElement('button');
     proceed.className = 'gx-confirm';
     proceed.disabled = false;
     proceed.textContent = t('Continue','आगे बढ़ें');
-    proceed.onclick = () => { apply(value); close(); };
+    proceed.onclick = () => { apply(value, false); close(); };
     active.append(proceed);
     active.removeAttribute('aria-busy');
     return;
   }
-  if (uid === currentUid && active === dialog) { apply(value); close(); }
+  const completed = uid === currentUid && active === dialog;
+  if (completed) { apply(value); close(); }
+  celebrate?.(completed);
 }
 
 async function start(uid, onboarding) {
@@ -266,7 +223,7 @@ async function start(uid, onboarding) {
   const stored = await window.localProfile.read(uid, 'appearance').catch(() => null);
   if (uid !== currentUid) return;
   const valid = stored && ['hi','en'].includes(stored.language) && Number.isInteger(stored.colour) && palettes[stored.colour];
-  apply(valid ? stored : defaults);
+  apply(valid ? stored : defaults, Boolean(valid));
   if (!onboarding) return;
   draft = { ...saved };
   const next = () => { if (!valid) language(); };

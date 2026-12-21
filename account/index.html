@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="/assets/local-profile.js"></script>
+<script src="/assets/appearance.js"></script>
+<script defer src="/assets/portal/tab-sound.js?v=site-1"></script>
+
 <link rel="icon" href="/GETXH WEB NEW LOGO.png" type="image/png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
 <title>My Account – GETXH</title>
@@ -102,6 +106,7 @@ body {
 #maPassMsg { font-size: 13px; margin: -4px 0 12px; }
 </style>
 <link rel="stylesheet" href="/account/account.css?v=local-1">
+<link rel="stylesheet" href="/assets/personalise.css?v=paint-1">
 </head>
 <body class="text-white min-h-screen">
 
@@ -139,8 +144,8 @@ body {
       <span>Date of birth</span><span id="birthValue">Add date</span>
       <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
     </button>
-    <p class="local-note"><span class="material-symbols-outlined" aria-hidden="true">smartphone</span>
-      Your photo and date of birth stay in this browser. Clearing site data removes them.</p>
+    <p class="local-note"><span class="material-symbols-outlined" aria-hidden="true">redeem</span>
+      We’ll surprise you on your birthday.</p>
   </section>
   <p id="profileStatus" role="status"></p>
   <dialog id="photoMenu" class="profile-dialog" aria-labelledby="photoMenuTitle">
@@ -258,7 +263,6 @@ function changePassword() {
 </script>
 
 <!-- FIREBASE -->
-<script src="/assets/local-profile.js"></script>
 <script src="/account/profile.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
@@ -310,8 +314,7 @@ onAuthStateChanged(auth, (user) => {
 </script>
 
 <script>requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.style.opacity=1))</script>
-<link rel="stylesheet" href="/assets/personalise.css">
-<script src="/assets/hindi.js"></script>
-<script src="/assets/personalise.js"></script>
+<script src="/assets/hindi.js?v=birthday"></script>
+<script src="/assets/personalise.js?v=paint-1"></script>
 </body>
 </html>
