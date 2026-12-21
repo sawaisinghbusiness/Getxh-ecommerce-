@@ -432,6 +432,7 @@ body::before { content:none; }
 <link rel="stylesheet" href="/assets/getxh.css">
 <link rel="stylesheet" href="/assets/public.css">
 <script defer src="/assets/back-gesture.js"></script>
+<script src="/assets/vendor/purify.min.js"></script>
 
 <meta name="description" content="YouTube India 2026 year-end list: top creators, top songs, Shorts songs aur trending topics. Saath mein 2027 mein channel badhane ke liye 7 kaam ki seekh.">
 <link rel="canonical" href="https://getxh.in/blog/vcDm20CkEFqkipfBdnFd/">
@@ -788,7 +789,7 @@ async function loadPost() {
       </div>
       <h1 class="post-title">${escHtml(post.title || 'Untitled')}</h1>
       ${post.excerpt ? `<div class="post-excerpt">${escHtml(post.excerpt)}</div>` : ''}
-      <div class="post-body">${renderBody(post.body || '')}</div>
+      <div class="post-body">${window.DOMPurify ? window.DOMPurify.sanitize(renderBody(post.body), { USE_PROFILES: { html: true }, FORBID_TAGS: ['form', 'input', 'button', 'style', 'iframe'], FORBID_ATTR: ['style', 'id', 'name'] }) : escHtml(post.body)}</div>
       <p class="article-list-link"><a href="/blogs/">Browse all articles</a></p>
       <div class="blog-cta-card">
         <h3>Create a GETXH account</h3>

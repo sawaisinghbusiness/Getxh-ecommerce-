@@ -432,6 +432,7 @@ body::before { content:none; }
 <link rel="stylesheet" href="/assets/getxh.css">
 <link rel="stylesheet" href="/assets/public.css">
 <script defer src="/assets/back-gesture.js"></script>
+<script src="/assets/vendor/purify.min.js"></script>
 
 <meta name="description" content="Instagram ka naya Direct app kya hai? Iske messaging features, login options aur India launch date par Meta ki official announcement se janiye.">
 <link rel="canonical" href="https://getxh.in/blog/54xLCLin3A73T90gEArI/">
@@ -535,7 +536,7 @@ body::before { content:none; }
 
 <p><em>Last checked: 29 November 2026.</em></p>
 
-<p>Source: <a href="https://about.fb.com/news/2026/11/introducing-direct-an-app-just-for-messaging/" target="_blank" rel="noopener noreferrer">Meta ki official Direct announcement</a>.</p></div>
+<p>Source: <a href="https://about.fb.com/news/2026/11/introducing-direct-an-app-just-for-messaging/">Meta ki official Direct announcement</a>.</p></div>
 </article>
 </div>
 
@@ -697,7 +698,7 @@ async function loadPost() {
       </div>
       <h1 class="post-title">${escHtml(post.title || 'Untitled')}</h1>
       ${post.excerpt ? `<div class="post-excerpt">${escHtml(post.excerpt)}</div>` : ''}
-      <div class="post-body">${renderBody(post.body || '')}</div>
+      <div class="post-body">${window.DOMPurify ? window.DOMPurify.sanitize(renderBody(post.body), { USE_PROFILES: { html: true }, FORBID_TAGS: ['form', 'input', 'button', 'style', 'iframe'], FORBID_ATTR: ['style', 'id', 'name'] }) : escHtml(post.body)}</div>
       <p class="article-list-link"><a href="/blogs/">Browse all articles</a></p>
       <div class="blog-cta-card">
         <h3>Create a GETXH account</h3>

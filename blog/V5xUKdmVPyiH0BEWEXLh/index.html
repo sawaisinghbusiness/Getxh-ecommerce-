@@ -432,6 +432,7 @@ body::before { content:none; }
 <link rel="stylesheet" href="/assets/getxh.css">
 <link rel="stylesheet" href="/assets/public.css">
 <script defer src="/assets/back-gesture.js"></script>
+<script src="/assets/vendor/purify.min.js"></script>
 
 <meta name="description" content="Why is an unfamiliar channel in your YouTube Recap 2026? Check your watch history, shared TV, Shorts and account settings with this step-by-step guide.">
 <link rel="canonical" href="https://getxh.in/blog/V5xUKdmVPyiH0BEWEXLh/">
@@ -587,7 +588,7 @@ body::before { content:none; }
 
 <p>Most of us have a definition of “favourite” that would make a terrible spreadsheet. Maybe you discovered a filmmaker in October, watched just two of her essays and spent weeks thinking about them. Perhaps you returned to an older tutorial a dozen times because the presenter was the only person who photographed the wiring clearly. Asked at dinner to name your creator of the year, you might choose the filmmaker without hesitating. Your watch history would tell a more complicated story.</p>
 
-<p>YouTube describes Recap as a selection of highlights. It also identifies categories of viewing that it excludes. If you have an especially strong memory of one particular video, check whether it still has a public page. Content that is no longer public is among the exclusions YouTube documents. A dead link in your old messages can explain why using that particular video as a test of Recap accuracy is difficult. It cannot reveal the precise reason that another creator received a parti</div>
+<p>YouTube describes Recap as a selection of highlights. It also identifies categories of viewing that it excludes. If you have an especially strong memory of one particular video, check whether it still has a public page. Content that is no longer public is among the exclusions YouTube documents. A dead link in your old messages can explain why using that particular video as a test of Recap accuracy is difficult. It cannot reveal the precise reason that another creator received a parti</p></div>
 </article>
 </div>
 
@@ -749,7 +750,7 @@ async function loadPost() {
       </div>
       <h1 class="post-title">${escHtml(post.title || 'Untitled')}</h1>
       ${post.excerpt ? `<div class="post-excerpt">${escHtml(post.excerpt)}</div>` : ''}
-      <div class="post-body">${renderBody(post.body || '')}</div>
+      <div class="post-body">${window.DOMPurify ? window.DOMPurify.sanitize(renderBody(post.body), { USE_PROFILES: { html: true }, FORBID_TAGS: ['form', 'input', 'button', 'style', 'iframe'], FORBID_ATTR: ['style', 'id', 'name'] }) : escHtml(post.body)}</div>
       <p class="article-list-link"><a href="/blogs/">Browse all articles</a></p>
       <div class="blog-cta-card">
         <h3>Create a GETXH account</h3>

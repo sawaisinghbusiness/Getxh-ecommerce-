@@ -432,6 +432,7 @@ body::before { content:none; }
 <link rel="stylesheet" href="/assets/getxh.css">
 <link rel="stylesheet" href="/assets/public.css">
 <script defer src="/assets/back-gesture.js"></script>
+<script src="/assets/vendor/purify.min.js"></script>
 
 <meta name="description" content="Instagram Features lets creators post horizontal videos up to 90 minutes. See what&#39;s confirmed, if it&#39;s in India yet, earnings and how to prepare.">
 <link rel="canonical" href="https://getxh.in/blog/beoCtlGCvJT7bGiUMieS/">
@@ -610,11 +611,11 @@ body::before { content:none; }
 
 <h2>Sources</h2>
 <ul>
-<li><a href="https://www.thenationalnews.com/future/technology/2026/10/26/instagram-long-videos-features-mosseri/" target="_blank" rel="noopener">The National: Instagram to add 90-minute videos in Features</a></li>
-<li><a href="https://www.online-tech-tips.com/instagram-features-longform-horizontal-video/" target="_blank" rel="noopener">Online Tech Tips: Instagram Features, long-form horizontal video</a></li>
-<li><a href="https://www.socialmediatoday.com/news/instagram-extends-your-algorithm-to-the-main-feed/" target="_blank" rel="noopener">Social Media Today: Instagram extends Your Algorithm to the main feed</a></li>
-<li><a href="https://www.businesstoday.in/technology/news/story/instagram-head-announces-big-changes-3-minute-reels-and-new-look-for-profile-grid-461527-2025-01-21" target="_blank" rel="noopener">Business Today: Instagram announces 3-minute Reels</a></li>
-<li><a href="https://techcrunch.com/2025/09/24/instagram-now-has-3-billion-monthly-active-users-will-test-features-to-help-users-control-their-feeds" target="_blank" rel="noopener">TechCrunch: Instagram now has 3 billion monthly active users</a></li>
+<li><a href="https://www.thenationalnews.com/future/technology/2026/10/26/instagram-long-videos-features-mosseri/">The National: Instagram to add 90-minute videos in Features</a></li>
+<li><a href="https://www.online-tech-tips.com/instagram-features-longform-horizontal-video/">Online Tech Tips: Instagram Features, long-form horizontal video</a></li>
+<li><a href="https://www.socialmediatoday.com/news/instagram-extends-your-algorithm-to-the-main-feed/">Social Media Today: Instagram extends Your Algorithm to the main feed</a></li>
+<li><a href="https://www.businesstoday.in/technology/news/story/instagram-head-announces-big-changes-3-minute-reels-and-new-look-for-profile-grid-461527-2025-01-21">Business Today: Instagram announces 3-minute Reels</a></li>
+<li><a href="https://techcrunch.com/2025/09/24/instagram-now-has-3-billion-monthly-active-users-will-test-features-to-help-users-control-their-feeds">TechCrunch: Instagram now has 3 billion monthly active users</a></li>
 </ul></div>
 </article>
 </div>
@@ -777,7 +778,7 @@ async function loadPost() {
       </div>
       <h1 class="post-title">${escHtml(post.title || 'Untitled')}</h1>
       ${post.excerpt ? `<div class="post-excerpt">${escHtml(post.excerpt)}</div>` : ''}
-      <div class="post-body">${renderBody(post.body || '')}</div>
+      <div class="post-body">${window.DOMPurify ? window.DOMPurify.sanitize(renderBody(post.body), { USE_PROFILES: { html: true }, FORBID_TAGS: ['form', 'input', 'button', 'style', 'iframe'], FORBID_ATTR: ['style', 'id', 'name'] }) : escHtml(post.body)}</div>
       <p class="article-list-link"><a href="/blogs/">Browse all articles</a></p>
       <div class="blog-cta-card">
         <h3>Create a GETXH account</h3>
