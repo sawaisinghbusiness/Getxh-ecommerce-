@@ -1563,6 +1563,7 @@ onAuthStateChanged(auth, user => {
   }
 
   currentUser = user;
+  window.orderBadge?.bind(user.uid);
 
   // Update menu + account popup with real Firebase user data
   const _name = user.displayName || user.email.split('@')[0] || 'User';
@@ -1714,5 +1715,8 @@ body { background-image: none !important; }
 
 </style>
 <link rel="stylesheet" href="/assets/portal/drawer.css">
+<link rel="stylesheet" href="/assets/portal/session.css">
+<script src="/assets/portal/tab-sound.js"></script>
+<script src="/assets/portal/order-badge.js"></script>
 </body>
 </html>

@@ -580,7 +580,7 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
 }
 #newOrderSection .cat-item, #newOrderSection .svc-item, #newOrderSection .search-result-item { border-bottom: none; border-radius: 8px; color: var(--o-text); }
 #newOrderSection .cat-item:hover, #newOrderSection .svc-item:hover, #newOrderSection .search-result-item:hover { background: var(--o-inner); }
-#newOrderSection .cat-item.selected, #newOrderSection .svc-item.selected { background: var(--o-inner); box-shadow: inset 3px 0 0 var(--o-accent); color: #fff; }
+#newOrderSection .cat-item.selected, #newOrderSection .svc-item.selected { background: var(--o-inner); box-shadow: inset 3px 0 0 var(--o-accent); color: var(--o-text); }
 #newOrderSection .svc-num-badge { background: #ffffff; color: #000000; border-radius: 4px; font-weight: 700; }
 #newOrderSection .search-cat-badge { color: var(--o-muted); background: var(--o-inner); border-color: var(--o-border); }
 #newOrderSection .text-\[\#2196f3\] { color: var(--o-accent) !important; }
@@ -813,7 +813,7 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
 <!-- MAIN CONTENT -->
 <div class="dashboard-scroll-area">
 <header class="dashboard-header">
-  <a href="/dashboard" class="dashboard-logo" aria-label="GETXH dashboard"><i aria-hidden="true"></i>GETXH</a>
+  <a href="/dashboard" class="dashboard-logo" aria-label="GETXH dashboard"><img src="/assets/getxh-logo-nav.webp" width="132" height="88" alt="GETXH"></a>
   <div class="dashboard-header-actions">
     <a href="/notifications/" aria-label="Notifications"><span class="material-symbols-outlined">notifications</span></a>
     <button type="button" onclick="openAccountPopup()" aria-label="Account"><span id="userAvatarContainer" aria-hidden="true"
@@ -845,8 +845,10 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
   </div>
   <a href="/wallet" id="userBalance"><span class="gx-skeleton">&nbsp;</span></a>
   <a class="funds" href="/wallet">Add funds <span class="material-symbols-outlined">north_east</span></a>
-  <a class="order-count" href="/orders"><span class="material-symbols-outlined" aria-hidden="true">receipt_long</span>
-    <span id="userOrders"><span class="gx-skeleton">&nbsp;</span></span> orders <span class="material-symbols-outlined">chevron_right</span>
+  <a class="order-count" href="/orders">
+    <span class="orders-pill">Orders <span id="userOrders"><span class="gx-skeleton">&nbsp;</span></span>
+      <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+    </span>
   </a>
 </section>
 <audio id="balanceSound" src="/dashboard/balance-toggle.wav" preload="auto"></audio>
@@ -1600,7 +1602,7 @@ html body.is-admin #adminBtn, html body.is-admin #desktopAdminBtn { display:flex
   font-size:0.8rem;font-weight:600;color:#cbd5e0;
 }
 .svc-item:hover { background:rgba(33,150,243,0.1) }
-.svc-item.selected { background:rgba(33,150,243,0.15);color:white }
+.svc-item.selected { background:rgba(33,150,243,0.15);color:var(--o-text) }
 .svc-item:last-child { border-bottom:none }
 .svc-num-badge {
   min-width:44px;height:24px;border-radius:6px;background:#2196f3;color:white;
@@ -2167,10 +2169,24 @@ function buildCategoryDropdown() {
     d.onclick=()=>selectCategory(c); dd.appendChild(d);
   });
 }
+// Leave the floating new-order button and bottom tabs clear of the options.
+function fitOrderDropdown(dd) {
+  dd.style.maxHeight = dd.id === 'globalSearchDrop' ? '300px' : '260px';
+  dd.classList.remove('opens-up');
+  const box = dd.parentElement.getBoundingClientRect();
+  const fab = document.querySelector('.bnav-fab');
+  const visibleBottom = window.visualViewport ? visualViewport.offsetTop + visualViewport.height : innerHeight;
+  const bottom = Math.min(visibleBottom, fab?.offsetHeight ? fab.getBoundingClientRect().top : innerHeight);
+  const below = bottom - box.bottom - 14;
+  const above = box.top - (window.visualViewport?.offsetTop || 0) - 14;
+  const up = below < dd.offsetHeight && above > below;
+  dd.classList.toggle('opens-up', up);
+  dd.style.maxHeight = Math.max(0, Math.min(dd.offsetHeight, up ? above : below)) + 'px';
+}
 function toggleCategoryDropdown() {
   _catOpen=!_catOpen;
   const dd=document.getElementById('categoryDropdown'),arr=document.getElementById('catArrow');
-  if(_catOpen){buildCategoryDropdown();dd.classList.remove('hidden');dd.style.animation='dropSlideFade var(--dur-1) var(--ease-out) forwards';arr.style.transform='rotate(180deg)';closeSvcDrop();}
+  if(_catOpen){buildCategoryDropdown();dd.classList.remove('hidden');fitOrderDropdown(dd);dd.style.animation='dropSlideFade var(--dur-1) var(--ease-out) forwards';arr.style.transform='rotate(180deg)';closeSvcDrop();}
   else{dd.classList.add('hidden');arr.style.transform='rotate(0deg)';}
 }
 function closeCatDrop(){document.getElementById('categoryDropdown').classList.add('hidden');document.getElementById('catArrow').style.transform='rotate(0deg)';_catOpen=false;}
@@ -2224,7 +2240,7 @@ function buildServiceDropdown() {
 function toggleServiceDropdown() {
   if(!_selCat)return;_svcOpen=!_svcOpen;
   const dd=document.getElementById('serviceDropdown'),arr=document.getElementById('svcArrow');
-  if(_svcOpen){buildServiceDropdown();dd.classList.remove('hidden');dd.style.animation='dropSlideFade var(--dur-1) var(--ease-out) forwards';arr.style.transform='rotate(180deg)';closeCatDrop();}
+  if(_svcOpen){buildServiceDropdown();dd.classList.remove('hidden');fitOrderDropdown(dd);dd.style.animation='dropSlideFade var(--dur-1) var(--ease-out) forwards';arr.style.transform='rotate(180deg)';closeCatDrop();}
   else closeSvcDrop();
 }
 function closeSvcDrop(){document.getElementById('serviceDropdown').classList.add('hidden');document.getElementById('svcArrow').style.transform='rotate(0deg)';_svcOpen=false;}
@@ -2415,20 +2431,24 @@ function buildGlobalSearch(q) {
   results.sort((a, b) => b.score - a.score);
 
   if (results.length === 0) {
-    drop.innerHTML = '<div class="search-no-result">No services found for "<b style="color:#fff">' + (cleanQ.replace(/</g,'&lt;').replace(/>/g,'&gt;')) + '</b>"</div>';
+    drop.innerHTML = '<div class="search-no-result">No services found for "<b>' + (cleanQ.replace(/</g,'&lt;').replace(/>/g,'&gt;')) + '</b>"</div>';
     drop.classList.remove('hidden');
+    fitOrderDropdown(drop);
     drop.style.animation = 'slideDown 0.2s ease forwards';
     return;
   }
 
   results.forEach(({ cat, svc }) => {
-    const d = document.createElement('div');
+    const d = document.createElement('button');
+    d.type = 'button';
     d.className = 'search-result-item';
     d.innerHTML = `
-      <div class="svc-num-badge">${escapeHtml(String(svc.id))}</div>
-      <span class="flex-1 leading-snug text-xs font-semibold text-gray-200">${escapeHtml(svc.name)}</span>
-      <span class="search-cat-badge">${escapeHtml((cat.label.split(' - ')[1] || cat.label))}</span>
-      <span class="text-[#2196f3] font-black text-xs flex-shrink-0 ml-1">₹${fmtPrice(svc.price)}/1K</span>
+      <span class="result-name">${escapeHtml(svc.name)}</span>
+      <span class="result-meta">
+        <span class="result-id">#${escapeHtml(String(svc.id))}</span>
+        <span class="result-category">${escapeHtml((cat.label.split(' - ')[1] || cat.label))}</span>
+        <span class="result-price">₹${fmtPrice(svc.price)}/1K</span>
+      </span>
     `;
     d.onclick = () => {
       // Close dropdowns & clear search
@@ -2446,6 +2466,7 @@ function buildGlobalSearch(q) {
   });
 
   drop.classList.remove('hidden');
+  fitOrderDropdown(drop);
   drop.style.animation = 'slideDown 0.2s ease forwards';
 }
 
@@ -2882,6 +2903,7 @@ async function placeFreeOrder() {
     document.getElementById('smService').textContent = (data.serviceName || 'Service') + ' (FREE)';
     document.getElementById('smQty').textContent = Number(data.quantity).toLocaleString();
     document.getElementById('smAmount').textContent = 'FREE';
+    window.orderBadge?.added();
     if (!window.printOrderReceipt?.()) {
       const modal = document.getElementById('successModal');
       modal.classList.remove('hidden');
@@ -3043,6 +3065,7 @@ async function placeOrder(serviceId) {
       document.getElementById('smService').textContent  = _selSvc ? _selSvc.name.replace(/\|.*/, '').trim() : '—';
       document.getElementById('smQty').textContent      = isDrip ? `${totalQty.toLocaleString()} (${quantity} x ${runs} runs)` : parseInt(quantity).toLocaleString();
       document.getElementById('smAmount').textContent   = '₹' + chargedPrice.toFixed(2);
+      window.orderBadge?.added();
       if (!window.printOrderReceipt?.()) {
         const modal = document.getElementById('successModal');
         modal.classList.remove('hidden');
@@ -3224,6 +3247,7 @@ orderControl.addEventListener('click', function(e) {
           const orderId = data.order || data.orderId || null;
           if (res.ok && (orderId || data.status)) {
             done++;
+            window.orderBadge?.added();
             out[i].ok = true; out[i].msg = orderId ? '#' + orderId : 'Placed';
             if (typeof data.balance === 'number') {
               const old = window._currentBalance;
@@ -3741,6 +3765,7 @@ onAuthStateChanged(auth, async (user) => {
   } catch(e) {}
 
   currentUid   = user.uid;
+  window.orderBadge?.bind(user.uid);
   try { localStorage.setItem('gx_last_uid', currentUid); } catch (_) {}   // lets the next visit paint cached numbers before Firebase loads
   currentEmail = (user.email || '').trim().toLowerCase();
   window.currentUid   = currentUid;
@@ -4456,9 +4481,12 @@ main { padding:20px 12px 110px !important; }
 }
 </style>
 <link rel="stylesheet" href="/dashboard/order-motion.css">
-<link rel="stylesheet" href="/dashboard/dashboard.css">
+<link rel="stylesheet" href="/dashboard/dashboard.css?v=wallet-2">
 <link rel="stylesheet" href="/dashboard/receipt.css">
 <script src="/dashboard/receipt.js"></script>
 <link rel="stylesheet" href="/assets/portal/drawer.css">
+<link rel="stylesheet" href="/assets/portal/session.css">
+<script src="/assets/portal/tab-sound.js"></script>
+<script src="/assets/portal/order-badge.js"></script>
 </body>
 </html>

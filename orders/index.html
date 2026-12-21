@@ -1317,6 +1317,7 @@ function showSkeleton() {
 onAuthStateChanged(auth, (user) => {
   if (!user) { window._currentUid = null; window.location.href = '/'; return; }
   window._currentUid = user.uid;
+  window.orderBadge?.bind(user.uid);
 
   // Update menu with real Firebase user data
   const _name = user.displayName || user.email.split('@')[0] || 'User';
@@ -1418,5 +1419,8 @@ window.addEventListener('beforeunload', () => {
 }
 </style>
 <link rel="stylesheet" href="/assets/portal/drawer.css">
+<link rel="stylesheet" href="/assets/portal/session.css">
+<script src="/assets/portal/tab-sound.js"></script>
+<script src="/assets/portal/order-badge.js"></script>
 </body>
 </html>
