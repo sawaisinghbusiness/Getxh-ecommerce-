@@ -3,20 +3,24 @@ body #sideMenu{
   width:min(84vw,325px);background:white!important;color:#162333;
   font-family:"Plus Jakarta Sans",sans-serif;border-radius:0 22px 22px 0;overflow:hidden;
 }
-#sideMenu>div:first-child{justify-content:space-between!important;border-color:#dbe6ee!important}
-#sideMenu .drawer-close{display:grid;place-items:center;width:44px;height:44px;padding:0;
-  border:var(--drawer-icon-border);border-radius:50%;background:white;color:#125780;flex:none}
-#sideMenu .drawer-close svg{display:block;width:30px;height:30px}
+#sideMenu>div:first-child{justify-content:center!important;border-color:#dbe6ee!important}
+#sideMenu,#menuOverlay{touch-action:pan-y}
+#sideMenu{transition:transform 230ms cubic-bezier(.2,.75,.2,1)}
+#sideMenu .flex-1{overscroll-behavior:contain}
+#menuOverlay{display:block;z-index:140;transition:opacity 200ms ease,visibility 0s}
+#menuOverlay.hidden{opacity:0;visibility:hidden;pointer-events:none;transition-delay:0s,200ms}
 body #sideMenu .flex-1>.menu-item{background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;min-height:48px}
 body #sideMenu .flex-1>.menu-item>span{color:#1e3448!important}
 body #sideMenu .flex-1>.menu-item>div:first-child{color:#006cab!important;background:white!important;border:var(--drawer-icon-border);width:32px!important;height:32px!important;border-radius:10px!important}
 #sideMenu .menu-item svg[stroke]{stroke:currentColor}
 #sideMenu .menu-item svg[fill]:not([fill=none]){fill:currentColor}
-body #sideMenu .flex-1>.menu-item:is([aria-current],:hover,:focus-visible){border-color:#49a1d7!important}
+body #sideMenu>.flex-1:nth-child(2)>.menu-item:is([aria-current],:hover,:active,:focus-visible){
+  outline-color:#000!important;border-color:#000!important
+}
 body #sideMenu .flex-1>[onclick*="logout"]>span{color:#af2830!important}
 #sideMenu>div:last-child{border-color:#dbe6ee!important}
 #sideMenu>div:last-child a{color:#475569!important}
-@media(prefers-reduced-motion:reduce){#sideMenu{transition:none!important}}
+@media(prefers-reduced-motion:reduce){#sideMenu,#menuOverlay{transition:none!important}}
 body #sideMenu>div:first-child{flex-direction:row}
 body #sideMenu>.flex-1:nth-child(2)>.menu-item:not([onclick*="logout"])>span.font-bold{color:#1e3448!important}
 body #sideMenu>.flex-1>.menu-item>div:first-child .material-symbols-outlined{color:#006cab!important}
