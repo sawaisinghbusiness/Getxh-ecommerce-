@@ -190,3 +190,74 @@ body .bnav .bnav-label{text-transform:none;letter-spacing:0}
 @media(prefers-reduced-motion:reduce){
  .wallet-waves{display:none}
 }
+
+/* Keep the dynamic value separate from its label when a selection updates. */
+.picker-caption { display:none }
+.picker-copy { min-width:0; overflow-wrap:anywhere }
+@media (max-width:767px) {
+  /* Compensate for the transparent left margin in the original logo. */
+  .picker-heading { display:none!important }
+  #newOrderSection :is(#catArrow,#svcArrow)::after {
+    content:"expand_more"; font:20px/1 'Material Symbols Outlined'
+  }
+  #newOrderSection :is(#catBtn,#svcBtn)>div { min-width:0 }
+  #newOrderSection :is(#catLabel,#svcLabel) { display:block; white-space:normal; overflow:visible }
+  #newOrderSection .category-field:has(+ #serviceWrapper:not([style*="none"])) #catBtn { border-radius:8px 8px 0 0!important }
+  #newOrderSection .category-field:has(.field-err.show) { margin-bottom:10px!important }
+  .dashboard-scroll-area .dashboard-header { padding:8px 6px 8px 0 }
+  .dashboard-scroll-area main { padding:0 12px 40px!important }
+  .dashboard-grid { gap:12px }
+  .welcome-card { border-radius:10px; padding:8px 12px }
+  .dashboard-grid #newOrderSection { padding:4px 12px 16px!important; border-radius:10px!important }
+  .dashboard-grid #newOrderSection>div:first-child { height:46px!important; margin-bottom:12px; border:0; border-bottom:1px solid #dce2e7; border-radius:0!important }
+  .dashboard-grid #newOrderSection :is(#tabNewOrder,#tabMassOrder) { height:46px!important; font-size:14px!important; font-weight:650!important; border-inline:0!important }
+  #newOrderSection #searchService { height:44px!important; border-radius:8px!important; padding-left:46px!important; background:#f3f6f9!important; font-size:16px!important }
+  #singleOrderWrap>.relative { margin-bottom:8px }
+  #newOrderSection #singleOrderWrap>.relative>.material-symbols-outlined { left:13px; font-size:22px!important }
+  #newOrderSection .networks { margin:0 -4px 8px; gap:8px }
+  #newOrderSection .networks button { border-radius:8px; flex:1 0 44px; background:#fff; border:1px solid #dce2e9 }
+  #newOrderSection .networks button[aria-pressed=true] { background:#edf7ff; border-color:#0076c9; outline-offset:-2px }
+  #newOrderSection .networks img { width:24px; height:24px }
+  #newOrderSection :is(#catBtn,#svcBtn,#linkInput,#quantityInput) { min-height:44px!important; border-radius:8px!important; padding:6px 10px!important; border-color:#ccd4dc!important }
+  #newOrderSection #catIconWelcome,#newOrderSection #svcNumBadge { width:26px!important; height:26px!important; min-height:22px!important; min-width:26px!important; align-items:center; justify-content:center }
+  #newOrderSection #catIconWelcome .material-symbols-outlined { font-size:16px!important; line-height:22px!important }
+  #newOrderSection :is(#catBtn,#svcBtn)>div { gap:10px }
+  #newOrderSection .field-err:not(.show):empty { display:none }
+  .dashboard-grid #newOrderSection p[style*="letter-spacing:0.12em"],#serviceDetails .service-details-title { margin-bottom:6px!important; font-size:13px!important; font-weight:700 }
+  .dashboard-grid #newOrderSection #serviceDetails .p-3 { border-radius:8px!important; padding:12px; background:#eef5fc!important }
+  #serviceDetails .service-metric-label { font-size:12px; margin-bottom:2px; color:#435467!important; font-weight:500 }
+  #serviceDetails .service-metrics { gap:10px 8px; margin-bottom:10px }
+  #serviceDetails .service-metric p[id] { font-size:13px!important; color:#102134!important; font-weight:700!important }
+  #serviceDetails .border-t { border-color:#d7e4ef }
+  #serviceDetails .service-metric { padding:0!important }
+  #newOrderSection :is(#categoryDropdown,#serviceDropdown,#globalSearchDrop) { border-radius:8px!important }
+  #newOrderSection .category-field { margin-bottom:0!important }
+  #newOrderSection #catBtn { border-radius:8px!important }
+  #newOrderSection #svcBtn { border-radius:0 0 8px 8px!important; margin-top:-1px }
+  #newOrderSection :is(#catBtn,#svcBtn) { min-height:57px!important; padding:8px 10px!important; gap:8px }
+  #newOrderSection :is(#catLabel,#svcLabel) { text-align:left; line-height:1.4; font-weight:650!important; font-size:14px!important }
+  #newOrderSection .picker-caption { display:block; color:#475867; font-size:11px; font-weight:750; margin-bottom:3px; letter-spacing:1.1px; text-transform:uppercase; line-height:1.25 }
+  #newOrderSection :is(#catArrow,#svcArrow) { font-size:0; color:#334658; flex:none }
+  #newOrderSection #serviceWrapper { margin:0 0 14px!important }
+  .dashboard-header .dashboard-logo { width:144px; margin-left:-10px; top:3px }
+  .dashboard-header .dashboard-header-actions { gap:6px }
+  .dashboard-header #userAvatarContainer { width:32px!important; height:32px!important }
+  .dashboard-header-actions .material-symbols-outlined { font-size:23px }
+  .welcome-card .balance-label { font-weight:600 }
+  #balanceToggle { width:44px }
+  .dashboard-grid .welcome-card #userBalance { font-size:clamp(24px,7vw,28px)!important; font-weight:750; letter-spacing:-.7px; font-variant-numeric:tabular-nums }
+  .welcome-card .funds { font-weight:700; font-size:13px }
+  #searchService::placeholder { font-size:14px; color:#445363!important }
+  .dashboard-grid #newOrderSection #serviceDetails .service-details-title,.dashboard-grid #newOrderSection #serviceDetails p[style*="letter-spacing:0.12em"] { font-size:11px!important; font-weight:750!important; letter-spacing:1.1px!important; text-transform:uppercase!important; color:#37475b!important; line-height:16px; margin-bottom:6px!important }
+  #serviceDetails .service-metrics>div:not(:nth-child(3n+1)) { padding-left:8px!important; border-left:1px solid #cfdfed }
+  body .bnav { padding:0 4px; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); justify-items:center; height:60px }
+  body .bnav .bnav-item { gap:3px; min-height:46px; justify-content:center; padding:4px 0 }
+  body .bnav .bnav-item .bnav-label { font-size:11px; font-weight:650 }
+  body .bnav .bnav-item .bnav-icon { font-size:21px }
+  body .bnav .bnav-fab { height:54px; width:54px; margin-top:-14px }
+}
+@media (max-width:350px) {
+  #serviceDetails .service-metric p[id] { font-size:12px!important }
+  .welcome-card .balance-label { gap:2px }
+  .welcome-card .balance-label>.material-symbols-outlined { display:none }
+}
