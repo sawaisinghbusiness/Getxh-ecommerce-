@@ -24,14 +24,11 @@
   if (!body || !engine) return;
 
   // Each knot specifies time, position and velocity. The tangent steers the nose.
-  const climb = [
-    [0,1052,324,0,0], [.26,1042,337,0,0],
-    [.66,1116,154,126,-890], [1.16,1138,-450,0,-1500]
-  ];
-  const returnPath = [
-    [1.22,1430,-450,0,1300], [2.07,1484,440,10,975],
-    [2.56,1270,835,-870,402], [3.12,746,893,-695,-182],
-    [3.46,661,766,281,-370], [3.72,780,674,440,-560],
+  const path = [
+    [0,1052,324,0,0], [.38,1085,324,200,0],
+    [1.04,1301,350,380,118], [1.65,1440,542,0,470],
+    [2.22,1250,812,-620,302], [2.96,761,872,-548,-120],
+    [3.27,658,792,0,-330], [3.72,770,674,349,-434],
     [4.34,992,397,330,-412], [4.76,1081,287,0,0],
     [5.13,1052,324,0,0]
   ];
@@ -47,14 +44,14 @@
 
   function draw(t) {
     ctx.clearRect(0,-500,1680,1500);
-    const path = t < 1.2 ? climb : returnPath;
     const [x,y] = at(path,t);
     const [px,py] = at(path,t-.012);
-    const angle = t < .27 || t > 3.73 ? 0 : Math.atan2(y-py,x-px)+.91;
+    const turn = Math.min(1, Math.max(0, t/.44));
+    const angle = t > 3.73 ? 0 : (Math.atan2(y-py,x-px)+.91)*turn*turn*(3-2*turn);
     const size = 1 + .52*Math.max(0,Math.min(1,(t-.32)*2,(3.72-t)*2));
     ctx.save();
     // The lower and upper edges of the diagonal act as the two openings.
-    if (t > 3.35 && t < 4.14) {
+    if (t > 3.27 && t < 4.14) {
       ctx.beginPath();
       ctx.rect(0,674,1680,340);
       ctx.clip();
