@@ -1,5 +1,5 @@
 body #sideMenu{
-  --drawer-icon-border:1px solid #000;
+  --drawer-line:inset 0 0 0 .5px rgb(0 0 0 / 72%);
   width:min(84vw,325px);background:white!important;color:#162333;
   font-family:"Plus Jakarta Sans",sans-serif;border-radius:0 22px 22px 0;overflow:hidden;
 }
@@ -11,11 +11,14 @@ body #sideMenu{
 #menuOverlay.hidden{opacity:0;visibility:hidden;pointer-events:none;transition-delay:0s,200ms}
 body #sideMenu .flex-1>.menu-item{background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;min-height:48px}
 body #sideMenu .flex-1>.menu-item>span{color:#1e3448!important}
-body #sideMenu .flex-1>.menu-item>div:first-child{color:#006cab!important;background:white!important;border:var(--drawer-icon-border);width:32px!important;height:32px!important;border-radius:10px!important}
+body #sideMenu .flex-1>.menu-item>div:first-child{color:#006cab!important;background:white!important;border:0;box-shadow:var(--drawer-line)!important;width:32px!important;height:32px!important;border-radius:10px!important}
 #sideMenu .menu-item svg[stroke]{stroke:currentColor}
 #sideMenu .menu-item svg[fill]:not([fill=none]){fill:currentColor}
 body #sideMenu>.flex-1:nth-child(2)>.menu-item:is([aria-current],:hover,:active,:focus-visible){
-  outline-color:#000!important;border-color:#000!important
+  outline:none!important;box-shadow:var(--drawer-line)!important
+}
+body #sideMenu>.flex-1:nth-child(2)>.menu-item:focus-visible{
+  outline:2px solid #000!important;outline-offset:-2px
 }
 body #sideMenu .flex-1>[onclick*="logout"]>span{color:#af2830!important}
 #sideMenu>div:last-child{border-color:#dbe6ee!important}
