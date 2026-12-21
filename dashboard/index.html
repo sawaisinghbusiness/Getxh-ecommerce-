@@ -2179,6 +2179,18 @@ function fitOrderDropdown(dd) {
   const bottom = Math.min(visibleBottom, fab?.offsetHeight ? fab.getBoundingClientRect().top : innerHeight);
   const below = bottom - box.bottom - 14;
   const above = box.top - (window.visualViewport?.offsetTop || 0) - 14;
+  // Keep Category below its trigger. Move the form only as far as needed.
+  if (dd.id === 'categoryDropdown') {
+    const shift = Math.min(above, dd.offsetHeight - below);
+    if (shift > 0) {
+      const panel = dd.closest('.dashboard-scroll-area');
+      const scroller = panel && getComputedStyle(panel).overflowY === 'auto' ? panel : window;
+      scroller.scrollBy({ top: Math.ceil(shift), behavior: 'instant' });
+    }
+    const available = bottom - dd.parentElement.getBoundingClientRect().bottom - 14;
+    dd.style.maxHeight = Math.max(0, Math.min(260, available)) + 'px';
+    return;
+  }
   const up = below < dd.offsetHeight && above > below;
   dd.classList.toggle('opens-up', up);
   dd.style.maxHeight = Math.max(0, Math.min(dd.offsetHeight, up ? above : below)) + 'px';
