@@ -8,45 +8,25 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#edf8ff">
+<meta name="theme-color" content="#ffffff">
 <title>Notifications · GETXH</title>
 <link rel="stylesheet" href="/assets/getxh.css">
 <link rel="stylesheet" href="/assets/personalise.css?v=paint-1">
-<link rel="stylesheet" href="/assets/portal/alerts.css">
-<link rel="stylesheet" href="/notifications/inbox.css">
-<script src="/assets/gx-notify.js?v=4" data-customer></script>
+<link rel="stylesheet" href="/assets/portal/alerts.css?v=2">
+<link rel="stylesheet" href="/notifications/inbox.css?v=2">
+<script src="/assets/gx-notify.js?v=5" data-customer></script>
 <script src="/assets/portal/inbox.js"></script>
 <script defer src="/assets/back-gesture.js"></script>
 </head>
 <body data-view="notifications">
-<main>
-  <header><a href="/dashboard/" class="gx-back" aria-label="Back to dashboard"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></a><img src="/assets/getxh-logo-nav.webp" alt="GETXH"></header>
-  <div class="inbox-hero">
-    <div><h1>Notifications</h1><p id="summary" aria-live="polite"></p></div>
-    <svg class="inbox-art" viewBox="0 0 152 144" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="metal" x1=".1" y1=".1" x2=".85" y2=".7">
-          <stop stop-color="#9ba8b5"/><stop offset=".28" stop-color="#45505d"/>
-          <stop offset=".65" stop-color="#1b202a"/><stop offset="1" stop-color="#090e18"/>
-        </linearGradient>
-        <linearGradient id="rim" x2=".9" y2=".6">
-          <stop stop-color="#fff"/><stop offset=".3" stop-color="var(--pref-vivid,#62ccff)"/>
-          <stop offset="1" stop-color="var(--accent)"/>
-        </linearGradient>
-      </defs>
-      <circle cx="75" cy="70" r="64" fill="white" opacity=".72"/>
-      <g transform="rotate(14 75 70)">
-        <circle cx="75" cy="31" r="9" stroke="url(#rim)" stroke-width="7"/>
-        <circle cx="75" cy="109" r="13" fill="url(#rim)"/>
-        <path d="M26 98C26 91 40 88 40 67C40 15 110 15 110 67C110 88 124 91 124 98Q124 106 115 106H35Q26 106 26 98" fill="url(#metal)"/>
-        <path d="M51 64Q52 48 66 43" stroke="white" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>
-        <rect x="26" y="95" width="98" height="11" rx="5.5" fill="url(#rim)"/>
-      </g>
-      <g stroke="var(--accent)" stroke-width="4" stroke-linecap="round">
-        <path d="M31 37Q23 45 22 56M20 27Q9 37 8 53M124 48Q131 58 129 71M136 41Q146 56 142 74"/>
-      </g>
-    </svg>
+<header>
+  <div class="inbox-bar">
+    <a href="/dashboard/" class="gx-back" aria-label="Back to dashboard"></a>
+    <h1>Notifications</h1>
+    <span id="summary" aria-live="polite"></span>
   </div>
+</header>
+<main>
   <div class="filters" role="group" aria-label="Filter notifications" hidden>
     <button type="button" data-filter="all" aria-pressed="true">All</button>
     <button type="button" data-filter="wallet" aria-pressed="false">Wallet</button>
@@ -54,7 +34,7 @@
     <button type="button" data-filter="updates" aria-pressed="false">Updates</button>
   </div>
   <div id="noticeState">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l4-9h10l4 9v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 13h5l2 3h4l2-3h5"/></svg>
+    <span class="state-icon" aria-hidden="true"></span>
     <p id="status" role="status">Loading notifications…</p>
     <p id="hint"></p>
     <button type="button" id="retry" hidden>Try again</button>
@@ -91,6 +71,7 @@ let request = 0;
 
 function showState(title, detail = '', canRetry = false) {
   state.hidden = !title;
+  state.classList.toggle('connection-error', canRetry);
   status.textContent = gxLabel(title);
   hint.textContent = gxLabel(detail);
   retry.hidden = !canRetry;
@@ -140,8 +121,7 @@ function category(item) {
 function render() {
   const visible = items.filter(item => filter === 'all' || category(item) === filter);
   const count = items.filter(item => item.unread).length;
-  const newLabel = count === 1 ? 'new notification' : 'new notifications';
-  summary.textContent = count ? count + ' ' + gxLabel(newLabel) : gxLabel('Recent notifications');
+  summary.textContent = count ? count + ' ' + gxLabel('New').toLowerCase() : '';
   filters.hidden = !items.length;
   for (const button of filters.children) button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
   if (failed) showState(items.length ? 'Some updates are unavailable.' : 'Could not load notifications.', 'Check your connection and try again.', true);
@@ -196,7 +176,12 @@ function render() {
       indicator.textContent = gxLabel('New') + ' ·';
       tag.prepend(indicator);
     }
-    tag.append(time);
+    const meta = document.createElement('div');
+    meta.className = 'inbox-meta';
+    const action = card.querySelector('.gxn-cta');
+    if (action) meta.append(action);
+    meta.append(time);
+    card.querySelector('.gxn-body').append(meta);
     row.append(card);
     dayList.append(row);
   }

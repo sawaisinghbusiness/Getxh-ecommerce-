@@ -282,13 +282,18 @@ body .bnav .bnav-label{text-transform:none;letter-spacing:0}
 
 .dashboard-header-actions #notificationBell {
  display:grid; place-items:center; position:relative; width:44px; height:44px;
- background:white; border:1px solid var(--line); border-radius:50%; color:var(--ink);
+ color:var(--ink); border-radius:12px;
 }
-#notificationBell:focus-visible { outline:2px solid var(--sky); outline-offset:3px }
+#notificationBell .bell-icon {
+ width:26px; height:26px; background:currentColor;
+ mask:url('/assets/portal/phosphor/bell-duotone.svg') center/contain no-repeat;
+}
+#notificationBell:hover { background:white; color:var(--sky) }
+#notificationBell:focus-visible { outline:2px solid var(--sky); outline-offset:2px }
 #notificationBell .notification-count:not([hidden]) {
- position:absolute; right:-5px; top:-5px; display:grid; place-items:center;
- height:21px; min-width:21px; padding:0 4px; border-radius:20px; border:2px solid var(--canvas);
- background:#c41136; color:white; font:800 11px/1 "Plus Jakarta Sans",sans-serif;
+ position:absolute; right:0; top:0; display:grid; place-items:center;
+ height:19px; min-width:19px; padding:0 4px; border-radius:12px; box-shadow:0 0 0 2px var(--canvas);
+ background:var(--action); color:var(--pref-text,white); font:800 11px/1 "Plus Jakarta Sans",sans-serif;
 }
 
 /* Keep rupees and paise together. The orders link can move to the next row. */

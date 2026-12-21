@@ -115,7 +115,19 @@
     if (text !== undefined) n.textContent = text;
     return n;
   }
+  // Official Phosphor assets keep the customer UI independent of external requests.
+  const customerIcons = {
+    info:'megaphone-duotone', gift:'gift-duotone', plus:'stack-plus-duotone',
+    minus:'stack-minus-duotone', up:'wallet-duotone', down:'receipt-duotone',
+    alert:'warning-duotone', check:'check-circle-duotone', close:'x-bold', arrow:'arrow-right-bold'
+  };
   function icon(name) {
+    if (customer) {
+      const glyph = node('span', 'gxn-glyph');
+      glyph.setAttribute('aria-hidden', 'true');
+      glyph.style.setProperty('--glyph', 'url(/assets/portal/phosphor/' + customerIcons[name] + '.svg)');
+      return glyph;
+    }
     var holder = document.createElement('span');
     holder.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
     return holder.firstChild;
@@ -153,7 +165,10 @@
     var ic = node('div', 'gxn-icon');
     ic.appendChild(icon(k.icon));
     var body = node('div', 'gxn-body');
-    body.appendChild(node('div', 'gxn-tag', label(o.tag)));
+    var tag = node('div', 'gxn-tag', label(o.tag));
+    // Keep default type labels available to screen readers without repeating the title.
+    if (customer && o.title && (o.tag === k.tag || o.tag === o.title)) tag.classList.add('gxn-sr');
+    body.appendChild(tag);
     var row = node('div', 'gxn-row');
     if (o.title) row.appendChild(node('div', 'gxn-title', o.title));
     if (o.amount !== null) {
@@ -177,7 +192,7 @@
 
     card.appendChild(ic);
     card.appendChild(body);
-    card.appendChild(close);
+    if (!customer || !staticMode) card.appendChild(close);
     if (o.duration > 0 || staticMode) {
       var bar = node('div', 'gxn-bar');
       var fill = document.createElement('i');
