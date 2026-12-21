@@ -77,7 +77,7 @@
     const papers = sides.flatMap(side => Array.from({length:Math.min(158, Math.round(w*.25))}, (_, i) => ({
       side, ribbon:i < 9, tint:foil[i % foil.length], spin:random(-9,9), phase:random(0,6.28),
       lift:random(.32,.88) * h, range:random(.06,.97) * w, drag:random(2.2,4.3),
-      drift:random(7,28), fall:random(.32,.63)*h, size:random(3.2,7.8),
+      drift:random(7,28), gravity:random(1.15,1.65)*h, size:random(3.2,7.8),
       start:delay(side) + random(0,.048)
     })));
     let frame, start;
@@ -116,12 +116,12 @@
       for (const p of papers) {
         const t = elapsed - p.start;
         if (t < 0) continue;
-        // Air drag rapidly slows the burst. Paper then tumbles at terminal speed.
+        // Drag slows the launch. Gravity accelerates each tumbling piece toward terminal velocity.
         const travel = 1 - Math.exp(-p.drag*t);
         const sway = Math.sin(p.phase + 5*t) * p.drift * travel;
         const x = (p.side < 0 ? 12 : w-12) - p.side*(length*Math.sin(angle) + p.range*travel) + sway;
-        const y = h+4 - length*Math.cos(angle) - p.lift*(1-Math.exp(-6*t))
-          + p.fall*(t-travel/p.drag) + sway*.46;
+        const y = h+4 - length*Math.cos(angle) - p.lift*(1-Math.exp(-5.2*t))
+          + p.gravity*.65*(t - .65*(1-Math.exp(-t/.65))) + sway*.32;
         if (y > h+46) continue;
         alive = true;
         const roll = p.phase+p.spin*t;
@@ -143,7 +143,7 @@
         }
         ctx.restore();
       }
-      if (elapsed > 4.2 || (!alive && elapsed > .5)) return cleanup();
+      if (!alive && elapsed > .5) return cleanup();
       frame = requestAnimationFrame(draw);
     }
     window.addEventListener('pagehide', cleanup, { once:true });
