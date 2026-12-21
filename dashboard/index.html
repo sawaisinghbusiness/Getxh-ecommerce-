@@ -908,8 +908,8 @@ document.getElementById('balanceToggle').addEventListener('click', function () {
 
       <div class="networks" id="networks" role="group" aria-label="Filter categories by platform"></div>
       <!-- CATEGORY -->
-      <div style="margin-bottom:15px;">
-        <p style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#94a3b8;margin-bottom:10px;white-space:nowrap;display:block;">Category</p>
+      <div class="category-field" style="margin-bottom:15px;">
+        <p class="picker-heading" style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#94a3b8;margin-bottom:10px;white-space:nowrap;display:block;">Category</p>
         <div class="relative" id="categoryWrapper">
           <button type="button" id="catBtn" onclick="toggleCategoryDropdown()"
             style="width:100%;height:42px;display:flex;align-items:center;justify-content:space-between;background:#152234;border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:0 14px;font-size:14px;text-align:left;cursor:pointer;transition:all 0.2s;box-sizing:border-box;">
@@ -919,11 +919,11 @@ document.getElementById('balanceToggle').addEventListener('click', function () {
               <div id="catIconWelcome" style="display:none;width:22px;height:22px;border-radius:4px;background:linear-gradient(135deg,#f97316,#ec4899);flex-shrink:0;align-items:center;justify-content:center;">
                 <span class="material-symbols-outlined" style="font-size:14px;color:#fff;line-height:22px;text-align:center;display:block;">redeem</span>
               </div>
-              <span id="catLabel" class="text-gray-400 font-semibold" style="font-size:14px;">
+              <span class="picker-copy"><span class="picker-caption">Category</span><span id="catLabel" class="text-gray-400 font-semibold" style="font-size:14px;">
                 — Select a category —
-              </span>
+              </span></span>
             </div>
-            <span id="catArrow" class="text-gray-500 transition-transform duration-300">▼</span>
+            <span aria-hidden="true" id="catArrow" class="text-gray-500 transition-transform duration-300">▼</span>
           </button>
           <div id="categoryDropdown"
             class="hidden absolute left-0 right-0 top-full mt-1 bg-[#0e1629]
@@ -936,7 +936,7 @@ document.getElementById('balanceToggle').addEventListener('click', function () {
 
       <!-- SERVICE -->
       <div class="mb-3" id="serviceWrapper" style="display:none">
-        <p style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#94a3b8;margin-bottom:10px;white-space:nowrap;display:block;">Service</p>
+        <p class="picker-heading" style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#94a3b8;margin-bottom:10px;white-space:nowrap;display:block;">Service</p>
         <div class="relative" id="serviceDropdownWrapper">
           <button type="button" id="svcBtn" onclick="toggleServiceDropdown()"
             style="width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;background:#152234;border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:4px 12px;font-size:14px;text-align:left;cursor:pointer;transition:all 0.2s;box-sizing:border-box;">
@@ -944,11 +944,11 @@ document.getElementById('balanceToggle').addEventListener('click', function () {
               <span id="svcNumBadge" data-id=""
                 class="hidden flex-shrink-0"
                 style="width:40px;height:40px;min-width:40px;min-height:40px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);display:none;align-items:center;justify-content:center;box-sizing:border-box;pointer-events:none;"></span>
-              <span id="svcLabel" class="text-gray-400 font-semibold truncate" style="font-size:14px;">
+              <span class="picker-copy"><span class="picker-caption">Service</span><span id="svcLabel" class="text-gray-400 font-semibold truncate" style="font-size:14px;">
                 — Select a service —
-              </span>
+              </span></span>
             </div>
-            <span id="svcArrow" class="text-gray-500 transition-transform duration-300 flex-shrink-0">▼</span>
+            <span aria-hidden="true" id="svcArrow" class="text-gray-500 transition-transform duration-300 flex-shrink-0">▼</span>
           </button>
           <div id="serviceDropdown"
             class="hidden absolute left-0 right-0 top-full mt-1 bg-[#0e1629]
@@ -4403,7 +4403,7 @@ main { padding:20px 12px 110px !important; }
 }
 </style>
 <link rel="stylesheet" href="/dashboard/order-motion.css">
-<link rel="stylesheet" href="/dashboard/dashboard.css?v=wallet-6">
+<link rel="stylesheet" href="/dashboard/dashboard.css?v=compact-1">
 <link rel="stylesheet" href="/dashboard/receipt.css">
 <script src="/dashboard/receipt.js"></script>
 <script src="/dashboard/wallet-motion.js"></script>
