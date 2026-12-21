@@ -38,17 +38,18 @@ html,body{background:var(--canvas)!important}
 .welcome-card .balance-label{font-weight:550;gap:4px}
 #balanceToggle{width:38px;justify-content:center}
 
-.welcome-card #userBalance{position:relative;font-size:clamp(25px,8vw,36px)!important;letter-spacing:-1px;line-height:1.25;overflow-wrap:anywhere;min-height:50px;font-weight:800;max-width:100%;transition:color .22s}
+.welcome-card #userBalance{position:relative;font-size:clamp(25px,8vw,36px)!important;letter-spacing:-1px;line-height:1.25;overflow-wrap:anywhere;min-height:44px;font-weight:800;max-width:100%;transition:color .22s}
 /* Three fixed circles stay on one line even while the balance counter updates. */
-.welcome-card #userBalance:after{
- content:"";position:absolute;left:0;top:50%;width:54px;height:16px;
- background:radial-gradient(circle,#fff 5px,transparent 5.6px) 0 50% / 18px 16px repeat-x;
- opacity:0;transform:translateY(0);transition:opacity .2s,transform .24s
+.balance-caption{position:relative;white-space:nowrap}
+.balance-caption:after{
+ content:"";position:absolute;left:50%;top:calc(100% + 17px);width:69px;height:16px;pointer-events:none;
+ background:radial-gradient(circle,#fff 6.6px,transparent 7.2px) 0 50% / 23px 16px repeat-x;
+ opacity:0;transform:translate(-50%,0);transition:opacity .2s,transform .24s
 }
 .masked #userBalance{user-select:none;-webkit-text-fill-color:transparent}
 .masked #userBalance .gx-skeleton{visibility:hidden}
 .masked #userBalance{color:transparent!important}
-.masked #userBalance:after{opacity:1;transform:translateY(-50%)}
+.masked .balance-caption:after{opacity:1;transform:translate(-50%,-50%)}
 .welcome-card .funds{grid-area:1/2;justify-self:end;background:var(--action);padding:0 12px;border-radius:26px}
 .welcome-card .order-count{grid-area:2/2;justify-self:stretch;width:auto;justify-content:flex-end}
 .orders-pill{
@@ -61,7 +62,7 @@ html,body{background:var(--canvas)!important}
 .order-count:is(:hover,:focus-visible) .orders-pill{border-color:#a5dcff}
 .welcome-card .orders-pill .gx-skeleton{min-width:16px}
 @media(max-width:365px){.welcome-card{padding-inline:10px}.welcome-card .balance-label{font-size:12px}.welcome-card .funds{padding:0 8px}}
-@media(prefers-reduced-motion:reduce){.welcome-card #userBalance,.welcome-card #userBalance:after{transition:none}}
+@media(prefers-reduced-motion:reduce){.welcome-card #userBalance,.balance-caption:after{transition:none}}
 .welcome-card .gx-skeleton{display:inline-block;min-width:50px}
 .dashboard-grid #newOrderSection{
  --o-card:white;--o-inner:#f8f7f5;--o-border:var(--line);--o-accent:var(--sky);--o-text:var(--ink);--o-muted:var(--muted);--o-ph:#5e6368;
@@ -120,7 +121,7 @@ body .bnav .bnav-label{text-transform:none;letter-spacing:0}
  .dashboard-grid{grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;gap:20px 28px}
  #newOrderSection{grid-area:1/2/5/3}
  .latest{grid-column:1}
- .welcome-card{padding:24px}
+ .welcome-card{padding:16px clamp(12px,calc(10vw - 92px),24px);align-self:start}
  .welcome-card .funds{top:24px;right:24px}
 }
 .dashboard-grid #orderTrackingCard,.dashboard-grid #successModal,.dashboard-grid #insufficientModal{color:white}
