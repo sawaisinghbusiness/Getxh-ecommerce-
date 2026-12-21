@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <script>if("serviceWorker"in navigator){navigator.serviceWorker.getRegistrations().then(r=>{r.forEach(reg=>reg.unregister())});}</script>
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
 <link rel="stylesheet" href="/assets/getxh.css">
 <link rel="stylesheet" href="/assets/reading.css">
@@ -25,98 +25,15 @@
 
   <div class="gx-status" role="status">
 
-    <div class="icon-wrap icon-pending" id="iconWrap" aria-hidden="true">⏳</div>
     <p class="title" id="titleEl">Payment status</p>
-    <p class="subtitle" id="subtitleEl">Check your wallet balance before starting another payment.</p>
+    <p class="subtitle" id="subtitleEl">If you already paid, don’t pay again. Verify with the UTR from your payment app.</p>
 
-    <div class="payment-id-box" id="pidBox">Fetching payment ID...</div>
 
-    <p class="status-label" id="statusLabel">
-      <span class="spinner"></span> Checking status...
-    </p>
 
-    <a class="gx-btn" href="/dashboard" id="dashBtn">Go to Dashboard</a>
+
+    <a class="gx-btn" href="/wallet/?utr=1" id="dashBtn">Verify with UTR</a>
   </div>
 
-<script>
-  const BACKEND   = "https://backend-for-payment-system-getxh-f7fw.onrender.com";
 
-  // Get payment_id — from URL query param (Zerotize appends it) or localStorage
-  const urlParams  = new URLSearchParams(window.location.search);
-  const payment_id = urlParams.get("payment_id") || urlParams.get("id") || urlParams.get("order_id") || localStorage.getItem("gxpay_pending_id");
-
-  document.getElementById("pidBox").textContent = payment_id ? `Payment ID: ${payment_id}` : "Payment ID not found";
-
-  if (!payment_id) {
-    document.getElementById("statusLabel").textContent = "Could not find payment ID.";
-  } else {
-    startPolling(payment_id);
-  }
-
-  function startPolling(pid) {
-    let attempts = 0;
-    const MAX    = 24; // 24 × 5s = 2 min max
-
-    const interval = setInterval(async () => {
-      attempts++;
-      try {
-        const res  = await fetch(`${BACKEND}/verify-payment`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ payment_id: pid })
-        });
-        const data = await res.json();
-        const status = (data.status || "pending").toLowerCase();
-
-        if (status === "success") {
-          clearInterval(interval);
-          localStorage.removeItem("gxpay_pending_id");
-          localStorage.removeItem("gxpay_pending_email");
-          showSuccess();
-        } else if (status === "failed") {
-          clearInterval(interval);
-          showFailed();
-        } else if (attempts >= MAX) {
-          clearInterval(interval);
-          showTimeout();
-        }
-      } catch (e) {
-        if (attempts >= MAX) {
-          clearInterval(interval);
-          showTimeout();
-        }
-      }
-    }, 5000);
-  }
-
-  function showSuccess() {
-    document.getElementById("iconWrap").className   = "icon-wrap icon-success";
-    document.getElementById("iconWrap").textContent = "✅";
-    document.getElementById("titleEl").textContent  = "Payment Successful!";
-    document.getElementById("subtitleEl").textContent = "Your wallet has been credited. Redirecting to dashboard...";
-    document.getElementById("statusLabel").innerHTML = '<span style="color:#22c55e;font-weight:700;">✓ Verified</span>';
-    const btn = document.getElementById("dashBtn");
-    btn.className = "btn btn-primary";
-    btn.textContent = "Go to Dashboard";
-    setTimeout(() => window.location.replace("/dashboard"), 3000);
-  }
-
-  function showFailed() {
-    document.getElementById("iconWrap").className   = "icon-wrap icon-failed";
-    document.getElementById("iconWrap").textContent = "❌";
-    document.getElementById("titleEl").textContent  = "Payment Failed";
-    document.getElementById("subtitleEl").textContent = "Your payment could not be verified. Please try again or contact support.";
-    document.getElementById("statusLabel").innerHTML = '<span style="color:#ef4444;font-weight:700;">Payment failed</span>';
-    const btn = document.getElementById("dashBtn");
-    btn.className = "btn btn-primary";
-    btn.textContent = "Try Again";
-    btn.href = "/wallet";
-  }
-
-  function showTimeout() {
-    document.getElementById("subtitleEl").textContent = "Verification is taking longer than expected. Your balance will be updated once confirmed.";
-    document.getElementById("statusLabel").innerHTML = '<span style="color:var(--gx-action);font-weight:700;">⏳ Still processing...</span>';
-  }
-</script>
 </body>
 </html>

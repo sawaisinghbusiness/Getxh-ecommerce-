@@ -16,7 +16,7 @@
 
 
 
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(r=>{r.forEach(reg=>reg.unregister())})}</script>
+
 <link rel="stylesheet" href="/assets/home-login.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
 <link rel="stylesheet" href="/assets/getxh.css">
@@ -124,11 +124,10 @@
 
 </main>
 <script>
-const params = new URLSearchParams(window.location.search);
-const email  = String(params.get("email") || sessionStorage.getItem("gx_reset_email") || "").trim().toLowerCase();
-const otp    = String(params.get("otp") || sessionStorage.getItem("gx_reset_otp") || "").trim();
+const email  = String(sessionStorage.getItem("gx_reset_email") || "").trim().toLowerCase();
+const proof = sessionStorage.getItem("gx_reset_proof") || "";
 
-if (!email || !otp) {
+if (!email || !proof) {
   window.location.href = "/forgot-password";
 }
 
@@ -265,13 +264,12 @@ async function resetPassword() {
   try {
     // 1. Try Backend API Reset Endpoint with email, otp, newPassword, confirmPassword
     const cleanEmail = String(email || "").trim().toLowerCase();
-    const cleanOtp = String(otp || "").trim();
     const res = await fetch("https://backend-for-email-verification-code-vwip.onrender.com/api/reset-password", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         email: cleanEmail,
-        otp: cleanOtp,
+        proof,
         newPassword: pwd,
         confirmPassword: conf
       })
@@ -281,7 +279,7 @@ async function resetPassword() {
 
     if (res.ok && (data.success || data.status === "success" || data.status === "ok" || (data.message && data.message.toLowerCase().includes("success")))) {
       showInfo("✓ Password updated successfully! Redirecting to sign in…");
-      try { sessionStorage.removeItem("gx_reset_otp"); } catch(e){}
+      try { sessionStorage.removeItem("gx_reset_proof"); } catch(e){}
       setTimeout(() => {
         window.location.href = "/";
       }, 1500);

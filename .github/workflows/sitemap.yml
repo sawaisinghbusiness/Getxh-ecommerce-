@@ -33,6 +33,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: npm ci --ignore-scripts
       - run: node scripts/sync-services-catalog.js
       - run: node scripts/generate-sitemap.js
       - name: Commit sitemap changes
@@ -47,11 +48,19 @@ jobs:
       - name: Name this upload
         id: pages_name
         run: echo "name=github-pages-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+      - name: Stage public pages and assets
+        run: |
+          mkdir -p _site
+          git ls-files -z -- '*.html' '*.css' '*.js' '*.svg' '*.png' '*.ico' '*.webp' '*.jpg' '*.jpeg' '*.avif' '*.ttf' '*.woff2' 'CNAME' 'robots.txt' 'sitemap.xml' 'manifest.json' |
+            tar --null --exclude='./scripts' --exclude='scripts/*' --exclude='.agents/*' --exclude='.github/*' --exclude='.vscode/*' --exclude='docs/*' -T - -cf - |
+            tar -C _site -xf -
+          cp assets/vendor/DOMPurify-LICENSE* _site/assets/vendor/
+          cp assets/portal/LICENSES.txt _site/assets/portal/
       - name: Upload generated site
         uses: actions/upload-pages-artifact@v3
         with:
           name: ${{ steps.pages_name.outputs.name }}
-          path: .
+          path: _site
   deploy:
     needs: generate
     runs-on: ubuntu-latest

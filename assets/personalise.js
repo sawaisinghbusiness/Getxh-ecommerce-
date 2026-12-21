@@ -12,7 +12,7 @@ for (const footer of document.querySelectorAll('#sideMenu > div:last-child, asid
 }
 const settings = document.querySelectorAll('.gx-pref-row[data-preference]');
 const defaults = { language: 'en', colour: 0 };
-let currentUid, dialog, saved, draft, editing;
+let currentUid, dialog, saved, draft, editing, completeSetup;
 const t = (english, hindi) => draft.language === 'hi' ? hindi : english;
 
 function apply(value, persist = true) {
@@ -58,7 +58,7 @@ function panel(content, step) {
     document.body.append(dialog);
     dialog.addEventListener('cancel', event => {
       event.preventDefault();
-      if (dialog.dataset.step !== 'country' && !dialog.hasAttribute('aria-busy')) close();
+      if (editing && !dialog.hasAttribute('aria-busy')) close();
     });
   }
   dialog.dataset.step = step;
@@ -206,14 +206,28 @@ async function finish() {
     proceed.className = 'gx-confirm';
     proceed.disabled = false;
     proceed.textContent = t('Continue','आगे बढ़ें');
-    proceed.onclick = () => { apply(value, false); close(); };
+    proceed.onclick = () => { apply(value, false); close(); finishSetup(); };
     active.append(proceed);
     active.removeAttribute('aria-busy');
     return;
   }
   const completed = uid === currentUid && active === dialog;
-  if (completed) { apply(value); close(); }
-  celebrate?.(completed);
+  if (completed) {
+    apply(value);
+    close();
+    if (completeSetup) {
+      document.documentElement.removeAttribute('data-setup-pending');
+      document.documentElement.setAttribute('data-celebrating','');
+      try { await celebrate?.(true); } finally { finishSetup(); }
+    } else celebrate?.(true);
+  } else celebrate?.(false);
+}
+
+function finishSetup() {
+  document.documentElement.removeAttribute('data-celebrating');
+  const resolve = completeSetup;
+  completeSetup = null;
+  resolve?.();
 }
 
 async function start(uid, onboarding) {
@@ -226,14 +240,18 @@ async function start(uid, onboarding) {
   apply(valid ? stored : defaults, Boolean(valid));
   if (!onboarding) return;
   draft = { ...saved };
-  const next = () => { if (!valid) language(); };
-  const key = 'gx_country_pending:' + uid;
-  const profile = onboarding.profile;
-  if (gxCountries.valid(profile?.countryCode)) localStorage.removeItem(key);
-  else if (profile?.countryPending === true || localStorage.getItem(key) === '1') {
-    return country(uid, onboarding.saveCountry, next);
-  }
-  next();
+  return new Promise(resolve => {
+    completeSetup = resolve;
+    const next = () => { if (!valid) language(); else finishSetup(); };
+    const key = 'gx_country_pending:' + uid;
+    const profile = onboarding.profile;
+    if (gxCountries.valid(profile?.countryCode)) localStorage.removeItem(key);
+    else if (profile?.countryPending === true || localStorage.getItem(key) === '1') {
+      country(uid, onboarding.saveCountry, next);
+      return;
+    }
+    next();
+  });
 }
 
 window.gxPersonalise = { start };

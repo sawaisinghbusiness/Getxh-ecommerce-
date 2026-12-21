@@ -1,3 +1,4 @@
+const sanitizeHtml = require('sanitize-html');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const escapeHtml = value => String(value || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -59,7 +60,11 @@ async function renderPosts(posts, root) {
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
 `;
     html = html.replace('</head>', head + '</head>');
-    const content = `${image ? `<div class="cover-wrap"><img class="cover-img" src="${escapeHtml(image)}" alt="${escapeHtml(post.coverAlt || post.title)}"></div>` : ''}\n<h1 class="post-title">${escapeHtml(post.title)}</h1>\n<div class="post-body">${updateLinks(renderBody(post.body))}</div>`;
+    const content = `${image ? `<div class="cover-wrap"><img class="cover-img" src="${escapeHtml(image)}" alt="${escapeHtml(post.coverAlt || post.title)}"></div>` : ''}\n<h1 class="post-title">${escapeHtml(post.title)}</h1>\n<div class="post-body">${sanitizeHtml(updateLinks(renderBody(post.body)), {
+      allowedTags: sanitizeHtml.defaults.allowedTags.concat(['img', 'figure', 'figcaption', 'details', 'summary']),
+      allowedAttributes: { a: ['href', 'title'], img: ['src', 'alt', 'width', 'height', 'loading'], figure: ['class'] },
+      allowedSchemes: ['https', 'http', 'mailto'], allowProtocolRelative: false
+    })}</div>`;
     html = html.replace(/(<article[^>]*id="articleContent"[^>]*>)[\s\S]*?<\/article>/, '$1\n' + content.replace(/\$/g,'$$$$') + '\n</article>');
     pages.push({id:post.slug,html,image});
   }

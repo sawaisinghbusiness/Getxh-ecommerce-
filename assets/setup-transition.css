@@ -1,0 +1,12 @@
+#gxSetupLoading, .gx-google-transition {
+  color:#142538; background:#f4f0eb; font:700 15px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;
+}
+#gxSetupLoading { position:fixed; inset:0; display:grid; place-content:center; text-align:center; }
+.gx-google-transition { border:0; inset:0; margin:0; max-width:none; max-height:none; width:100%; height:100%; padding:0; }
+.gx-google-transition[open] { display:grid; place-content:center; text-align:center; }
+#gxSetupLoading span, .gx-google-transition span {
+  display:block; width:28px; height:28px; margin:0 auto 12px; border-radius:50%;
+  border:3px solid #d2e1ee; border-top-color:#006caf; animation:gxSetupSpin .85s linear infinite;
+}
+@keyframes gxSetupSpin { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce) { #gxSetupLoading span, .gx-google-transition span { animation:none; } }

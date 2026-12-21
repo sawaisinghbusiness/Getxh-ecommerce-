@@ -179,6 +179,7 @@
     clearMessages();
     try {
       const result = await signInWithPopup(auth, googleProvider);
+      window.gxGoogleTransition?.(true);
       const user = result.user;
       const email = normalizeEmail(user.email);
       const username = user.displayName || (email ? email.split("@")[0] : "User");
@@ -187,6 +188,7 @@
       try {
         const uSnap = await getDoc(doc(db, "users", user.uid));
         if (uSnap.exists() && uSnap.data().disabled === true) {
+          window.gxGoogleTransition?.(false);
           await signOut(auth);
           sessionStorage.removeItem("getxh_user_logged_in");
           localStorage.removeItem("getxh_user_logged_in");
@@ -201,16 +203,16 @@
       saveSession(user, email);
 
       // Save user to MongoDB in background
-      fetch("https://backend-for-email-verification-code-vwip.onrender.com/save-user", {
+      user.getIdToken().then(token => fetch("https://backend-for-email-verification-code-vwip.onrender.com/save-user", {
         method: "POST", keepalive: true,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
         body: JSON.stringify({
           uid: user.uid,
           email: email,
           mobile: "",
           username: username
         })
-      }).catch(() => {});
+      })).catch(() => {});
 
       // Save user to Firestore with await so it is not cancelled on redirect
       try {
@@ -275,17 +277,6 @@
         await Promise.allSettled(writes);
         await window.gxAttachPersonalInvite(auth.currentUser);
 
-        // Instant Telegram alert to admin for a brand-new Google signup
-        if (isNewUser) {
-          try {
-            window.__gxAlertP = fetch("https://backend-for-email-verification-code-vwip.onrender.com/api/telegram-alert", {
-              method: "POST",
-              keepalive: true,
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ type: "user", data: { email: email, name: username, phone: "" } })
-            }).catch(() => {});
-          } catch (_) {}
-        }
 
         // Welcome bonus is granted server-side after the referral is verified
         try {
@@ -309,9 +300,9 @@
         console.warn("Firestore Google Sign-In sync warning:", e);
       }
 
-      await Promise.race([window.__gxAlertP || Promise.resolve(), new Promise(r => setTimeout(r, 2500))]);
       window.location.replace("/dashboard");
     } catch (err) {
+      window.gxGoogleTransition?.(false);
       console.error("Google sign in error:", err);
       if (err.code !== "auth/popup-closed-by-user" && err.code !== "auth/cancelled-popup-request") {
         showError("Google Sign-In failed. Please try again.");
@@ -529,28 +520,12 @@
       localStorage.setItem("getxh_current_user",     email);
 
       /* Save to MongoDB in background */
-      fetch("https://backend-for-email-verification-code-vwip.onrender.com/save-user", {
+      cred.user.getIdToken().then(token => fetch("https://backend-for-email-verification-code-vwip.onrender.com/save-user", {
         method: "POST", keepalive: true,
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
         body: JSON.stringify({ uid: cred.user.uid, email, mobile: document.getElementById("mobile").value.trim(), username })
-      }).catch(() => {});
+      })).catch(() => {});
 
-      /* Instant Telegram Alert to Admin */
-      try {
-        window.__gxAlertP = fetch("https://backend-for-email-verification-code-vwip.onrender.com/api/telegram-alert", {
-          method: "POST",
-          keepalive: true,
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            type: "user",
-            data: {
-              email: email,
-              name: username,
-              phone: document.getElementById("mobile").value.trim()
-            }
-          })
-        }).catch(() => {});
-      } catch (_) {}
 
       /* Firestore + profile update */
       updateProfile(cred.user, { displayName: username }).catch(() => {});
@@ -634,7 +609,6 @@
       }
 
       /* ── 2e: redirect ── */
-      await Promise.race([window.__gxAlertP || Promise.resolve(), new Promise(r => setTimeout(r, 2500))]);
       window.location.replace("/dashboard");
 
     } catch (err) {
@@ -657,7 +631,7 @@
   };
 
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(r=>{r.forEach(reg=>reg.unregister())})}</script>
+
 <script src="/assets/referral-invite.js"></script>
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"/>
@@ -669,7 +643,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
 <link rel="stylesheet" href="/assets/getxh.css">
 <link rel="stylesheet" href="/assets/access.css">
-<script defer src="/assets/google-motion.js"></script>
+<link rel="stylesheet" href="/assets/setup-transition.css">
+<script defer src="/assets/google-motion.js?v=2"></script>
 </head>
 
 <body data-view="access">

@@ -4068,7 +4068,7 @@
       var inp = document.getElementById('modalTelegramChatId');
       if (!note) return;
       try {
-        var res = await fetch(BACKEND_URL + '/api/telegram-status');
+        var res = await fetch(BACKEND_URL + '/api/telegram-status', { headers: await window.getAdminHeaders() });
         var data = await res.json();
         if (data.configured && data.chatId) {
           if (inp && !inp.value) inp.value = data.chatId;
@@ -4094,7 +4094,7 @@
       try {
         var res = await fetch(BACKEND_URL + '/api/telegram-set-chat', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { ...(await window.getAdminHeaders()), 'Content-Type': 'application/json' },
           body: JSON.stringify({ chatId: val })
         });
         var data = await res.json();
@@ -4117,7 +4117,7 @@
       btn.disabled = true;
       btn.textContent = 'Connecting…';
       try {
-        var res = await fetch(BACKEND_URL + '/api/telegram-auto-connect');
+        var res = await fetch(BACKEND_URL + '/api/telegram-auto-connect', { headers: await window.getAdminHeaders() });
         var data = await res.json();
         if (data.success && data.chatId) {
           document.getElementById('modalTelegramChatId').value = data.chatId;
@@ -4164,7 +4164,7 @@
         }
         var res = await fetch(BACKEND_URL + '/api/telegram-alert', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { ...(await window.getAdminHeaders()), 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
         var data = await res.json();
@@ -5313,7 +5313,7 @@
         // Backend validates the password hash server-side and sends OTP only if correct.
         const res = await fetch(BACKEND_URL + '/send-otp', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { ...(await window.getAdminHeaders()), 'Content-Type': 'application/json' },
           body: JSON.stringify({ email: ADMIN_EMAIL, adminPassword: typed })
         });
         const data = await res.json();
@@ -5372,8 +5372,8 @@
       try {
         const res = await fetch(BACKEND_URL + '/verify-otp', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: ADMIN_EMAIL, otp })
+          headers: { ...(await window.getAdminHeaders()), 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: ADMIN_EMAIL, otp, type: "admin" })
         });
         const data = await res.json();
         if (res.ok || data.success) {
@@ -5420,8 +5420,8 @@
       try {
         const res = await fetch(BACKEND_URL + '/send-otp', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: ADMIN_EMAIL })
+          headers: { ...(await window.getAdminHeaders()), 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: ADMIN_EMAIL, type: "admin" })
         });
         const data = await res.json();
         if (res.ok || data.success) {
