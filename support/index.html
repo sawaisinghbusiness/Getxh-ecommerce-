@@ -1198,7 +1198,7 @@ function renderTicketList(tickets) {
   const list = document.getElementById('ticketList');
   list.replaceChildren();
   if (!tickets.length) {
-    list.innerHTML = '<p>No tickets yet. Choose New ticket to get help.</p>';
+    list.innerHTML = '<p>' + gxLabel('No tickets yet. Choose New ticket to get help.') + '</p>';
   }
   tickets.forEach(ticket => {
     const row = document.createElement('button');
@@ -1561,6 +1561,7 @@ onAuthStateChanged(auth, user => {
     return;
   }
 
+  window.gxPersonalise?.start(user.uid);
   currentUser = user;
   window.orderBadge?.bind(user.uid);
 
@@ -1718,5 +1719,9 @@ body { background-image: none !important; }
 <link rel="stylesheet" href="/assets/portal/session.css">
 <script src="/assets/portal/tab-sound.js"></script>
 <script src="/assets/portal/order-badge.js"></script>
+<script src="/assets/local-profile.js"></script>
+<link rel="stylesheet" href="/assets/personalise.css">
+<script src="/assets/hindi.js"></script>
+<script src="/assets/personalise.js"></script>
 </body>
 </html>

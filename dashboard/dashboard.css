@@ -1,11 +1,4 @@
-.networks { display:flex; gap:10px; overflow-x:auto; padding:4px; margin:0 -4px 10px; }
-.networks button {
-  display:grid; place-items:center; flex:0 0 44px; height:44px; border-radius:13px;
-  background:#fff; border:2px solid transparent;
-}
-.networks img { width:26px; height:26px; object-fit:contain; }
-.networks button[aria-pressed=true] { outline:2px solid #64c6ff; outline-offset:2px; }
-.networks button:focus-visible, #placeOrderBtn:focus-visible { outline:2px solid #84d5ff; outline-offset:2px; }
+#placeOrderBtn:focus-visible { outline:2px solid #84d5ff; outline-offset:2px; }
 #newOrderSection img[src*="/assets/portal/"] { object-fit:contain; flex:none; }
 #newOrderSection #placeOrderBtn { box-shadow:none!important; background:var(--action)!important; color:white!important; padding:6px 10px; flex-wrap:wrap; height:auto; min-height:56px; }
 #placeOrderBtn > div { flex-wrap:wrap; }
@@ -75,8 +68,6 @@ html,body{background:var(--canvas)!important}
 .dashboard-grid #newOrderSection :is(#tabNewOrder,#tabMassOrder).tab-new-order-badge{color:var(--sky)!important;border-bottom:3px solid #0488d5!important}
 #newOrderSection :is(#tabNewOrder,#tabMassOrder) span{font-size:19px}
 #newOrderSection #searchService{border:none!important;height:48px!important}
-.networks button{background:#f4f7fa;border:1px solid #dae1e9}
-.networks button[aria-pressed=true]{outline-color:var(--sky)}
 #newOrderSection :is(#catBtn,#svcBtn,#linkInput,#quantityInput,#customCommentsInput,#moText,#dripRuns,#dripInterval,#dripTotalQty){background:white!important;border:1px solid var(--line)!important;color:var(--ink)!important;min-height:48px!important;border-radius:12px!important}
 #newOrderSection :is(#catLabel,#svcLabel,#dDeliveryTime,#dDetailsList,#massOrderWrap p,.service-details-title,.text-gray-200,.text-white){color:var(--ink)!important}
 #newOrderSection :is(#catLabel,#svcLabel){font-size:14px!important}
@@ -115,11 +106,10 @@ body .bnav .bnav-label{text-transform:none;letter-spacing:0}
  .welcome-card .funds{padding:0 10px;right:10px}
  .funds span{display:none}
  .dashboard-grid #newOrderSection{padding:12px!important}
- .networks{gap:7px}
 }
 @media(min-width:1024px){
  .dashboard-grid{grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;gap:20px 28px}
- #newOrderSection{grid-area:1/2/5/3}
+ .order-column{grid-area:1/2/5/3}
  .latest{grid-column:1}
  .welcome-card{padding:16px clamp(12px,calc(10vw - 92px),24px);align-self:start}
  .welcome-card .funds{top:24px;right:24px}
@@ -127,13 +117,10 @@ body .bnav .bnav-label{text-transform:none;letter-spacing:0}
 .dashboard-grid #orderTrackingCard,.dashboard-grid #successModal,.dashboard-grid #insufficientModal{color:white}
 .dashboard-grid #orderTrackingCard{width:100%;margin-top:0}
 .dashboard-grid #newOrderSection :is(#globalSearchDrop,#categoryDropdown,#serviceDropdown){box-shadow:none!important;border:1px solid #bbc7d3!important}
-#newOrderSection .networks button:focus-visible{outline-style:dashed!important}
-#newOrderSection .networks button[aria-pressed=true]{background:#e7f5ff}
 #newOrderSection .cat-item span[style]{color:var(--muted)!important}
 #newOrderSection :is(.cat-item,.svc-item,.search-result-item){min-height:44px;overflow-wrap:anywhere}
 #newOrderSection #singleOrderWrap>.relative>.material-symbols-outlined{color:var(--muted)!important}
 #newOrderSection .service-details-title{color:var(--ink)!important}
-#newOrderSection .networks:empty{display:none}
 #newOrderSection #placeOrderBtn:focus-visible{outline-offset:3px}
 
 .dashboard-grid #newOrderSection :is(.cat-item,.svc-item,.search-result-item,.svc-num-badge),
@@ -214,10 +201,6 @@ body .bnav .bnav-label{text-transform:none;letter-spacing:0}
   #newOrderSection #searchService { height:44px!important; border-radius:8px!important; padding-left:46px!important; background:#f3f6f9!important; font-size:16px!important }
   #singleOrderWrap>.relative { margin-bottom:8px }
   #newOrderSection #singleOrderWrap>.relative>.material-symbols-outlined { left:13px; font-size:22px!important }
-  #newOrderSection .networks { margin:0 -4px 8px; gap:8px }
-  #newOrderSection .networks button { border-radius:8px; flex:1 0 44px; background:#fff; border:1px solid #dce2e9 }
-  #newOrderSection .networks button[aria-pressed=true] { background:#edf7ff; border-color:#0076c9; outline-offset:-2px }
-  #newOrderSection .networks img { width:24px; height:24px }
   #newOrderSection :is(#catBtn,#svcBtn,#linkInput,#quantityInput) { min-height:44px!important; border-radius:8px!important; padding:6px 10px!important; border-color:#ccd4dc!important }
   #newOrderSection #catIconWelcome,#newOrderSection #svcNumBadge { width:26px!important; height:26px!important; min-height:22px!important; min-width:26px!important; align-items:center; justify-content:center }
   #newOrderSection #catIconWelcome .material-symbols-outlined { font-size:16px!important; line-height:22px!important }
@@ -260,4 +243,39 @@ body .bnav .bnav-label{text-transform:none;letter-spacing:0}
   #serviceDetails .service-metric p[id] { font-size:12px!important }
   .welcome-card .balance-label { gap:2px }
   .welcome-card .balance-label>.material-symbols-outlined { display:none }
+}
+
+/* Keep All visible while the named platforms scroll horizontally. */
+.dashboard-scroll-area .dashboard-header {
+  border-bottom:1px solid #d1ccc6;
+}
+.order-column { min-width:0 }
+.dashboard-grid .order-column #newOrderSection,.platform-card {
+  box-shadow:inset 0 0 0 .25px rgb(0 0 0 / 55%)!important;
+}
+.platform-card {
+  display:flex; align-items:center; min-width:0; gap:8px; margin-bottom:12px;
+  padding:8px; background:white; border-radius:10px;
+}
+.platform-card[hidden],.platform-card:has(.networks:empty) { display:none }
+.platform-card .networks {
+  position:relative; display:flex; gap:8px; min-width:0; overflow-x:auto;
+  scroll-snap-type:x proximity; scrollbar-width:none; overscroll-behavior-x:contain;
+}
+.platform-card .networks::-webkit-scrollbar { display:none }
+.platform-card button {
+  scroll-snap-align:start; display:flex; align-items:center; gap:7px; height:44px;
+  flex:none; padding:0 12px; border-radius:22px; white-space:nowrap;
+  color:#1c344b; background:#f3f6fa; border:1px solid #e2e8ee; font-size:13px; font-weight:700;
+}
+.platform-card img { width:22px; height:22px; object-fit:contain }
+.platform-card .material-symbols-outlined { font-size:18px }
+.platform-card #allNetworks { padding:0 11px; gap:4px }
+.platform-card button[aria-pressed=true] {
+  color:var(--pref-text,white); background:var(--action); border-color:transparent;
+}
+.platform-card button[aria-pressed=true] img { background:white; padding:2px; border-radius:50% }
+.platform-card button:focus-visible { outline:2px solid #121f31; outline-offset:-3px }
+@media(max-width:767px) {
+  .dashboard-scroll-area .dashboard-header { padding-bottom:6px; margin-bottom:12px }
 }

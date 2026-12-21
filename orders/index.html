@@ -996,7 +996,7 @@ function toggleFilter() {
 function setFilter(status, label, dotClass) {
   _currentFilter = status;
   document.getElementById('filter').focus();
-  document.getElementById('filterLabel').textContent = label;
+  document.getElementById('filterLabel').textContent = gxLabel(label);
   const dot = document.getElementById('filterDot');
   dot.className = 'w-2 h-2 rounded-full ' + dotClass;
   document.getElementById('filterDropdown').classList.add('hidden');
@@ -1105,8 +1105,8 @@ function renderOrders(orders) {
     list.innerHTML = `
       <div class="flex flex-col items-center justify-center py-16 text-gray-500 empty-fade-in">
         <span class="material-symbols-outlined mb-3" style="font-size:48px">receipt_long</span>
-        <p class="text-sm font-semibold">${searching ? "No matching orders" : "No orders found"}</p>
-        ${searching ? '<button type="button" id="clearOrderSearch" class="mt-3 text-sm text-blue-400">Clear search</button>' : ""}
+        <p class="text-sm font-semibold">${gxLabel(searching ? "No matching orders" : "No orders found")}</p>
+        ${searching ? '<button type="button" id="clearOrderSearch" class="mt-3 text-sm text-blue-400">' + gxLabel('Clear search') + '</button>' : ""}
       </div>`;
     document.getElementById('clearOrderSearch')?.addEventListener('click', () => {
       search.value = '';
@@ -1136,33 +1136,33 @@ function renderOrders(orders) {
          data-link="${orderText(o.link)}" data-status="${orderText(o.status || 'Pending')}">
       <div class="cardhead">${title}<span class="price">${price}</span></div>
       <div class="data">
-        <span>Qty <b>${quantity}${o.isDrip ? ' / run (' + orderText(o.runs) + ' runs)' : ''}</b></span>
+        <span>${gxLabel('Qty')} <b>${quantity}${o.isDrip ? ' / run (' + orderText(o.runs) + ' runs)' : ''}</b></span>
         <span class="date"><svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#calendar-days"/></svg>  ${date}</span>
       </div>
       <div class="tools">
         <span id="statusBadge-${eid}" class="status-badge-transition ${getStatusClass(o.status)}">
           <span id="statusDot-${eid}"></span><span id="statusText-${eid}">${orderText(o.status || 'Pending')}</span>
         </span>
-        <button type="button" class="detail" aria-haspopup="dialog" aria-label="View details for order ${orderText(o.orderId)}">View details <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#chevron-right"/></svg> </button>
+        <button type="button" class="detail" aria-haspopup="dialog" aria-label="View details for order ${orderText(o.orderId)}">${gxLabel('View details')} <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#chevron-right"/></svg> </button>
       </div>
       <dialog class="order-disclosure" aria-label="Order details" data-details-id="${eid}" data-total="${orderText(total)}">
-        <div class="between"><h2>Order details</h2><button type="button" class="dismiss" aria-label="Close order details"><svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#x"/></svg> </button></div>
+        <div class="between"><h2>${gxLabel('Order details')}</h2><button type="button" class="dismiss" aria-label="Close order details"><svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#x"/></svg> </button></div>
         <div class="sheetTitle">${title}<span class="detail-status"></span></div>
         <div class="stats">
-          <div><span>Total quantity</span><b>${orderText(total?.toLocaleString() ?? '—')}</b></div>
-          <div><span>Price</span><b>${price}</b></div>
+          <div><span>${gxLabel('Total quantity')}</span><b>${orderText(total?.toLocaleString() ?? '—')}</b></div>
+          <div><span>${gxLabel('Price')}</span><b>${price}</b></div>
         </div>
         <div hidden>
-          <div class="progressLabel">Delivered <output></output></div>
+          <div class="progressLabel">${gxLabel('Delivered')} <output></output></div>
           <progress id="progressBar-${eid}" aria-label="Delivered"></progress>
         </div>
         <dl class="kv">
-          <div><dt>Ordered</dt><dd>${date}</dd></div>
-          <div><dt>Link</dt><dd>${/^https?:\/\//i.test(o.link) ? `<a class="url" href="${link}" target="_blank" rel="noopener noreferrer">${link}</a>` : link}</dd></div>
-          ${o.isDrip ? `<div><dt>Per run</dt><dd>${quantity} × ${orderText(o.runs)}</dd></div>
-          <div><dt>Interval</dt><dd>${orderText(o.interval)} min</dd></div>` : ''}
-          <div><dt>Start count</dt><dd id="startCount-${eid}">${orderText(o.start_count ?? '') || '—'}</dd></div>
-          <div><dt>Remaining</dt><dd id="remains-${eid}">${o.remains != null && o.remains !== '' && !isNaN(o.remains) ? Number(o.remains).toLocaleString() : '—'}</dd></div>
+          <div><dt>${gxLabel('Ordered')}</dt><dd>${date}</dd></div>
+          <div><dt>${gxLabel('Link')}</dt><dd>${/^https?:\/\//i.test(o.link) ? `<a class="url" href="${link}" target="_blank" rel="noopener noreferrer">${link}</a>` : link}</dd></div>
+          ${o.isDrip ? `<div><dt>${gxLabel('Per run')}</dt><dd>${quantity} × ${orderText(o.runs)}</dd></div>
+          <div><dt>${gxLabel('Interval')}</dt><dd>${orderText(o.interval)} min</dd></div>` : ''}
+          <div><dt>${gxLabel('Start count')}</dt><dd id="startCount-${eid}">${orderText(o.start_count ?? '') || '—'}</dd></div>
+          <div><dt>${gxLabel('Remaining')}</dt><dd id="remains-${eid}">${o.remains != null && o.remains !== '' && !isNaN(o.remains) ? Number(o.remains).toLocaleString() : '—'}</dd></div>
         </dl>
         <div id="actionWrap-${eid}" class="order-actions">
           <div id="refillWrap-${eid}" style="display:none">
@@ -1315,6 +1315,7 @@ function showSkeleton() {
 
 onAuthStateChanged(auth, (user) => {
   if (!user) { window._currentUid = null; window.location.href = '/'; return; }
+  window.gxPersonalise?.start(user.uid);
   window._currentUid = user.uid;
   window.orderBadge?.bind(user.uid);
 
@@ -1422,5 +1423,9 @@ window.addEventListener('beforeunload', () => {
 <link rel="stylesheet" href="/assets/portal/session.css">
 <script src="/assets/portal/tab-sound.js"></script>
 <script src="/assets/portal/order-badge.js"></script>
+<script src="/assets/local-profile.js"></script>
+<link rel="stylesheet" href="/assets/personalise.css">
+<script src="/assets/hindi.js"></script>
+<script src="/assets/personalise.js"></script>
 </body>
 </html>

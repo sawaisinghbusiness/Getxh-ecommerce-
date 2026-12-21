@@ -41,7 +41,7 @@ function status(message, error = false) { el('status').textContent = message; el
 function text(tag, value, className) { const node = document.createElement(tag); node.textContent = value; if (className) node.className = className; return node; }
 function renderList(target, rewards) {
   const container = el(target); container.replaceChildren();
-  if (!people.length) { container.append(text('p', rewards ? 'No rewards yet. Invite a friend to get started.' : 'Your invited friends will appear here.', 'empty')); return; }
+  if (!people.length) { container.append(text('p', gxLabel(rewards ? 'No rewards yet. Invite a friend to get started.' : 'Your invited friends will appear here.'), 'empty')); return; }
   people.forEach(person => {
     const row = text('div', '', 'person'), details = text('div', '', 'details');
     row.append(text('span', Array.from(person.name || 'User')[0], 'avatar'));
@@ -99,6 +99,7 @@ el('copy').addEventListener('click', async () => {
 onAuthStateChanged(auth, async current => {
   user = current; generation++; people = []; next = null;
   if (!user) { location.replace('/login.html'); return; }
+  window.gxPersonalise?.start(user.uid);
   await window.gxAttachPersonalInvite(user);
   await load().catch(() => {});
 });

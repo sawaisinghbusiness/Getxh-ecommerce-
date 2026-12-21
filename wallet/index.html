@@ -747,6 +747,7 @@ onAuthStateChanged(auth, user => {
   resetStatement();
   window.gxWalletEmail = (user && user.email) || "";
   if (!user) { window.location.replace("/"); return; }
+  window.gxPersonalise?.start(user.uid);
   currentUser = user;
 
 
@@ -1175,5 +1176,9 @@ window.addEventListener('beforeunload', () => {
 });
 </script>
 <script>requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.style.opacity=1))</script>
+<script src="/assets/local-profile.js"></script>
+<link rel="stylesheet" href="/assets/personalise.css">
+<script src="/assets/hindi.js"></script>
+<script src="/assets/personalise.js"></script>
 </body>
 </html>
