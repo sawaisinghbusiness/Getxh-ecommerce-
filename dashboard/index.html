@@ -2130,6 +2130,27 @@ function _gxAnnounceCatalog(newServices) {
   });
 }
 
+function hasActiveService(category) {
+  const list = SERVICES[category.id];
+  return Array.isArray(list) && list.some(service => service.status !== 'inactive');
+}
+
+function defaultCategory(preferred) {
+  if (preferred && hasActiveService(preferred)) return preferred;
+  return CATEGORIES.find(c => c.id === 'welcome-offer' && hasActiveService(c)) ||
+    CATEGORIES.find(hasActiveService);
+}
+
+// A cached default can disappear on the first live snapshot. Never substitute
+// a service after a deliberate choice, during a draft, or for a free offer.
+let orderEdited = false;
+for (const id of ['categoryDropdown', 'serviceDropdown', 'globalSearchDrop', 'platformCard']) {
+  document.getElementById(id).addEventListener('click', event => {
+    if (event.target.closest('button')) orderEdited = true;
+  }, true);
+}
+document.getElementById('serviceDetails').addEventListener('input', () => { orderEdited = true; });
+
 window.applyDynamicServicesCatalog = function(newCategories, newServices) {
   try { _gxAnnounceCatalog(newServices); } catch (e) { console.warn('catalog card:', e); }
   if (Array.isArray(newCategories) && newCategories.length) {
@@ -2155,13 +2176,22 @@ window.applyDynamicServicesCatalog = function(newCategories, newServices) {
   if (!document.getElementById('globalSearchDrop').classList.contains('hidden')) {
     buildGlobalSearch(document.getElementById('searchService').value);
   }
-  if (!_selCat) return;
   const category = CATEGORIES.find(c => c.id === _selCat);
   const available = category && Array.isArray(SERVICES[_selCat]) ? SERVICES[_selCat] : [];
+  const current = _selSvc && available.find(s => s.status !== 'inactive' && (_selSvc.freeOffer
+    ? s.freeOffer === _selSvc.freeOffer
+    : !s.freeOffer && String(s.id) === String(_selSvc.id)));
+  if (!current && !orderEdited && !_selSvc?.freeOffer && !document.getElementById('linkInput').value &&
+      !document.getElementById('quantityInput').value) {
+    const replacement = defaultCategory(category);
+    if (replacement) {
+      selectCategory(replacement);
+      buildServiceDropdown();
+      return;
+    }
+  }
+  if (!_selCat) return;
   if (_selSvc) {
-    const current = available.find(s => s.status !== 'inactive' && (_selSvc.freeOffer
-      ? s.freeOffer === _selSvc.freeOffer
-      : !s.freeOffer && String(s.id) === String(_selSvc.id)));
     const notice = document.getElementById('catalogNotice');
     if (current) {
       // The list and total must use the same catalogue revision, even when the ID did not change.
@@ -2366,7 +2396,7 @@ document.getElementById('platformCard').addEventListener('click', event => {
   closeSvcDrop();
   closeCatDrop();
   const first = CATEGORIES.find(c => matchesNetwork(c) && (SERVICES[c.id] || []).some(service => service.status !== 'inactive'));
-  if (first && first.id !== _selCat) selectCategory(first);
+  if (first && (first.id !== _selCat || !_selSvc)) selectCategory(first);
   buildCategoryDropdown();
   const rail = document.getElementById('networks');
   rail.scrollTo({
@@ -2378,7 +2408,7 @@ document.getElementById('platformCard').addEventListener('click', event => {
 function buildCategoryDropdown() {
   renderNetworks();
   const dd=document.getElementById('categoryDropdown'); dd.innerHTML='';
-  CATEGORIES.filter(matchesNetwork).forEach(c=>{
+  CATEGORIES.filter(c => matchesNetwork(c) && hasActiveService(c)).forEach(c=>{
     const d = document.createElement('button');
     d.type = 'button';
     d.className = 'cat-item' + (c.id === _selCat ? ' selected' : '');
@@ -3638,13 +3668,13 @@ function restoreFormState(uid) {
     return;
   }
   const cat = CATEGORIES.find(c => c.id === savedCat);
-  if (!cat) {
+  if (!cat || !hasActiveService(cat)) {
     initDefaultSelection();
     return;
   }
   selectCategory(cat);
   if (savedSvcId) {
-    const svc = (SERVICES[savedCat] || []).find(s => s.id === parseInt(savedSvcId) && s.status !== 'inactive');
+    const svc = (SERVICES[savedCat] || []).find(s => String(s.id) === savedSvcId && s.status !== 'inactive');
     if (svc) {
       selectService(svc);
       if (savedQty) { document.getElementById('quantityInput').value = savedQty; document.getElementById('quantityInput').dispatchEvent(new Event('input')); }
@@ -3657,8 +3687,7 @@ function initDefaultSelection() {
   renderNetworks();
   if (typeof CATEGORIES !== 'undefined' && CATEGORIES.length > 0) {
     if (!_selCat) {
-      const available = category => (SERVICES[category.id] || []).some(service => service.status !== 'inactive');
-      const category = CATEGORIES.find(c => c.id === 'welcome-offer' && available(c)) || CATEGORIES.find(available);
+      const category = defaultCategory();
       if (category) selectCategory(category);
     } else if (!_selSvc && SERVICES[_selCat] && SERVICES[_selCat].length > 0) {
       selectService(SERVICES[_selCat].find(s => s.status !== 'inactive'));
