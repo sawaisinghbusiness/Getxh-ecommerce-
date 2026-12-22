@@ -4087,10 +4087,7 @@ onAuthStateChanged(auth, async (user) => {
       return snap.data();
     }).catch(() => null).then(profile => {
       if (auth.currentUser?.uid !== user.uid) return;
-      return window.gxPersonalise?.start(user.uid, {
-        profile,
-        saveCountry: countryCode => setDoc(profileRef, { countryCode, countryPending: false }, { merge: true })
-      });
+      return window.gxPersonalise?.start(user.uid, true);
     }).finally(() => {
       if (auth.currentUser?.uid !== user.uid) return;
       document.documentElement.removeAttribute('data-setup-pending');
@@ -4541,10 +4538,10 @@ const _OTP  = "https://backend-for-email-verification-code-vwip.onrender.com";
 <script src="/assets/portal/drawer.js?v=4" data-swipe-open></script>
 
 <script src="/assets/portal/order-badge.js"></script>
-<script src="/assets/countries.js"></script>
+
 
 <script src="/assets/hindi.js"></script>
 <script src="/dashboard/celebration.js?v=3"></script>
-<script src="/assets/personalise.js?v=paint-1"></script>
+<script src="/assets/personalise.js?v=region-1"></script>
 </body>
 </html>
