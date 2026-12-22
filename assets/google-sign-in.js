@@ -1,5 +1,5 @@
 // Home and standalone login use the same Firebase handler and session helpers.
-import { GoogleAuthProvider, getAdditionalUserInfo, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+import { GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 import { doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
 export { normalizeEmail, saveSession };
@@ -47,9 +47,6 @@ export function connectGoogleSignIn(auth, db) {
         }
       } catch(e) {}
 
-      // A missing wallet or country does not make a returning user new.
-      const needsCountry = getAdditionalUserInfo(result)?.isNewUser === true;
-      if (needsCountry) localStorage.setItem('gx_country_pending:' + user.uid, '1');
       saveSession(user, email);
 
       // Save user to MongoDB in background
@@ -105,7 +102,6 @@ export function connectGoogleSignIn(auth, db) {
             ...(isNewUser && validCamp && _refCode ? { refSource: _refCode, referredAt: Date.now(), ...(welcomeBonus > 0 ? { welcomeBonus } : {}) } : {})
           }, { merge: true }),
           setDoc(doc(db, "userData", user.uid), {
-            ...(needsCountry ? { countryPending: true } : {}),
             username: username,
             email: email,
             mobile: "",

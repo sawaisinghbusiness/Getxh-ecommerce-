@@ -80,40 +80,6 @@ function panel(content, step) {
   dialog.querySelector('h2').focus({preventScroll:true});
 }
 
-function country(uid, save, next) {
-  panel(`<h2 tabindex="-1" id="gxWelcomeTitle">One more detail</h2>
-    <p>Choose your country to finish setting up your GETXH account.</p>
-    <form>
-      <label for="gxNewCountry">Country or region *</label>
-      <select id="gxNewCountry" required autocomplete="country">
-        <option value="">Choose your country</option>
-      </select>
-      <p role="alert"></p>
-      <button class="gx-confirm">Continue →</button>
-    </form>`, 'country');
-  const form = dialog.querySelector('form');
-  const select = form.querySelector('select');
-  gxCountries.fill(select);
-  form.onsubmit = async event => {
-    event.preventDefault();
-    if (select.disabled || !gxCountries.valid(select.value) || currentUid !== uid) return;
-    const button = form.querySelector('button');
-    select.disabled = button.disabled = true;
-    button.textContent = 'Saving…';
-    form.querySelector('p').textContent = '';
-    try {
-      await save(select.value);
-    } catch {
-      form.querySelector('p').textContent = 'Could not save your country. Check your connection and try again.';
-      select.disabled = button.disabled = false;
-      button.textContent = 'Try again';
-      return;
-    }
-    localStorage.removeItem('gx_country_pending:' + uid);
-    if (currentUid === uid) { close(); next(); }
-  };
-}
-
 function language() {
   panel(editing ? `<h2 tabindex="-1" id="gxWelcomeTitle">Choose your language</h2>
     <p lang="hi">अपनी भाषा चुनें</p>
@@ -242,15 +208,7 @@ async function start(uid, onboarding) {
   draft = { ...saved };
   return new Promise(resolve => {
     completeSetup = resolve;
-    const next = () => { if (!valid) language(); else finishSetup(); };
-    const key = 'gx_country_pending:' + uid;
-    const profile = onboarding.profile;
-    if (gxCountries.valid(profile?.countryCode)) localStorage.removeItem(key);
-    else if (profile?.countryPending === true || localStorage.getItem(key) === '1') {
-      country(uid, onboarding.saveCountry, next);
-      return;
-    }
-    next();
+    if (!valid) language(); else finishSetup();
   });
 }
 
