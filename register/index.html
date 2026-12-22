@@ -74,12 +74,11 @@
 
 
 
-<script src="/assets/countries.js"></script>
 <!-- Firebase SDK -->
 <script type="module">
   import { initializeApp }
     from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-  import { getAuth, GoogleAuthProvider, getAdditionalUserInfo, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, signOut }
+  import { getAuth, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, signOut }
     from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
   import { getFirestore, doc, getDoc, setDoc, updateDoc, increment, serverTimestamp, collection, addDoc }
     from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
@@ -197,9 +196,6 @@
         }
       } catch(e) {}
 
-      // A missing wallet or country does not make a returning user new.
-      const needsCountry = getAdditionalUserInfo(result)?.isNewUser === true;
-      if (needsCountry) localStorage.setItem('gx_country_pending:' + user.uid, '1');
       saveSession(user, email);
 
       // Save user to MongoDB in background
@@ -254,7 +250,6 @@
             ...(isNewUser && validCamp && _refCode ? { refSource: _refCode, referredAt: Date.now(), ...(welcomeBonus > 0 ? { welcomeBonus } : {}) } : {})
           }, { merge: true }),
           setDoc(doc(db, "userData", user.uid), {
-            ...(needsCountry ? { countryPending: true } : {}),
             username: username,
             email: email,
             mobile: "",
@@ -377,7 +372,6 @@
   /* Lock the signup details once Send OTP is pressed, so the code is tied to exactly what was entered */
   const LOCK_FIELDS = ["username", "email", "mobile", "password", "confirmPassword"];
   function lockDetails(locked) {
-    document.getElementById('countryCode').disabled = locked;
     LOCK_FIELDS.forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
@@ -398,7 +392,6 @@
      STEP 1 — Send OTP
   ══════════════════════════════════════════ */
   window.sendOTP = async function () {
-    if (!gxCountries.valid(countryInput.value)) return setErr('countryCode', 'err-countryCode', 'Choose your country');
     if (!validateMobile(document.getElementById('mobile').value).ok) return showError('Check your mobile number.');
     const email = normalizeEmail(document.getElementById("email").value);
     if (!email) { showError("Enter your email address first"); return; }
@@ -445,8 +438,6 @@
      STEP 2 — Verify OTP → popup → Firebase
   ══════════════════════════════════════════ */
   window.verifyOTP = async function () {
-    const countryCode = countryInput.value;
-    if (!gxCountries.valid(countryCode)) return showError('Choose your country.');
     if (!validateMobile(document.getElementById('mobile').value).ok) return showError('Check your mobile number.');
     const username = document.getElementById("username").value.trim();
     const email    = normalizeEmail(document.getElementById("email").value);
@@ -512,7 +503,6 @@
         }
       }
 
-      localStorage.setItem('gx_country_pending:' + cred.user.uid, '1');
       /* ── Auth success — persist session & redirect immediately ── */
       localStorage.setItem("getxh_user_name",        username);
       localStorage.setItem("getxh_current_user_uid", cred.user.uid);
@@ -565,7 +555,6 @@
             ...(validCamp && _refCode ? { refSource: _refCode, referredAt: Date.now(), ...(welcomeBonus > 0 ? { welcomeBonus } : {}) } : {})
           }, { merge: true }),
           setDoc(doc(db, "userData", cred.user.uid), {
-            countryCode,
             username,
             email,
             mobile:    document.getElementById("mobile").value.trim(),
@@ -582,8 +571,7 @@
           }, { merge: true })
         ];
 
-        const results = await Promise.allSettled(writes);
-        if (results[1].status === 'fulfilled') localStorage.removeItem('gx_country_pending:' + cred.user.uid);
+        await Promise.allSettled(writes);
         await window.gxAttachPersonalInvite(auth.currentUser);
 
         // Welcome bonus is granted server-side after the referral is verified
@@ -780,19 +768,9 @@
           <input id="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false"
             class="finput" placeholder="you@example.com"
             oninput="clearErr('email','err-email')"
-            onkeydown="if(event.key==='Enter')document.getElementById('countryCode').focus()"/>
+            onkeydown="if(event.key==='Enter')document.getElementById('mobile').focus()"/>
         </div>
         <div class="field-err" id="err-email"></div>
-      </div>
-
-      <div class="fgroup">
-        <label class="login-label" for="countryCode">Country or region *</label>
-        <div class="iwrap">
-          <select class="finput" id="countryCode" name="country" required autocomplete="country" aria-describedby="err-countryCode">
-            <option value="">Choose your country</option>
-          </select>
-        </div>
-        <div class="field-err" role="alert" id="err-countryCode"></div>
       </div>
 
       <!-- Mobile Number -->
@@ -801,7 +779,7 @@
         <div class="iwrap">
 
           <input id="mobile" type="tel" autocomplete="tel" inputmode="tel"
-            class="finput" placeholder="Mobile number"
+            class="finput" placeholder="10 digits or +country code and number"
             oninput="clearErr('mobile','err-mobile')"
             onkeydown="if(event.key==='Enter')document.getElementById('password').focus()"/>
         </div>
@@ -996,18 +974,10 @@ function onConfirmInput(val) {
 }
 
 /* ─── main validate-then-send ─── */
-const countryInput = document.getElementById('countryCode');
-gxCountries.fill(countryInput);
-countryInput.addEventListener('change', () => {
-  clearErr('countryCode','err-countryCode');
-  clearErr('mobile','err-mobile');
-  document.getElementById('mobile').placeholder = countryInput.value === 'IN' ? '+91 00000 00000' : 'Include + and country code';
-});
-
 function validateMobile(raw) {
   const val = raw.trim();
   if (!val) return { ok: false, msg: "Fill the number" };
-  if (countryInput.value !== 'IN') {
+  if (val.startsWith('+') && !val.startsWith('+91')) {
     const international = val.replace(/[\s()-]/g, '');
     return /^\+[1-9]\d{6,14}$/.test(international)
       ? { ok: true } : { ok: false, msg: 'Include + and the international calling code' };
@@ -1032,7 +1002,7 @@ function validateAndSendOTP() {
   const confirm  = document.getElementById("confirmPassword").value;
 
   /* reset all */
-  ["username","email","countryCode","mobile","password","confirmPassword"].forEach(id => {
+  ["username","email","mobile","password","confirmPassword"].forEach(id => {
     clearErr(id, "err-" + id);
   });
 
@@ -1050,10 +1020,7 @@ function validateAndSendOTP() {
     firstInvalid = firstInvalid || "email";
   }
 
-  if (!gxCountries.valid(countryInput.value)) {
-    setErr('countryCode', 'err-countryCode', 'Choose your country');
-    firstInvalid = firstInvalid || 'countryCode';
-  }
+
 
   const mobileCheck = validateMobile(mobile);
   if (!mobileCheck.ok) {
