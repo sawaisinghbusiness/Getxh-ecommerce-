@@ -61,7 +61,7 @@
         <div id="qrBox" class="qr" role="img" aria-label="UPI payment QR code"></div>
         <p id="progress" class="feedback" role="status">Checking payment status…</p>
         <div class="actions">
-          <a class="primary" href="/wallet/?utr=1">Verify with UTR</a>
+          <button id="openUtr" type="button" class="primary">Verify with UTR</button>
           <button id="checkBtn" class="primary" type="button">Check payment status</button>
           <button id="cancelBtn" type="button">Cancel payment</button>
         </div>
@@ -97,6 +97,21 @@
   </div>
 </main>
 
+<dialog id="bankDialog" aria-labelledby="bankTitle">
+  <h2 id="bankTitle">Verify with UTR</h2>
+  <p class="msg" id="bankHelp">Paste the 12-digit bank UTR to verify automatically, or type it and tap Verify.</p>
+  <form id="bankForm">
+    <label for="bankUtr">Bank UTR</label>
+    <input id="bankUtr" type="text" inputmode="numeric" autocomplete="off" required pattern="[0-9]{12}" aria-describedby="bankHelp bankError" autofocus>
+    <p id="bankError" role="status"></p>
+    <div class="actions">
+      <button class="primary" id="submitUtr">Verify</button>
+      <a href="/wallet/?utr=1">Use the wallet form</a>
+      <button id="closeUtr" type="button">Back to QR</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="confirmBack" aria-labelledby="confirmTitle" aria-describedby="confirmHint">
   <h2 id="confirmTitle">Cancel this payment?</h2>
   <p id="confirmHint" class="msg">If you already paid, keep waiting while we check the payment. Only cancel if you haven’t paid.</p>
@@ -130,6 +145,7 @@ let user = null, checkout = null, pollTimer = null, tickTimer = null, polling = 
 function show(view) {
   const moveFocus = !$("vQr").hidden;
   if (confirmBack.open) confirmBack.close();
+  if ($("bankDialog").open) $("bankDialog").close();
   for (const name of ["vLoading", "vQr", "result"]) $(name).hidden = name !== view;
   if (moveFocus) $(view).querySelector("h2").focus({ preventScroll: true });
   window.scrollTo(0, 0);
@@ -216,7 +232,7 @@ function stopTimers() {
   if (tickTimer) clearInterval(tickTimer);
   pollTimer = tickTimer = null;
 }
-async function api(path, options = {}) {
+async function api(path, options = {}, showErrors = false) {
   const token = await user.getIdToken();
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 58000);
@@ -224,7 +240,7 @@ async function api(path, options = {}) {
     const res = await fetch(API + path, { ...options, signal: controller.signal, cache: "no-store",
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + token } });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok && res.status !== 404) throw new Error("Status unavailable");
+    if (!showErrors && !res.ok && res.status !== 404) throw new Error("Status unavailable");
     return { res, data };
   } finally {
     clearTimeout(timeout);
@@ -265,7 +281,7 @@ function tick() {
 }
 
 function poll(manual = false) {
-  if (done || !checkout || !user) return;
+  if (done || !checkout || !user || verifyingBank) return;
   if (!polling) polling = checkStatus(manual).finally(() => { polling = null; });
   return polling;
 }
@@ -306,10 +322,51 @@ $("checkBtn").onclick = async () => {
   }, 1000);
 };
 
+const bankDialog = $("bankDialog");
+const bankInput = $("bankUtr");
+let verifyingBank = false;
+$("openUtr").onclick = () => {
+  $("submitUtr").textContent = "Verify " + rupees.format(checkout.amount);
+  bankDialog.showModal();
+};
+$("closeUtr").onclick = () => bankDialog.close();
+bankDialog.oncancel = event => { if (verifyingBank) event.preventDefault(); };
+bankInput.onpaste = event => {
+  const digits = event.clipboardData?.getData("text/plain").replace(/\s/g, "");
+  if (!/^\d{12}$/.test(digits) || verifyingBank) return;
+  event.preventDefault();
+  bankInput.value = digits;
+  $("bankForm").requestSubmit();
+};
+$("bankForm").onsubmit = async event => {
+  event.preventDefault();
+  if (done || verifyingBank || !/^\d{12}$/.test(bankInput.value)) return;
+  verifyingBank = true;
+  bankInput.readOnly = true;
+  $("submitUtr").disabled = $("closeUtr").disabled = true;
+  $("bankError").textContent = "Checking payment status…";
+  try {
+    await polling;
+    if (done) return;
+    const { res, data } = await api("/wallet/qr/" + id + "/verify", {
+      method: "POST", body: JSON.stringify({ utr: bankInput.value })
+    }, true);
+    if (res.ok && ["paid", "expired", "cancelled"].includes(data.status)) return showResult(data.status, data);
+    $("bankError").textContent = data.message || "Couldn’t confirm payment. Try the wallet form. Don’t pay again.";
+  } catch {
+    $("bankError").textContent = "Couldn’t connect. Check your connection and try again. Don’t pay again.";
+  } finally {
+    verifyingBank = false;
+    bankInput.readOnly = false;
+    $("submitUtr").disabled = $("closeUtr").disabled = false;
+  }
+};
+
 // Cancel asks first: someone who has just paid must not cancel by accident.
 const confirmBack = $("confirmBack");
 let checkoutBack;
 function requestCancel() {
+  if (bankDialog.open) { if (!verifyingBank) bankDialog.close(); return; }
   if (user && !done && !confirmBack.open) confirmBack.showModal();
 }
 $("cancelBtn").onclick = requestCancel;

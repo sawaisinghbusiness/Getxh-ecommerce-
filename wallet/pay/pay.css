@@ -231,3 +231,10 @@ dialog::backdrop { background: color-mix(in srgb, var(--ink) 55%, transparent); 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none; transition: none; }
 }
+
+#bankForm label { display:block; margin:20px 0 6px; font-size:.875rem; font-weight:700 }
+#bankUtr {
+  width:100%; padding:12px; border-radius:var(--radius); border:1px solid var(--muted);
+  font:inherit; font-size:1rem; font-variant-numeric:tabular-nums; color:var(--ink); background:var(--paper);
+}
+#bankError:not(:empty) { margin-top:12px; font-size:.875rem; color:var(--muted) }
