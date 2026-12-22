@@ -231,3 +231,46 @@ dialog::backdrop { background: color-mix(in srgb, var(--ink) 55%, transparent); 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none; transition: none; }
 }
+
+/* Render the receipt only for a confirmed wallet credit. */
+#resultTitle:focus { outline:none }
+body.is-paid {
+  --receipt-color:var(--pref-vivid, #35c6ff);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--receipt-color) 11%,white),white 80%);
+}
+.is-paid main { width:min(100%,540px); margin:0 auto }
+.is-paid .panel { display:block; background:none; box-shadow:none; min-height:0 }
+.is-paid .summary { display:none }
+.is-paid .content { padding:clamp(32px,7svh,68px) 22px 32px }
+.is-paid #result { text-align:center }
+.is-paid .state {
+  position:relative; isolation:isolate; margin:0 auto 28px; width:100%; height:136px;
+  display:grid; place-items:center; background:none; border:0; border-radius:0;
+}
+.is-paid .state::before {
+  content:""; position:absolute; inset:0 -22px; z-index:-1;
+  background:var(--receipt-color); mask:url('/assets/waves.svg') center/cover no-repeat; opacity:.48;
+}
+.is-paid .state::after {
+  content:""; position:absolute; width:124px; height:124px; border-radius:50%;
+  border:1px solid color-mix(in srgb,var(--receipt-color) 42%,transparent);
+}
+.is-paid .state .icon {
+  width:96px; height:96px; padding:15px; border-radius:50%;
+  background:var(--pref-fill,var(--gx-action-bg)); color:var(--pref-text,white);
+}
+.is-paid #amount { margin:0 auto 8px; font-size:clamp(2rem,11vw,3.5rem); line-height:1.15; font-weight:800 }
+.is-paid #resultTitle { font-size:clamp(1.35rem,6vw,1.8rem); font-weight:800 }
+.is-paid #details { margin:32px auto 16px; text-align:left }
+.is-paid #next { border-radius:12px; min-height:52px }
+@media (prefers-reduced-motion:no-preference) {
+  .is-paid .state::before { animation:receipt-flow 5s ease-in-out infinite alternate }
+  .is-paid .state::after { animation:receipt-ring 2.8s ease-in-out infinite alternate }
+  .is-paid .state .icon { animation:receipt-mark .55s cubic-bezier(.2,.8,.3,1) both }
+  .is-paid .copy:active .icon { transform:scale(.86) }
+  .is-paid .copy .icon,.is-paid #next .icon { transition:transform .2s ease }
+  .is-paid #next:is(:hover,:focus-visible) .icon { transform:translateX(4px) }
+  @keyframes receipt-mark { from { transform:scale(.65) rotate(-12deg); opacity:0 } }
+  @keyframes receipt-flow { from { transform:translateY(-12px) } to { transform:translateY(12px) } }
+  @keyframes receipt-ring { from { transform:scale(.9) } to { transform:scale(1.12); opacity:.25 } }
+}
