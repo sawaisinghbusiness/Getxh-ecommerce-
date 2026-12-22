@@ -3038,7 +3038,7 @@
       const output = button.nextElementSibling;
       if (output.textContent) {
         output.textContent = '';
-        button.textContent = 'View signup IP';
+        button.textContent = 'View IP & location';
         return;
       }
       button.disabled = true;
@@ -3050,8 +3050,8 @@
           body: JSON.stringify({uid:decodeURIComponent(button.dataset.signupRegion)})
         });
         if (!response.ok) throw new Error();
-        const {ip, country} = await response.json();
-        output.textContent = ip ? 'IP: ' + ip + ' · Estimated country: ' + gxCountries.label(country)
+        const {ip, country, state, city} = await response.json();
+        output.textContent = ip ? 'IP: ' + ip + ' · Estimated location: ' + [city || 'Unknown city', state || 'Unknown state', gxCountries.label(country)].join(', ')
           : 'No registration IP recorded.';
         button.textContent = 'Hide signup details';
       } catch {
@@ -3263,7 +3263,7 @@
 
             + '<div class="user-country" style="font-size:13px;overflow-wrap:anywhere"><span class="user-bal-label">' + (signupCountries.has(u.uid) ? 'Estimated country' : 'Country') + '</span> <strong>' + escHtml(countryFor(u)) + '</strong>'
             + (countriesByUid.get(u.uid) ? '<div>Selected country: ' + escHtml(gxCountries.label(countriesByUid.get(u.uid))) + '</div>' : '')
-            + '<button type="button" class="block py-2 text-sky-400 underline" data-signup-region="' + encodeURIComponent(u.uid) + '">View signup IP</button>'
+            + '<button type="button" class="block py-2 text-sky-400 underline" data-signup-region="' + encodeURIComponent(u.uid) + '">View IP & location</button>'
             + '<div role="status"></div></div>'
             /* Right: Balance + Action Buttons */
             + '<div class="user-card-actions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">'
