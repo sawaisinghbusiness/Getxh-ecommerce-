@@ -1185,6 +1185,7 @@
         </div>
         <details class="mb-3 text-xs">
           <summary class="cursor-pointer py-3 font-bold">Users by country</summary>
+          <p>IP estimates where available, otherwise the country selected at signup. <a href="https://db-ip.com/" target="_blank" rel="noopener noreferrer">IP Geolocation by DB-IP</a></p>
           <div id="countryCounts" class="flex flex-wrap gap-2 pb-3"></div>
         </details>
         <div id="usersList" class="space-y-2">
@@ -3030,8 +3031,48 @@
     }
 
     const countriesByUid = new Map();
+    // Only retrieve the selected account's private data after an explicit admin action.
+    document.getElementById('usersList').addEventListener('click', async event => {
+      const button = event.target.closest('[data-signup-region]');
+      if (!button || button.disabled) return;
+      const output = button.nextElementSibling;
+      if (output.textContent) {
+        output.textContent = '';
+        button.textContent = 'View signup IP';
+        return;
+      }
+      button.disabled = true;
+      button.textContent = 'Checking…';
+      try {
+        const response = await fetch('https://backend-for-email-verification-code-vwip.onrender.com/admin/signup-region', {
+          method: 'POST', cache: 'no-store',
+          headers: { 'Content-Type':'application/json', Authorization:'Bearer ' + await window._adminIdToken() },
+          body: JSON.stringify({uid:decodeURIComponent(button.dataset.signupRegion)})
+        });
+        if (!response.ok) throw new Error();
+        const {ip, country} = await response.json();
+        output.textContent = ip ? 'IP: ' + ip + ' · Estimated country: ' + gxCountries.label(country)
+          : 'No registration IP recorded.';
+        button.textContent = 'Hide signup details';
+      } catch {
+        button.textContent = 'Retry signup IP lookup';
+      } finally { button.disabled = false; }
+    });
+
+    let signupCountries = new Map();
+    async function loadSignupCountries() {
+      try {
+        const response = await fetch('https://backend-for-email-verification-code-vwip.onrender.com/admin/signup-countries', {
+          cache: 'no-store', headers: { Authorization: 'Bearer ' + await window._adminIdToken() }
+        });
+        if (!response.ok) return;
+        const {rows} = await response.json();
+        signupCountries = new Map(rows.map(row => [row.uid, row.signupCountry]));
+        searchUsers();
+      } catch { /* Keep existing declared countries available during outages. */ }
+    }
     function countryFor(user) {
-      return gxCountries.label(countriesByUid.get(user.uid));
+      return gxCountries.label(signupCountries.get(user.uid) || countriesByUid.get(user.uid));
     }
     function showCountryCounts(users) {
       const counts = new Map();
@@ -3125,6 +3166,7 @@
           return bt - at;
         });
         _allAppUsers = appUsers;
+        loadSignupCountries();
         var countEl = document.getElementById('appUsersCount');
         if (countEl) countEl.textContent = appUsers.length;
         searchUsers();
@@ -3219,7 +3261,10 @@
               + '</div>'
             + '</div>'
 
-            + '<div class="user-country" style="font-size:13px;overflow-wrap:anywhere"><span class="user-bal-label">Country</span> <strong>' + escHtml(countryFor(u)) + '</strong></div>'
+            + '<div class="user-country" style="font-size:13px;overflow-wrap:anywhere"><span class="user-bal-label">' + (signupCountries.has(u.uid) ? 'Estimated country' : 'Country') + '</span> <strong>' + escHtml(countryFor(u)) + '</strong>'
+            + (countriesByUid.get(u.uid) ? '<div>Selected country: ' + escHtml(gxCountries.label(countriesByUid.get(u.uid))) + '</div>' : '')
+            + '<button type="button" class="block py-2 text-sky-400 underline" data-signup-region="' + encodeURIComponent(u.uid) + '">View signup IP</button>'
+            + '<div role="status"></div></div>'
             /* Right: Balance + Action Buttons */
             + '<div class="user-card-actions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">'
               + '<div class="user-bal-chip">'
