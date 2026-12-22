@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/getxh.css">
-<link rel="stylesheet" href="/wallet/pay/pay.css">
+<link rel="stylesheet" href="/wallet/pay/pay.css?v=receipt-1">
 <link rel="stylesheet" href="/assets/personalise.css?v=paint-1">
 </head>
 <body>
@@ -145,7 +145,7 @@ function showAmount(value) {
 const outcomes = {
   paid: {
     icon: "circle-check", title: "Payment successful",
-    message: "Your top-up has been added to your GETXH wallet.",
+    message: "Added to your GETXH wallet.",
     action: "View wallet", href: "/wallet/"
   },
   failed: {
@@ -180,6 +180,9 @@ function showResult(status, data = {}) {
   checkoutBack?.disarmNative();
   stopTimers();
   const outcome = outcomes[status];
+  document.body.classList.toggle('is-paid', status === 'paid');
+  if (status === "paid") $("resultTitle").before($("amount"));
+  else document.querySelector(".method").before($("amount"));
   showAmount(data.amount ?? checkout?.amount);
   $("resultIcon").setAttribute("href", "/wallet/pay/icons.svg#" + outcome.icon);
   $("stateIcon").classList.toggle("warning", outcome.icon === "circle-alert");
@@ -206,6 +209,12 @@ $("copyBtn").onclick = async () => {
   try {
     await navigator.clipboard.writeText($("utr").textContent);
     $("copyNote").textContent = "UTR copied";
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      $("copyBtn").querySelector("svg").animate(
+        [{transform:"scale(.86)"},{transform:"scale(1.12)"},{transform:"scale(1)"}],
+        {duration:300, easing:"ease-out"}
+      );
+    }
   } catch {
     $("copyNote").textContent = "Select the UTR above to copy it manually.";
   }
