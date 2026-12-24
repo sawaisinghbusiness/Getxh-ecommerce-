@@ -51,11 +51,13 @@ jobs:
       - name: Stage public pages and assets
         run: |
           mkdir -p _site
-          git ls-files -z -- '*.html' '*.css' '*.js' '*.svg' '*.png' '*.ico' '*.webp' '*.jpg' '*.jpeg' '*.avif' '*.ttf' '*.woff2' 'CNAME' 'robots.txt' 'sitemap.xml' 'manifest.json' |
+          git ls-files -z -- '*.html' '*.css' '*.js' '*.svg' '*.png' '*.ico' '*.webp' '*.jpg' '*.jpeg' '*.avif' '*.ttf' '*.woff2' '*.wav' 'CNAME' 'robots.txt' 'sitemap.xml' 'manifest.json' |
             tar --null --exclude='./scripts' --exclude='scripts/*' --exclude='.agents/*' --exclude='.github/*' --exclude='.vscode/*' --exclude='docs/*' -T - -cf - |
             tar -C _site -xf -
           cp assets/vendor/DOMPurify-LICENSE* _site/assets/vendor/
           cp assets/portal/LICENSES.txt _site/assets/portal/
+          test -s _site/dashboard/balance-toggle.wav
+          test -s _site/dashboard/printer.wav
       - name: Upload generated site
         uses: actions/upload-pages-artifact@v3
         with:
