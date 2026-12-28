@@ -4,8 +4,7 @@
 #placeOrderBtn > div { flex-wrap:wrap; }
 #placeOrderBtn .order-track { margin-left:auto; }
 #placeOrderBtn[aria-busy=true] { opacity:1; cursor:progress; }
-body :is(.welcome-card,.welcome-card *,#newOrderSection,#newOrderSection *,.bnav-fab) { box-shadow:none!important; text-shadow:none!important; }
-body .bnav-fab { background:var(--action)!important; color:var(--pref-text,white)!important; }
+body :is(.welcome-card,.welcome-card *,#newOrderSection,#newOrderSection *) { box-shadow:none!important; text-shadow:none!important; }
 
 @font-face{font-family:"Plus Jakarta Sans";src:url("/assets/portal/jakarta.ttf") format("truetype");font-display:swap}
 :root{
@@ -13,7 +12,7 @@ body .bnav-fab { background:var(--action)!important; color:var(--pref-text,white
   --action:linear-gradient(112deg,#35c6ff,#0077bc min(17%,18px),#055bb5 88%,#0648a0);
 }
 html,body{background:var(--canvas)!important}
-.dashboard-scroll-area,body .bnav{color:var(--ink);font:500 14px/1.5 "Plus Jakarta Sans",sans-serif}
+.dashboard-scroll-area{color:var(--ink);font:500 14px/1.5 "Plus Jakarta Sans",sans-serif}
 .dashboard-scroll-area .dashboard-header{position:static;animation:none;padding:16px 18px;max-width:1190px}
 .dashboard-header .dashboard-logo{position:relative;display:flex;align-items:center;height:48px;width:132px}
 .dashboard-logo img{width:100%;height:auto;pointer-events:none}
@@ -97,10 +96,6 @@ html,body{background:var(--canvas)!important}
 .recent-status.pending{color:#005690;border:1px solid #007bce;background:none}
 .recent-status.pending:before{content:"";display:inline-block;background:currentColor;width:6px;height:6px;border-radius:50%;margin-right:5px}
 #recentOrdersContainer .animate-pulse{background:#e3e0dc}
-body .bnav{background:white!important;box-shadow:none;border-top:1px solid var(--line)}
-body .bnav .bnav-item{color:var(--muted)!important}
-body .bnav .bnav-item.active{color:var(--sky)!important}
-body .bnav .bnav-label{text-transform:none;letter-spacing:0}
 @media(max-width:340px){
  .welcome-card{padding:10px 12px}
  .welcome-card .funds{padding:0 10px;right:10px}
@@ -233,11 +228,6 @@ body .bnav .bnav-label{text-transform:none;letter-spacing:0}
   #searchService::placeholder { font-size:14px; color:#445363!important }
   .dashboard-grid #newOrderSection #serviceDetails .service-details-title,.dashboard-grid #newOrderSection #serviceDetails p[style*="letter-spacing:0.12em"] { font-size:11px!important; font-weight:750!important; letter-spacing:1.1px!important; text-transform:uppercase!important; color:#37475b!important; line-height:16px; margin-bottom:6px!important }
   #serviceDetails .service-metrics>div:not(:nth-child(3n+1)) { padding-left:8px!important; border-left:1px solid var(--line) }
-  body .bnav { padding:0 4px; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); justify-items:center; height:60px }
-  body .bnav .bnav-item { gap:3px; min-height:46px; justify-content:center; padding:4px 0 }
-  body .bnav .bnav-item .bnav-label { font-size:11px; font-weight:650 }
-  body .bnav .bnav-item .bnav-icon { font-size:21px }
-  body .bnav .bnav-fab { height:44px; width:44px; margin-top:0; border-radius:12px; align-self:center }
 }
 @media (max-width:350px) {
   #serviceDetails .service-metric p[id] { font-size:12px!important }

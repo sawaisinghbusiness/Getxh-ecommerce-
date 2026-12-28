@@ -68,13 +68,6 @@
 .portal .cta{justify-content:center;font-weight:750;font-size:13px;border-radius:24px;padding:0 17px;color:white;background:var(--action-gradient)}
 .portal .cta:not(:disabled):hover{background:linear-gradient(115deg,#0068af,#043d8a)}
 .portal .cta:disabled{opacity:.6;cursor:wait}
-.customer .bnav{background:#fff;border-top:1px solid var(--rule);box-shadow:0 -6px 25px #24201b09;align-items:center}
-.customer .bnav-item{color:var(--muted);gap:5px;min-height:48px}
-.customer .bnav-item.active,.customer .bnav-item:hover{color:var(--action)}
-.customer .bnav-label{font-size:11px;letter-spacing:0;font-weight:600;text-transform:none}
-.customer .bnav-item.active .bnav-label{font-weight:800}
-.customer .bnav-fab{background:#000;color:#fff;height:52px;width:52px;margin-top:0;box-shadow:0 5px 14px #181a2026}
-.customer .bnav-fab svg{width:24px;height:24px}
 .customer:has(dialog[open]){overflow:hidden}
 .customer dialog{max-height:92dvh;overscroll-behavior:contain;border:none;width:min(100%,510px);max-width:none;margin:auto auto 0;padding:22px var(--gap) calc(24px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:white}
 .customer dialog::backdrop{background:#1d191560;backdrop-filter:none}
@@ -84,8 +77,6 @@
 @media(max-width:360px){.portal h1{font-size:28px}.portal .pill input::placeholder{font-size:12px}}
 html:has(body.customer){background:#fff!important}
 html:has(dialog[open]),.customer:has(dialog[open]){overflow:hidden!important}
-.customer .bnav{height:calc(72px + env(safe-area-inset-bottom));padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-.customer .bnav-item{padding:4px}
 @media(prefers-reduced-motion:reduce){.portal *,.portal *::after,.portal *::before{transition:none!important;animation:none!important}}
 .customer .portal-icon{stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
 
