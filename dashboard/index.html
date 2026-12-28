@@ -707,7 +707,7 @@ aside.desktop-sidebar > div:last-child { flex-shrink: 0; padding: 16px 20px; }
   .dashboard-header, main, #sideMenu, #menuOverlay { touch-action: pan-y; }
 }
 </style>
-<link rel="stylesheet" href="/assets/bottom-tabs.css?v=3">
+<link rel="stylesheet" href="/assets/bottom-tabs.css?v=4">
 <style>
 #serviceDetails .service-details-title { color: #becbdd; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
 #serviceDetails .service-metrics { gap: 12px; margin-bottom: 12px; }
@@ -1112,7 +1112,7 @@ main { padding:20px 12px 110px !important; }
 }
 </style>
 <link rel="stylesheet" href="/dashboard/order-motion.css">
-<link rel="stylesheet" href="/dashboard/dashboard.css?v=compact-4">
+<link rel="stylesheet" href="/dashboard/dashboard.css?v=compact-5">
 <link rel="stylesheet" href="/dashboard/receipt.css">
 <link rel="stylesheet" href="/assets/portal/drawer.css?v=3">
 <link rel="stylesheet" href="/assets/portal/session.css">
@@ -1676,24 +1676,24 @@ document.getElementById('balanceToggle').addEventListener('click', function () {
 </div>
 
 <!-- BOTTOM NAV -->
-<div class="bnav">
+<div class="bnav" role="navigation" aria-label="Main">
   <button onclick="openMenu()" class="bnav-item active" aria-current="page">
-    <span class="material-symbols-outlined bnav-icon">grid_view</span>
+    <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#menu"/></svg>
     <span class="bnav-label">Menu</span>
   </button>
   <a href="/orders" class="bnav-item">
-    <span class="material-symbols-outlined bnav-icon">receipt_long</span>
+    <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#receipt-text"/></svg>
     <span class="bnav-label">Orders</span>
   </a>
   <a href="/dashboard" class="bnav-fab" aria-label="New Order">
-    <span class="material-symbols-outlined" style="font-size:28px;color:inherit;display:block;line-height:1;">add</span>
+    <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#plus"/></svg>
   </a>
   <a href="/support" class="bnav-item">
-    <span class="material-symbols-outlined bnav-icon">headset_mic</span>
+    <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#headset"/></svg>
     <span class="bnav-label">Support</span>
   </a>
   <button onclick="openAccountPopup()" class="bnav-item">
-    <span class="material-symbols-outlined bnav-icon">person</span>
+    <svg aria-hidden="true" class="portal-icon"><use href="/assets/portal/icons.svg#user-round"/></svg>
     <span class="bnav-label">Account</span>
   </button>
 </div>
