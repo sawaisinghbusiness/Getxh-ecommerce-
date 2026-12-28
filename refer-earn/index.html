@@ -4,27 +4,60 @@
 <script src="/assets/appearance.js"></script>
 <script defer src="/assets/portal/tab-sound.js?v=site-2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
-<script src="/assets/zoom-guard.js" defer></script><meta name="robots" content="noindex"><meta name="theme-color" content="#0b1220"><title>Refer &amp; Earn · GETXH</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap"><link rel="stylesheet" href="/assets/referral.css?v=2"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"><script src="/assets/referral-invite.js"></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<script src="/assets/zoom-guard.js" defer></script><meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff"><title>Refer &amp; Earn · GETXH</title><script src="/assets/referral-invite.js"></script>
 <link rel="stylesheet" href="/assets/getxh.css">
-<link rel="stylesheet" href="/assets/workspace.css">
+<link rel="stylesheet" href="/assets/referral.css?v=5">
 <script defer src="/assets/back-gesture.js"></script>
 <link rel="stylesheet" href="/assets/personalise.css?v=paint-1">
 </head>
 <body data-view="refer-earn"><div id="gx-rewards">
-<header><a class="back-btn gx-back" href="/dashboard/" aria-label="Back to dashboard"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></a><p class="page-title">Refer &amp; earn</p><button class="top-action" type="button" data-view="rewards" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15V7"/><path d="M16 14h.01"/></svg>Rewards</button></header>
-<main><p class="status" id="status" role="status">Loading your referrals…</p><button class="more" id="retry" hidden type="button">Try again</button>
-<section data-panel="invites"><div class="intro"><h1>Invite your friends</h1><p class="muted">Track rewards from eligible wallet top-ups.</p></div><label for="invite-link">Your referral link</label><input id="invite-link" readonly placeholder="Loading your link…"><button class="primary" id="copy" type="button" disabled>Copy invite link</button><p class="status" id="copy-status" role="status"></p><div class="steps"><h2>How it works</h2><div class="step"><span>01</span><div><p>Share your link</p><p class="muted">Your friend creates an account through your invite.</p></div></div><div class="step"><span>02</span><div><p>They add funds</p><p class="muted">A verified ₹500 top-up earns you ₹25.</p></div></div><div class="step"><span>03</span><div><p>Claim your reward</p><p class="muted">Open Rewards to claim. Minimum payout ₹100.</p></div></div></div></section>
-<section data-panel="rewards" hidden><h1>Your rewards</h1><div class="earnings"><p class="muted">Total earned</p><div class="number" id="earned">—</div><div class="available"><div><p class="muted">Available balance</p><strong id="available">—</strong></div><span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span></div><p class="payout" id="progress">Minimum payout ₹100</p></div><div class="section-heading"><h2>Referral rewards</h2></div><div id="rewards-list"></div></section>
-<section data-panel="referral" hidden><div class="intro"><h1>Your referrals</h1><p class="muted">Friends who joined through your invite</p></div><div id="people-list"></div></section>
-<section data-panel="faq" hidden>
-<h1>Terms &amp; conditions</h1><p class="muted">Refer &amp; Earn</p>
-<details open><summary>01 · Referral commission</summary><p>Earn 5% on eligible funds added by a friend who joins through your referral link. An eligible ₹500 top-up gives you ₹25.</p></details>
+<header><a class="back-btn back-link" href="/dashboard/" aria-label="Back to dashboard"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a><h1>Refer &amp; earn</h1>
+<button id="help" aria-haspopup="dialog">How it works</button></header>
+<main>
+<p class="status" id="status" role="status">Loading your referrals…</p>
+<button class="more" id="retry" hidden type="button">Try again</button>
+<section class="invite">
+  <h2>Invite a friend.<br><span>Earn</span> <em>5%.</em></h2>
+  <p>Get ₹25 for every eligible ₹500 your friends add to their wallets.</p>
+  <button id="share" type="button" disabled>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 2 9 15M22 2l-7 20-6-7-7-6z"/></svg>
+    <span>Share invite link</span>
+  </button>
+  <button id="copy" type="button" disabled>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></svg>
+    <span>Copy referral link</span>
+  </button>
+  <input hidden id="invite-link" aria-label="Your referral link" readonly>
+  <p class="status" id="copy-status" role="status"></p>
+</section>
+<section class="earnings">
+  <div class="pair">
+    <div>Available balance<strong id="available">—</strong></div>
+    <div>Total earned<strong id="earned">—</strong></div>
+  </div>
+  <progress id="meter" aria-label="Minimum payout" max="100" value="0"></progress>
+  <p id="progress">Minimum payout ₹100</p>
+</section>
+<div class="activity">
+  <nav aria-label="Referral navigation">
+    <button data-view="rewards" aria-pressed="true">Rewards</button>
+    <button data-view="referral" aria-pressed="false">Referrals</button>
+  </nav>
+  <section data-panel="rewards" id="rewards-list"></section>
+  <section data-panel="referral" id="people-list" hidden></section>
+  <button id="load-more" class="more" type="button" hidden>Load more referrals</button>
+</div>
+<dialog aria-labelledby="guide-title">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <div class="steps"><h2 id="guide-title">How it works</h2><div class="step"><span>01</span><div><p>Share your link</p><p class="muted">Your friend creates an account through your invite.</p></div></div><div class="step"><span>02</span><div><p>They add funds</p><p class="muted">A verified ₹500 top-up earns you ₹25.</p></div></div><div class="step"><span>03</span><div><p>Claim your reward</p><p class="muted">Open Rewards to claim. Minimum payout ₹100.</p></div></div></div>
+  <h2>Terms &amp; conditions</h2>
+  <details open><summary>01 · Referral commission</summary><p>Earn 5% on eligible funds added by a friend who joins through your referral link. An eligible ₹500 top-up gives you ₹25.</p></details>
 <details><summary>02 · Claiming rewards</summary><p>When a reward is ready, open Rewards and tap Claim beside that referral. The amount moves into your available balance. A reward can only be claimed once.</p></details>
 <details><summary>03 · Minimum payout</summary><p>Your available balance must reach ₹100 before you can request a payout. Individual rewards can be claimed before you reach this amount.</p></details>
 <details><summary>04 · Pending rewards</summary><p>Joining alone does not earn a commission. A reward remains pending until an eligible top-up has been confirmed.</p></details>
 <details><summary>05 · Eligible referrals</summary><p>Your friend must create a new account using your invite. The invite must be recorded within 24 hours of signup and before their first payment or order. An account can have only one referrer. You cannot refer yourself. Free credits and promotional bonuses do not earn commission.</p></details>
-</section>
-<button id="load-more" class="more" type="button" hidden>Load more referrals</button>
-</main><nav aria-label="Referral navigation"><button type="button" data-view="invites" aria-pressed="true"><span class="material-symbols-outlined" aria-hidden="true">send</span>Invites</button><button type="button" data-view="referral" aria-pressed="false"><span class="material-symbols-outlined" aria-hidden="true">group</span>Referral</button><button type="button" data-view="faq" aria-pressed="false"><span class="material-symbols-outlined" aria-hidden="true">help</span>FAQ</button></nav></div><script type="module" src="/assets/referral.js?v=2"></script><script src="/assets/hindi.js"></script>
+
+</dialog>
+</main></div><script type="module" src="/assets/referral.js?v=5"></script><script src="/assets/hindi.js?v=ref5"></script>
 <script src="/assets/personalise.js?v=paint-1"></script>
 </body></html>
