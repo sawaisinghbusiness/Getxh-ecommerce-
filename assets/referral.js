@@ -22,10 +22,18 @@ function setView(next) {
   window.scrollTo(0, 0);
 }
 root.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
-  // The top Rewards button toggles: a second tap goes back to the invite page.
-  const target = button.dataset.view;
-  setView(target === 'rewards' && view === 'rewards' ? 'invites' : target);
+  setView(button.dataset.view);
 }));
+const share = el('share');
+share.hidden = typeof navigator.share !== 'function';
+share.addEventListener('click', async () => {
+  el('copy-status').textContent = '';
+  try {
+    await navigator.share({ title: 'GETXH', url: el('invite-link').value });
+  } catch (error) {
+    if (error.name !== 'AbortError') el('copy').click();
+  }
+});
 async function api(path, body) {
   if (!user) throw new Error('Please sign in again.');
   const response = await fetch('https://backend-for-api-connect-g8ta.onrender.com/referrals' + path, {
@@ -85,6 +93,9 @@ async function load(append = false) {
     const shortfall = Math.max(0, data.minimumPayoutPaise - data.availablePaise);
     el('progress').textContent = shortfall ? money(shortfall) + ' more to reach the ₹100 minimum payout' : 'Minimum payout reached · ₹100';
     el('invite-link').value = location.origin + '/register/?invite=' + data.code;
+    el('meter').max = data.minimumPayoutPaise;
+    el('meter').value = data.availablePaise;
+    share.disabled = false;
     el('copy').disabled = false;
     renderList('rewards-list', true); renderList('people-list', false); status(''); pagination();
   } catch (error) { status(error.message || 'Unable to load rewards.', true); el('retry').hidden = false; throw error; }
