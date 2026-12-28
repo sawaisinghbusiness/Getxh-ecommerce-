@@ -28,3 +28,6 @@ body #sideMenu>div:first-child{flex-direction:row}
 body #sideMenu>.flex-1:nth-child(2)>.menu-item:not([onclick*="logout"])>span.font-bold{color:#1e3448!important}
 body #sideMenu>.flex-1>.menu-item>div:first-child .material-symbols-outlined{color:#006cab!important}
 body #sideMenu .h-px{background:#dbe6ee!important}
+
+/* Legacy drawer scripts can insert a close control into the logo row. */
+#sideMenu > div:first-child > .drawer-close { display:none!important }
