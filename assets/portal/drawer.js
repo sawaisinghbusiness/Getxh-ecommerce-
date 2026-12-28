@@ -9,12 +9,7 @@
   const trigger = document.querySelector('.bnav button[onclick="openMenu()"]');
   trigger.setAttribute('aria-controls', menu.id);
   trigger.setAttribute('aria-expanded', 'false');
-  const close = document.createElement('button');
-  close.className = 'drawer-close';
-  close.type = 'button';
-  close.setAttribute('aria-label', 'Close');
-  close.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
-  menu.firstElementChild.append(close);
+
 
   // Keep the same handlers for the navigation buttons, overlay and swipe gestures.
   window.openMenu = function () {
@@ -23,7 +18,7 @@
     menu.classList.remove('-translate-x-full');
     overlay.classList.remove('hidden');
     trigger.setAttribute('aria-expanded', 'true');
-    close.focus({preventScroll:true});
+    menu.querySelector('.menu-item')?.focus({preventScroll:true});
   };
   window.closeMenu = function () {
     const wasOpen = !menu.inert;
@@ -33,7 +28,6 @@
     trigger.setAttribute('aria-expanded', 'false');
     if (wasOpen) trigger.focus({preventScroll:true});
   };
-  close.onclick = closeMenu;
   mobile.addEventListener('change', () => { if (!mobile.matches) closeMenu(); });
   document.addEventListener('keydown', event => {
     if (menu.inert || document.querySelector('dialog[open]')) return;
