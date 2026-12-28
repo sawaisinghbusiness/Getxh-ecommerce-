@@ -21,19 +21,19 @@
     const swell = (1 - Math.cos(phase)) / 2;
     ctx.clearRect(0, 0, width, height);
     // Shift each contour in sequence so the fan folds and opens again.
-    for (let i = 0; i < 47; i++) {
-      const depth = i / 46;
+    for (let i = 0; i < 34; i++) {
+      const depth = i / 33;
       const angle = phase - depth * 4.6;
       const crest = .52 + .42 * Math.sin(angle);
-      const spread = .08 + .21 * swell;
+      const spread = .09 + .11 * swell;
       const sweep = .26 + depth * .77 + .045 * Math.cos(angle);
       const band = Math.pow(Math.max(0, Math.cos(angle + 1.15)), 5);
       const ink = ctx.createLinearGradient(0, 0, 0, height);
       ink.addColorStop(0, 'rgba(' + (tint || '40,152,255') + ',.28)');
-      ink.addColorStop(crest, 'rgba(' + (tint || '100,211,255') + ',' + (.49 + .48 * band) + ')');
+      ink.addColorStop(crest, 'rgba(' + (tint || '100,211,255') + ',' + (.35 + .4 * band) + ')');
       ink.addColorStop(1, 'rgba(' + (tint || '28,137,244') + ',.38)');
       ctx.strokeStyle = ink;
-      ctx.lineWidth = .72 + .58 * band;
+      ctx.lineWidth = .7 + .32 * band;
       ctx.beginPath();
       ctx.moveTo(width * (sweep - .07), height * 1.15);
       ctx.bezierCurveTo(
