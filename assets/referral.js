@@ -12,21 +12,26 @@ const auth = getAuth(initializeApp(firebaseConfig));
 const root = document.getElementById('gx-rewards');
 const el = id => document.getElementById(id);
 const money = value => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(value / 100);
-let user, next = null, view = 'invites', people = [], generation = 0;
+let user, next = null, view = 'rewards', people = [], generation = 0;
 function pagination() { el('load-more').hidden = !next || !['rewards', 'referral'].includes(view); }
 function setView(next) {
   view = next;
   root.querySelectorAll('[data-view]').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.view === view)));
   root.querySelectorAll('[data-panel]').forEach(panel => { panel.hidden = panel.dataset.panel !== view; });
   pagination();
-  window.scrollTo(0, 0);
 }
 root.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
   setView(button.dataset.view);
 }));
 const share = el('share');
-share.hidden = typeof navigator.share !== 'function';
+el('help').addEventListener('click', () => root.querySelector('dialog').showModal());
+if (!navigator.share) {
+  share.querySelector('span').textContent = gxLabel('Copy invite link');
+  share.querySelector('svg').replaceWith(el('copy').firstElementChild.cloneNode(true));
+  el('copy').hidden = true;
+}
 share.addEventListener('click', async () => {
+  if (!navigator.share) return el('copy').click();
   el('copy-status').textContent = '';
   try {
     await navigator.share({ title: 'GETXH', url: el('invite-link').value });
@@ -74,7 +79,7 @@ function renderList(target, rewards) {
       action.append(button);
     } else {
       if (person.earnedPaise) action.append(text('b', money(person.earnedPaise)));
-      action.append(text('span', person.earnedPaise ? (rewards ? 'Claimed' : 'Earned') : 'Pending', 'pending'));
+      action.append(text('span', person.earnedPaise ? (rewards ? 'Claimed' : 'Earned') : 'Pending', person.earnedPaise ? 'credited' : 'pending'));
     }
     row.append(action); container.append(row);
   });

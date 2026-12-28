@@ -2,7 +2,7 @@
 // Never translate arbitrary messages, names, form values, service data or IDs.
 (() => {
   const labels = {
-    'Referrals':'रेफरल','Share':'शेयर करें','on eligible wallet top-ups':'योग्य वॉलेट टॉप-अप पर',
+    'Referrals':'रेफरल','Share invite link':'लिंक शेयर करें','Invite friends, earn 5%':'दोस्तों को बुलाएँ, 5% कमाएँ',
     'Rate updated. Check the total before ordering.':'रेट बदला है। ऑर्डर करने से पहले कुल राशि जाँचें।',
     'Service unavailable. Choose another service.':'यह सर्विस उपलब्ध नहीं है। दूसरी सर्विस चुनें।',
     'Select a service':'सर्विस चुनें','Select a category':'कैटेगरी चुनें',
