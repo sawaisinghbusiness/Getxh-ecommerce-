@@ -2,7 +2,14 @@
 // Never translate arbitrary messages, names, form values, service data or IDs.
 (() => {
   const labels = {
-    'Referrals':'रेफरल','Share invite link':'लिंक शेयर करें','Invite friends, earn 5%':'दोस्तों को बुलाएँ, 5% कमाएँ',
+    'Referrals':'रेफरल','Share invite link':'लिंक शेयर करें','Invite a friend.':'दोस्त को बुलाएँ।',
+    'Earn':'कमाएँ','Copy referral link':'रेफरल लिंक कॉपी करें',
+    'Get ₹25 for every eligible ₹500 your friends add to their wallets.':'दोस्तों के हर ₹500 के योग्य वॉलेट टॉप-अप पर ₹25 पाएँ।',
+    'top-up':'टॉप-अप','Awaiting first top-up':'पहले टॉप-अप का इंतज़ार है',
+    'Invite link copied.':'लिंक कॉपी हो गया।','Select and copy your invite link.':'अपना लिंक चुनकर कॉपी करें।',
+    'Claim':'इनाम लें','Claimed':'मिल गया','Earned':'कमाया',
+    'more to reach the ₹100 payout minimum':'और मिलने पर ₹100 की न्यूनतम निकासी राशि पूरी होगी',
+    'Minimum payout reached · ₹100':'न्यूनतम निकासी राशि पूरी हुई · ₹100',
     'Rate updated. Check the total before ordering.':'रेट बदला है। ऑर्डर करने से पहले कुल राशि जाँचें।',
     'Service unavailable. Choose another service.':'यह सर्विस उपलब्ध नहीं है। दूसरी सर्विस चुनें।',
     'Select a service':'सर्विस चुनें','Select a category':'कैटेगरी चुनें',

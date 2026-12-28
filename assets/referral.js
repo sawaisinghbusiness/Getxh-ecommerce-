@@ -26,12 +26,9 @@ root.querySelectorAll('[data-view]').forEach(button => button.addEventListener('
 const share = el('share');
 el('help').addEventListener('click', () => root.querySelector('dialog').showModal());
 if (!navigator.share) {
-  share.querySelector('span').textContent = gxLabel('Copy invite link');
-  share.querySelector('svg').replaceWith(el('copy').firstElementChild.cloneNode(true));
-  el('copy').hidden = true;
+  share.hidden = true;
 }
 share.addEventListener('click', async () => {
-  if (!navigator.share) return el('copy').click();
   el('copy-status').textContent = '';
   try {
     await navigator.share({ title: 'GETXH', url: el('invite-link').value });
@@ -59,12 +56,12 @@ function renderList(target, rewards) {
     const row = text('div', '', 'person'), details = text('div', '', 'details');
     row.append(text('span', Array.from(person.name || 'User')[0], 'avatar'));
     details.append(text('strong', person.name || 'User'));
-    details.append(text('small', person.topUpPaise ? 'Added ' + money(person.topUpPaise) + ' · 5% reward' : 'Waiting for a verified top-up'));
+    details.append(text('small', person.topUpPaise ? money(person.topUpPaise) + ' ' + gxLabel('top-up') : gxLabel('Awaiting first top-up')));
     row.append(details);
     const action = text('div', '', 'action');
     if (rewards && person.unclaimedPaise > 0) {
       action.append(text('b', money(person.unclaimedPaise)));
-      const button = text('button', 'Claim', 'claim'); button.type = 'button';
+      const button = text('button', gxLabel('Claim'), 'claim'); button.type = 'button';
       button.setAttribute('aria-label', 'Claim ' + money(person.unclaimedPaise) + ' from ' + person.name);
       button.addEventListener('click', async () => {
         button.disabled = true; button.textContent = 'Claiming…';
@@ -79,7 +76,7 @@ function renderList(target, rewards) {
       action.append(button);
     } else {
       if (person.earnedPaise) action.append(text('b', money(person.earnedPaise)));
-      action.append(text('span', person.earnedPaise ? (rewards ? 'Claimed' : 'Earned') : 'Pending', person.earnedPaise ? 'credited' : 'pending'));
+      action.append(text('span', gxLabel(person.earnedPaise ? (rewards ? 'Claimed' : 'Earned') : 'Pending'), person.earnedPaise ? 'credited' : 'pending'));
     }
     row.append(action); container.append(row);
   });
@@ -96,7 +93,9 @@ async function load(append = false) {
     el('earned').textContent = money(data.totalEarnedPaise);
     el('available').textContent = money(data.availablePaise);
     const shortfall = Math.max(0, data.minimumPayoutPaise - data.availablePaise);
-    el('progress').textContent = shortfall ? money(shortfall) + ' more to reach the ₹100 minimum payout' : 'Minimum payout reached · ₹100';
+    el('progress').textContent = shortfall
+      ? money(shortfall) + ' ' + gxLabel('more to reach the ₹100 payout minimum')
+      : gxLabel('Minimum payout reached · ₹100');
     el('invite-link').value = location.origin + '/register/?invite=' + data.code;
     el('meter').max = data.minimumPayoutPaise;
     el('meter').value = data.availablePaise;
@@ -109,8 +108,17 @@ async function load(append = false) {
 el('retry').addEventListener('click', () => load().catch(() => {}));
 el('load-more').addEventListener('click', () => load(true).catch(() => {}));
 el('copy').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(el('invite-link').value); el('copy-status').textContent = 'Invite link copied.'; }
-  catch { el('invite-link').focus(); el('invite-link').select(); el('copy-status').textContent = 'Select and copy your invite link.'; }
+  const link = el('invite-link');
+  try {
+    await navigator.clipboard.writeText(link.value);
+    link.hidden = true;
+    el('copy-status').textContent = gxLabel('Invite link copied.');
+  } catch {
+    link.hidden = false;
+    link.focus();
+    link.select();
+    el('copy-status').textContent = gxLabel('Select and copy your invite link.');
+  }
 });
 onAuthStateChanged(auth, async current => {
   user = current; generation++; people = []; next = null;

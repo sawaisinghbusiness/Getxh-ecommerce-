@@ -4,51 +4,39 @@
 <script src="/assets/appearance.js"></script>
 <script defer src="/assets/portal/tab-sound.js?v=site-2"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
-<script src="/assets/zoom-guard.js" defer></script><meta name="robots" content="noindex"><meta name="theme-color" content="#f5f7fa"><title>Refer &amp; Earn · GETXH</title><script src="/assets/referral-invite.js"></script>
+<script src="/assets/zoom-guard.js" defer></script><meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff"><title>Refer &amp; Earn · GETXH</title><script src="/assets/referral-invite.js"></script>
 <link rel="stylesheet" href="/assets/getxh.css">
-<link rel="stylesheet" href="/assets/referral.css?v=4">
+<link rel="stylesheet" href="/assets/referral.css?v=5">
 <script defer src="/assets/back-gesture.js"></script>
 <link rel="stylesheet" href="/assets/personalise.css?v=paint-1">
 </head>
 <body data-view="refer-earn"><div id="gx-rewards">
-<header><a class="back-btn gx-back" href="/dashboard/" aria-label="Back to dashboard"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></a><h1>Refer &amp; earn</h1>
+<header><a class="back-btn back-link" href="/dashboard/" aria-label="Back to dashboard"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a><h1>Refer &amp; earn</h1>
 <button id="help" aria-haspopup="dialog">How it works</button></header>
 <main>
 <p class="status" id="status" role="status">Loading your referrals…</p>
 <button class="more" id="retry" hidden type="button">Try again</button>
+<section class="invite">
+  <h2>Invite a friend.<br><span>Earn</span> <em>5%.</em></h2>
+  <p>Get ₹25 for every eligible ₹500 your friends add to their wallets.</p>
+  <button id="share" type="button" disabled>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 2 9 15M22 2l-7 20-6-7-7-6z"/></svg>
+    <span>Share invite link</span>
+  </button>
+  <button id="copy" type="button" disabled>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></svg>
+    <span>Copy referral link</span>
+  </button>
+  <input hidden id="invite-link" aria-label="Your referral link" readonly>
+  <p class="status" id="copy-status" role="status"></p>
+</section>
 <section class="earnings">
-  <svg aria-hidden="true" viewBox="0 0 180 125" class="flight">
-    <defs>
-      <linearGradient id="wing" x2="0.8" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#88cdff"/></linearGradient>
-      <linearGradient id="fold" x2=".2" y2="1"><stop stop-color="#89eaff"/><stop offset="1" stop-color="#1587ff"/></linearGradient>
-    </defs>
-    <path class="trail" d="M-8 97C52 57 60 119 30 109S41 58 88 57" stroke="#cbeaff" stroke-dasharray="4 5" fill="none"/>
-    <g class="plane">
-      <path fill="url(#wing)" d="M43 32L157 8 89 51Z"/>
-      <path fill="#2487dc" d="M89 51L157 8 99 79Z"/>
-      <path fill="#085598" d="M99 79L103 54 116 65Z"/>
-      <path fill="url(#fold)" d="M103 54L157 8 135 88Z"/>
-      <path fill="white" opacity=".8" d="M103 54L157 8 105 56Z"/>
-    </g>
-    <path fill="white" d="M65 6l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM161 58l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/>
-  </svg>
-  <p>Available balance</p>
-  <strong id="available">—</strong>
-  <div class="total"><span>Total earned</span> <b id="earned">—</b></div>
+  <div class="pair">
+    <div>Available balance<strong id="available">—</strong></div>
+    <div>Total earned<strong id="earned">—</strong></div>
+  </div>
   <progress id="meter" aria-label="Minimum payout" max="100" value="0"></progress>
   <p id="progress">Minimum payout ₹100</p>
-</section>
-<section class="invite">
-  <h2>Invite friends, earn 5%</h2>
-  <p class="muted">A verified ₹500 top-up earns you ₹25.</p>
-  <div class="link">
-    <input id="invite-link" aria-label="Your referral link" readonly placeholder="Loading your link…">
-    <button id="copy" type="button" aria-label="Copy invite link" disabled>
-      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></svg>
-    </button>
-  </div>
-  <button id="share" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 2 9 15M22 2l-7 20-6-7-7-6z"/></svg><span>Share invite link</span></button>
-  <p class="status" id="copy-status" role="status"></p>
 </section>
 <div class="activity">
   <nav aria-label="Referral navigation">
@@ -70,6 +58,6 @@
 <details><summary>05 · Eligible referrals</summary><p>Your friend must create a new account using your invite. The invite must be recorded within 24 hours of signup and before their first payment or order. An account can have only one referrer. You cannot refer yourself. Free credits and promotional bonuses do not earn commission.</p></details>
 
 </dialog>
-</main></div><script type="module" src="/assets/referral.js?v=4"></script><script src="/assets/hindi.js?v=ref4"></script>
+</main></div><script type="module" src="/assets/referral.js?v=5"></script><script src="/assets/hindi.js?v=ref5"></script>
 <script src="/assets/personalise.js?v=paint-1"></script>
 </body></html>
