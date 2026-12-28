@@ -28,10 +28,3 @@ body #sideMenu>div:first-child{flex-direction:row}
 body #sideMenu>.flex-1:nth-child(2)>.menu-item:not([onclick*="logout"])>span.font-bold{color:#1e3448!important}
 body #sideMenu>.flex-1>.menu-item>div:first-child .material-symbols-outlined{color:#006cab!important}
 body #sideMenu .h-px{background:#dbe6ee!important}
-
-#sideMenu>div:first-child { position:relative }
-#sideMenu .drawer-close {
- position:absolute; right:10px; top:50%; transform:translateY(-50%); width:44px; height:44px;
- display:grid; place-items:center; background:#f2f6fa; border-radius:50%; color:#173047;
-}
-#sideMenu .drawer-close:focus-visible { outline:2px solid var(--pref-ink,#006caf) }
