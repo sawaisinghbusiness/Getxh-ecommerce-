@@ -5,11 +5,11 @@
 #placeOrderBtn .order-track { margin-left:auto; }
 #placeOrderBtn[aria-busy=true] { opacity:1; cursor:progress; }
 body :is(.welcome-card,.welcome-card *,#newOrderSection,#newOrderSection *,.bnav-fab) { box-shadow:none!important; text-shadow:none!important; }
-body .bnav-fab { background:black!important; color:white!important; }
+body .bnav-fab { background:var(--action)!important; color:var(--pref-text,white)!important; }
 
 @font-face{font-family:"Plus Jakarta Sans";src:url("/assets/portal/jakarta.ttf") format("truetype");font-display:swap}
 :root{
-  --canvas:#f4f0eb; --ink:#191b1f; --muted:#515961; --line:#dedbd7; --sky:#0065aa;
+  --canvas:#f5f7fa; --ink:#191b1f; --muted:#515961; --line:#dde4ed; --sky:#0065aa;
   --action:linear-gradient(112deg,#35c6ff,#0077bc min(17%,18px),#055bb5 88%,#0648a0);
 }
 html,body{background:var(--canvas)!important}
@@ -24,7 +24,7 @@ html,body{background:var(--canvas)!important}
 .dashboard-header #userAvatarContainer{width:35px!important;height:35px!important;border:0!important}
 .dashboard-scroll-area main{padding:0 16px 40px!important}
 .dashboard-grid{display:grid;align-items:start;gap:20px;grid-template-columns:minmax(0,1fr)}
-.welcome-card{position:relative;border-radius:22px;isolation:isolate;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;padding:12px 16px 13px;overflow:hidden;color:white;background:linear-gradient(102deg,#102134 25%,#10375a 95%)}
+.welcome-card{position:relative;border-radius:10px;isolation:isolate;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;padding:12px 16px 13px;overflow:hidden;color:white;background:linear-gradient(102deg,#102134 25%,#10375a 95%)}
 .welcome-card:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse 135px 94px at 84% 124%,transparent 0 5px,#83d8ff66 5.4px 6px,transparent 6.5px 8px);mask-image:linear-gradient(102deg,transparent 27%,#000 73%,transparent 105%);z-index:-1}
 .welcome-card :is(a,button,.balance-label),.latest header a{display:flex;align-items:center;gap:7px;min-height:44px;font-size:13px;font-weight:700;width:fit-content}
 .welcome-card .material-symbols-outlined,.latest header .material-symbols-outlined{font-size:18px}
@@ -43,11 +43,11 @@ html,body{background:var(--canvas)!important}
 .masked #userBalance .gx-skeleton{visibility:hidden}
 .masked #userBalance{color:transparent!important}
 .masked .balance-caption:after{opacity:1;transform:translate(-50%,-50%)}
-.welcome-card .funds{grid-area:1/2;justify-self:end;background:var(--action);padding:0 12px;border-radius:26px}
+.welcome-card .funds{grid-area:1/2;justify-self:end;background:var(--action);padding:0 12px;border-radius:9px}
 .welcome-card .order-count{grid-area:2/2;justify-self:stretch;width:auto;justify-content:flex-end}
 .orders-pill{
  display:inline-flex;align-items:center;gap:8px;padding:5px 7px 5px 12px;
- border:1px solid #a5dcff66;border-radius:24px;background:#102b46;color:#e4f4ff;
+ border:1px solid #a5dcff66;border-radius:8px;background:#102b46;color:#e4f4ff;
  font-size:12px;font-weight:600;line-height:20px
 }
 .orders-pill #userOrders{font-size:14px!important;font-weight:800;color:white;font-variant-numeric:tabular-nums}
@@ -59,7 +59,7 @@ html,body{background:var(--canvas)!important}
 .welcome-card .gx-skeleton{display:inline-block;min-width:50px}
 .dashboard-grid #newOrderSection{
  --o-card:white;--o-inner:#f8f7f5;--o-border:var(--line);--o-accent:var(--sky);--o-text:var(--ink);--o-muted:var(--muted);--o-ph:#5e6368;
- padding:15px 18px!important;border:0!important;border-radius:22px!important;font:inherit;min-width:0
+ padding:15px 18px!important;border:0!important;border-radius:10px!important;font:inherit;min-width:0
 }
 .dashboard-grid #newOrderSection>div:first-child{border:0;border-bottom:1px solid var(--line);background:white;padding:0;border-radius:0;margin-bottom:17px}
 .dashboard-grid #newOrderSection :is(#tabNewOrder,#tabMassOrder){
@@ -207,9 +207,9 @@ body .bnav .bnav-label{text-transform:none;letter-spacing:0}
   #newOrderSection :is(#catBtn,#svcBtn)>div { gap:10px }
   #newOrderSection .field-err:not(.show):empty { display:none }
   .dashboard-grid #newOrderSection p[style*="letter-spacing:0.12em"],#serviceDetails .service-details-title { margin-bottom:6px!important; font-size:13px!important; font-weight:700 }
-  .dashboard-grid #newOrderSection #serviceDetails .p-3 { border-radius:8px!important; padding:12px; background:#eef5fc!important }
+  .dashboard-grid #newOrderSection #serviceDetails .p-3 { border-radius:8px!important; padding:12px; background:#f5f8fc!important }
   #serviceDetails .service-metric-label { font-size:12px; margin-bottom:2px; color:#435467!important; font-weight:500 }
-  #serviceDetails .service-metrics { gap:10px 8px; margin-bottom:10px }
+  #serviceDetails .service-metrics { gap:14px 8px; margin-bottom:12px }
   #serviceDetails .service-metric p[id] { font-size:13px!important; color:#102134!important; font-weight:700!important }
   #serviceDetails .border-t { border-color:#d7e4ef }
   #serviceDetails .service-metric { padding:0!important }
@@ -222,7 +222,7 @@ body .bnav .bnav-label{text-transform:none;letter-spacing:0}
   #newOrderSection .picker-caption { display:block; color:#475867; font-size:11px; font-weight:750; margin-bottom:3px; letter-spacing:1.1px; text-transform:uppercase; line-height:1.25 }
   #newOrderSection :is(#catArrow,#svcArrow) { font-size:0; color:#334658; flex:none }
   #newOrderSection #serviceWrapper { margin:0 0 14px!important }
-  .dashboard-header .dashboard-logo { width:144px; margin-left:-10px; top:3px }
+  .dashboard-header .dashboard-logo { width:132px; margin-left:-9px; top:1px }
   .dashboard-header .dashboard-header-actions { gap:6px }
   .dashboard-header #userAvatarContainer { width:32px!important; height:32px!important }
   .dashboard-header-actions .material-symbols-outlined { font-size:23px }
@@ -232,12 +232,12 @@ body .bnav .bnav-label{text-transform:none;letter-spacing:0}
   .welcome-card .funds { font-weight:700; font-size:13px }
   #searchService::placeholder { font-size:14px; color:#445363!important }
   .dashboard-grid #newOrderSection #serviceDetails .service-details-title,.dashboard-grid #newOrderSection #serviceDetails p[style*="letter-spacing:0.12em"] { font-size:11px!important; font-weight:750!important; letter-spacing:1.1px!important; text-transform:uppercase!important; color:#37475b!important; line-height:16px; margin-bottom:6px!important }
-  #serviceDetails .service-metrics>div:not(:nth-child(3n+1)) { padding-left:8px!important; border-left:1px solid #cfdfed }
+  #serviceDetails .service-metrics>div:not(:nth-child(3n+1)) { padding-left:8px!important; border-left:1px solid var(--line) }
   body .bnav { padding:0 4px; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); justify-items:center; height:60px }
   body .bnav .bnav-item { gap:3px; min-height:46px; justify-content:center; padding:4px 0 }
   body .bnav .bnav-item .bnav-label { font-size:11px; font-weight:650 }
   body .bnav .bnav-item .bnav-icon { font-size:21px }
-  body .bnav .bnav-fab { height:54px; width:54px; margin-top:-14px }
+  body .bnav .bnav-fab { height:44px; width:44px; margin-top:0; border-radius:12px; align-self:center }
 }
 @media (max-width:350px) {
   #serviceDetails .service-metric p[id] { font-size:12px!important }
@@ -247,11 +247,11 @@ body .bnav .bnav-label{text-transform:none;letter-spacing:0}
 
 /* Keep All visible while the named platforms scroll horizontally. */
 .dashboard-scroll-area .dashboard-header {
-  border-bottom:1px solid #d1ccc6;
+  border-bottom:1px solid var(--line);
 }
 .order-column { min-width:0 }
 .dashboard-grid .order-column #newOrderSection,.platform-card {
-  box-shadow:inset 0 0 0 .25px rgb(0 0 0 / 55%)!important;
+  box-shadow:inset 0 0 0 1px var(--line)!important;
 }
 .platform-card {
   display:flex; align-items:center; min-width:0; gap:8px; margin-bottom:12px;
@@ -265,10 +265,10 @@ body .bnav .bnav-label{text-transform:none;letter-spacing:0}
 .platform-card .networks::-webkit-scrollbar { display:none }
 .platform-card button {
   scroll-snap-align:start; display:flex; align-items:center; gap:7px; height:44px;
-  flex:none; padding:0 12px; border-radius:22px; white-space:nowrap;
+  flex:none; padding:0 10px; border-radius:8px; white-space:nowrap;
   color:#1c344b; background:#f3f6fa; border:1px solid #e2e8ee; font-size:13px; font-weight:700;
 }
-.platform-card img { width:22px; height:22px; object-fit:contain }
+.platform-card img { width:20px; height:20px; object-fit:contain }
 .platform-card .material-symbols-outlined { font-size:18px }
 .platform-card #allNetworks { padding:0 11px; gap:4px }
 .platform-card button[aria-pressed=true] {
@@ -311,4 +311,25 @@ body .bnav .bnav-label{text-transform:none;letter-spacing:0}
 #catalogNotice {
  margin:8px 0; padding:9px 12px; border-radius:8px; font-size:13px;
  background:var(--pref-soft,#e6f4ff); color:var(--pref-ink,#005d9f); font-weight:650;
+}
+
+/* Keep the wallet artwork behind both grid rows on mobile compositors. */
+.welcome-card > :is(.balance-label,.balance-row,.funds) {
+  position:relative;
+  z-index:1;
+}
+@media (max-width:767px) {
+  #serviceDetails .service-metrics {
+    position:relative;
+    grid-template-rows:repeat(2,1fr);
+  }
+  #serviceDetails .service-metrics::after {
+    content:"";
+    position:absolute;
+    inset:50% 0 auto;
+    border-top:1px solid var(--line);
+  }
+  .dashboard-grid #newOrderSection :is(#tabNewOrder,#tabMassOrder) {
+    font-size:13px!important;
+  }
 }
